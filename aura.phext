@@ -1,0 +1,33 @@
+aura.phext — the aura user store. Genesis scroll, 1.1.1/1.1.1/1.1.1.
+
+FORMAT. Users of aura.phext.io are stored here, by holographic alignment —
+never as a rows-and-columns user table. Each placement event is one hop
+(universe) appended to this phext, in hop order, separated by the chain
+break byte. Inside its hop, the placement is a single scroll at the user's
+own Wavefront 2 cell coordinate (a.b.c/d.e.f/g.h.i — the nine axis levels:
+Recognition, Comprehension, Consent, Trust, Reciprocity, Fidelity,
+Stewardship, Horizon, Uplift). The scroll carries, as plain text:
+
+  who:        the phext.tech SSO identity (e.g. github:88622) — one
+              identity, one placement; placement is permanent
+  handle:     the identity's handle at placement time
+  kind:       wavefront1-lookup | probe-placement | reposition
+  levels:     the nine axis levels placed
+  cell:       the cell coordinate; index: the base-4 cell index
+  provenance: for wavefront1-lookup, the archive placement; for
+              probe-placement, the ten votes; for reposition, the prior
+              cell and the new one — a move recorded on top of the
+              placement, never a reset of it
+  ee:         the Exocortical Epoch of the event
+
+Writes flow one way: the site streams placement events through a
+back-channel SQ endpoint, and SQ lands them here, so this repo stays the
+durable record.
+
+STATE AT GENESIS (EE 2477, 2026-12-04): no users are recorded yet. The
+write path opens when the phext.tech SSO audience "aura" is switched on
+(operator step in flight). The 522 Wavefront 1 placements are NOT copied
+in here — they live in data/placement.json, measured from the archive;
+this file holds placements made through aura itself.
+
+Copyright (c) 2026 Phext, Inc.

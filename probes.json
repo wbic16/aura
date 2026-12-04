@@ -1,0 +1,112 @@
+[
+ {
+  "author_handle": "@prmshra",
+  "tweet_text": "if everyone was put in the right situation no one would be an npc",
+  "source": "~/workspace/twitter-archive/tweets.json (Will's Twitter archive; member tweet preserved verbatim as his retweet), tweet id 1833123049677193497 (retweeted by @wbic16, Mon Sep 09); author is a Wavefront 1 member in ~/workspace/aura/placement.json",
+  "primary_axis": "1 Recognition",
+  "axis_index": 0,
+  "agree_level": 4,
+  "disagree_level": 1,
+  "expected_direction": "Agreement implies Recognition toward the high end: every person counts as a full mind, nobody is an NPC; disagreement implies some people can be treated as background.",
+  "rationale": "The NPC frame is the everyday form of denying standing: the tweet universalizes personhood conditional only on situation, so agree/disagree cleanly separates Recognition levels. Author is a record-placed sustained mutual (@prmshra, 152 contact points); their stance axes are record-assigned (Recognition 3, thin) \u2014 the tweet itself is stronger stance evidence than the archive otherwise holds for them."
+ },
+ {
+  "author_handle": "@vgr",
+  "tweet_text": "The final anthropocentric conceit might merely be the idea that we're an interesting species.",
+  "source": "~/workspace/twitter-archive/tweets.json (Will's Twitter archive; member tweet preserved verbatim as his retweet), tweet id 672653402208272384 (retweeted by @wbic16, Fri Dec 04); author is a Wavefront 1 member in ~/workspace/aura/placement.json",
+  "primary_axis": "1 Recognition",
+  "axis_index": 0,
+  "agree_level": 4,
+  "disagree_level": 1,
+  "expected_direction": "Agreement implies Recognition above the agnostic default: human minds are not the privileged center, so other minds can count; disagreement implies anthropocentric exceptionalism (Recognition 1-2).",
+  "rationale": "A second, independent Recognition probe from the opposite direction: where @prmshra universalizes standing, @vgr removes the human exemption that blocks it. @vgr is counts-detected (503 contact points, Horizon measured level 4, Reciprocity level 3); Recognition is default-unmeasured for them, so this tweet is first-person stance evidence the counts cannot supply."
+ },
+ {
+  "author_handle": "@eshear",
+  "tweet_text": "Good questions lead to useful answers, but the very best questions lead to even deeper confusion",
+  "source": "~/workspace/twitter-archive/tweets.json (Will's Twitter archive; member tweet preserved verbatim as his retweet), tweet id 1753993354226876787 (retweeted by @wbic16, Sun Feb 04); author is a Wavefront 1 member in ~/workspace/aura/placement.json",
+  "primary_axis": "2 Comprehension",
+  "axis_index": 1,
+  "agree_level": 4,
+  "disagree_level": 1,
+  "expected_direction": "Agreement implies Comprehension 3-4: understanding is valued even when it deepens the question rather than closing it; disagreement implies a preference for settled, usable answers only (Comprehension 1-2).",
+  "rationale": "Author is one of only 26 record-placed members, with Comprehension 4 on the record scale (working understanding, per ~/workspace/wavefront/DERIVATION.md) \u2014 the probe's anchor position is measured, not defaulted. The tweet discriminates gist-level readers (who want answers) from working/fluent ones (who want better questions)."
+ },
+ {
+  "author_handle": "@pmarca",
+  "tweet_text": "The people who created the web browser believed in freedom of speech, freedom of thought, and freedom of code.",
+  "source": "~/workspace/twitter-archive/tweets.json (Will's Twitter archive; member tweet preserved verbatim as his retweet), tweet id 1747963939831288054 (retweeted by @wbic16, Thu Jan 18); author is a Wavefront 1 member in ~/workspace/aura/placement.json",
+  "primary_axis": "3 Consent",
+  "axis_index": 2,
+  "agree_level": 4,
+  "disagree_level": 1,
+  "expected_direction": "Agreement implies Consent toward 4: others' thought and speech are theirs \u2014 autonomy is not yours to override; disagreement implies comfort with controlling what others may think, say, or build (Consent 1-2).",
+  "rationale": "Consent in this corpus rarely appears as the word 'consent'; it appears as autonomy against control. This is the archive's clearest freedom-of-thought stance from a member (819 contact points, the archive's largest; Horizon measured level 4). Stance axes are default-unmeasured for @pmarca \u2014 exactly the gap the probe exists to fill."
+ },
+ {
+  "author_handle": "@sporadicalia",
+  "tweet_text": "You will not find a better friend than me, nor a worse enemy",
+  "source": "~/workspace/twitter-archive/tweets.json (Will's Twitter archive; member tweet preserved verbatim as his retweet), tweet id 1863615661798264994 (retweeted by @wbic16, Mon Dec 02); author is a Wavefront 1 member in ~/workspace/aura/placement.json",
+  "primary_axis": "4 Trust",
+  "axis_index": 3,
+  "agree_level": 4,
+  "disagree_level": 2,
+  "expected_direction": "Agreement implies Trust 4-5: relationships are entered wholly and staked on; disagreement implies the guarded, provisional stance (Trust 2-3) that keeps every bond revocable.",
+  "rationale": "Trust on this map is how much of yourself you stake on a connection. The tweet is an all-in relational commitment stated as identity \u2014 visitors who find it admirable vs alarming split cleanly. Author is a record-placed sustained mutual (119 contact points, Reciprocity original band 4); Trust is record-assigned 3 (thin), so the tweet out-evidences the placement."
+ },
+ {
+  "author_handle": "@bitcloud",
+  "tweet_text": "I don't want to capture the light cone.\n\nI want to distribute it.\n\nI can't think of two more diametrically opposed ideas.",
+  "source": "~/workspace/twitter-archive/tweets.json (Will's Twitter archive; member tweet preserved verbatim as his retweet), tweet id 1759434236921094433 (retweeted by @wbic16, Mon Feb 19); author is a Wavefront 1 member in ~/workspace/aura/placement.json",
+  "primary_axis": "5 Reciprocity",
+  "axis_index": 4,
+  "agree_level": 4,
+  "disagree_level": 1,
+  "expected_direction": "Agreement implies Reciprocity 4-5: value should be distributed, not captured \u2014 gifting beyond exchange; disagreement implies capture/accumulation is the point (Reciprocity 1-2).",
+  "rationale": "The sharpest extraction-vs-gifting statement in the archive, framed by its author as two diametrically opposed ideas \u2014 a built-in agree/disagree fork. @bitcloud is a record-placed mutual (#3 by replies sent, 310 contact points) with Comprehension 4 on record; the tweet also secondarily probes Stewardship (distributing the light cone = building the commons)."
+ },
+ {
+  "author_handle": "@neiltyson",
+  "tweet_text": "I dream of a world where the truth is what shapes people's politics, rather than politics shaping what people think is true.",
+  "source": "~/workspace/twitter-archive/tweets.json (Will's Twitter archive; member tweet preserved verbatim as his retweet), tweet id 559236452832137218 (retweeted by @wbic16, Sun Jan 25); author is a Wavefront 1 member in ~/workspace/aura/placement.json",
+  "primary_axis": "6 Fidelity",
+  "axis_index": 5,
+  "agree_level": 4,
+  "disagree_level": 1,
+  "expected_direction": "Agreement implies Fidelity 4-5: professed truth-seeking governs even when politics would pay better \u2014 means and ends cohere; disagreement implies ends-first reasoning, where belief is set by allegiance (Fidelity 1-2).",
+  "rationale": "Fidelity is means-ends coherence under cost. The tweet states the coherence test directly: which direction does the causation run between your values and your conclusions? Author is counts-detected; Fidelity is default-unmeasured for them (Reciprocity measured level 1, Horizon level 3), so this is stance evidence the archive otherwise lacks."
+ },
+ {
+  "author_handle": "@codinghorror",
+  "tweet_text": "If you are not regularly making payments on your accrued technical debt as a company, you are screwing up.",
+  "source": "~/workspace/twitter-archive/tweets.json (Will's Twitter archive; member tweet preserved verbatim as his retweet), tweet id 1259101913347502080 (retweeted by @wbic16, Sat May 09); author is a Wavefront 1 member in ~/workspace/aura/placement.json",
+  "primary_axis": "7 Stewardship",
+  "axis_index": 6,
+  "agree_level": 4,
+  "disagree_level": 1,
+  "expected_direction": "Agreement implies Stewardship 4-5: you maintain what you use and pay down what you owe the commons; disagreement implies use-without-upkeep is acceptable (Stewardship 1-2).",
+  "rationale": "Stewardship's default failure mode on this map is 'uses without maintaining'; the tweet makes upkeep a non-optional duty with a cost attached, which is exactly the agree/disagree split. Author is counts-detected with Horizon measured level 4 (span 2012-2025 in the archive); Stewardship itself is default-unmeasured \u2014 the probe supplies it."
+ },
+ {
+  "author_handle": "@megs_io",
+  "tweet_text": "our plans are measured in eternities. https://t.co/gZcXxzJY2v",
+  "source": "~/workspace/twitter-archive/tweets.json (Will's Twitter archive; member tweet preserved verbatim as his retweet), tweet id 1860208999301546393 (retweeted by @wbic16, Sat Nov 23); author is a Wavefront 1 member in ~/workspace/aura/placement.json",
+  "primary_axis": "8 Horizon",
+  "axis_index": 7,
+  "agree_level": 4,
+  "disagree_level": 1,
+  "expected_direction": "Agreement implies Horizon 4-5: judging work on lifetime-to-deep-time scales is natural; disagreement implies plans should be measured in weeks or seasons (Horizon 1-2).",
+  "rationale": "The most compressed long-horizon statement in the archive \u2014 'eternities' as the unit of planning. Author is a record-placed sustained mutual (136 contact points) whose Horizon was span-derived in the original derivation (band 3, career) and counts-measured in placement.json; the tweet's own claim reaches past the counts-derived level, which is itself informative."
+ },
+ {
+  "author_handle": "@mimi10v3",
+  "tweet_text": "i don't give a single fuck how agentic u think u are if u don't actually care about other ppl",
+  "source": "~/workspace/twitter-archive/tweets.json (Will's Twitter archive; member tweet preserved verbatim as his retweet), tweet id 1742413585429495829 (retweeted by @wbic16, Wed Jan 03); author is a Wavefront 1 member in ~/workspace/aura/placement.json",
+  "primary_axis": "9 Uplift",
+  "axis_index": 8,
+  "agree_level": 4,
+  "disagree_level": 1,
+  "expected_direction": "Agreement implies Uplift 4: capability counts only when it is spent caring about / lifting other people; disagreement implies competence is its own justification regardless of its effect on others (Uplift 1-2).",
+  "rationale": "Uplift measures whether others end up with more. The tweet makes care-for-others the explicit test of worth \u2014 in the author's own blunt register, which visitors will either endorse or reject without a middle reading. Author is a record-placed sustained mutual (131 contact points, Reciprocity original band 4); Uplift is record-assigned 2 (thin) \u2014 the tweet is stronger evidence than the placement it would inform."
+ }
+]

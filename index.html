@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aura — find your phext aura</title>
+<style>
+  :root { color-scheme: dark; }
+  body { background:#0b0e13; color:#e6e9ee; font-family: Georgia, 'Times New Roman', serif;
+         margin:0; padding:2rem 1rem 4rem; }
+  main { max-width: 44rem; margin: 0 auto; }
+  h1 { font-size: 2.4rem; margin: 0 0 .2rem; letter-spacing:.02em; }
+  h1 .dot { color:#e8b84b; }
+  .sub { color:#9aa4b0; margin-top:0; }
+  section { border-top:1px solid #232a35; padding:1.2rem 0; }
+  input[type=text] { background:#12161d; color:#e6e9ee; border:1px solid #2c3542;
+    padding:.5rem .7rem; font-size:1rem; width:16rem; border-radius:4px; }
+  button { background:#e8b84b; color:#14100a; border:0; padding:.55rem 1.1rem;
+    font-size:1rem; border-radius:4px; cursor:pointer; font-weight:bold; }
+  button:hover { background:#f2cd72; }
+  .cell { font-size:1.7rem; color:#e8b84b; font-family: ui-monospace, Menlo, monospace;
+    margin:.3rem 0; }
+  table.axes { border-collapse:collapse; margin:1rem 0; width:100%;
+    font-family: ui-monospace, Menlo, monospace; font-size:.92rem; }
+  table.axes th, table.axes td { border-bottom:1px solid #232a35; padding:.3rem .5rem;
+    text-align:left; }
+  table.axes td.lvl { color:#e8b84b; font-weight:bold; }
+  .measured { color:#7fc97f; } .defaulted { color:#c98a4b; }
+  .note { color:#9aa4b0; font-size:.92rem; }
+  .handle { color:#9aa4b0; font-size:1rem; }
+  .probe { border:1px solid #232a35; border-radius:6px; padding:.8rem 1rem; margin:.7rem 0;
+    background:#10141b; }
+  .probe .tweet { font-size:1.05rem; margin:.2rem 0; }
+  .probe .by { color:#9aa4b0; font-size:.88rem; margin:.2rem 0 .5rem; }
+  a { color:#e8b84b; }
+  footer { color:#5f6873; font-size:.85rem; border-top:1px solid #232a35;
+    padding-top:1rem; margin-top:2rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>aura<span class="dot">.</span></h1>
+  <p class="sub">Find your phext aura. Your score is your proximity to Will — or to
+  anyone in Wavefront 1 — measured from the archive's real contact history.
+  Proximity is measured, never claimed, so it can't be gamed.</p>
+
+  <section>
+    <h2>Wavefront 1 — are you already placed?</h2>
+    <p>Wavefront 1 is 522 accounts, placed into the Wavefront 2 field: nine
+    alignment axes at four levels each — 4<sup>9</sup> = 262,144 cells.</p>
+    <input type="text" id="handle" placeholder="@yourhandle" autocomplete="off">
+    <button id="lookup-btn">Look up</button>
+    <div id="lookup-result"></div>
+    <div id="probe-offer" style="display:none">
+      <p>Not in the dataset? The probe below is your way in.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Not in Wavefront 1 — the probe</h2>
+    <p>Ten tweets from Wavefront 1 members. Agree or disagree with each; how you
+    align with the wavefront positions you in Wavefront 2. The archive could only
+    measure two of the nine axes (Reciprocity and Horizon) — the probe measures
+    the stance axes directly, from your own answers.</p>
+    <div id="probes"></div>
+    <button id="score-btn">Place me</button>
+    <div id="probe-result"></div>
+  </section>
+
+  <section>
+    <h2>Sign in</h2>
+    <p><a href="https://phext.tech/api/auth/sso/aura?return=/">Sign in with phext.tech</a></p>
+    <p class="note">Sign-in is being switched on: the phext.tech SSO audience for
+    aura is registered by an operator step that is in flight. Until it lands, the
+    lookup and the probe work openly, and no placement is recorded — placements
+    bind to your SSO identity (one identity, one placement) once recording opens.</p>
+  </section>
+
+  <footer>Copyright © 2026 Phext, Inc. · aura.phext.io · placements are computed
+  from the Wavefront archive (placement data: remeasure of the 522, EE 2471);
+  defaults are flagged, never dressed as measurements.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
