@@ -2,7 +2,7 @@
 import { createRequire } from "module";
 import { readFileSync } from "fs";
 const require = createRequire(import.meta.url);
-const { cellOf, indexOf, manhattan, proximityToWill, scoreProbe, cornerMapPoints } = require("../app.js");
+const { cellOf, indexOf, manhattan, proximityToWill, scoreProbe, cornerMapPoints, layoutLabels } = require("../app.js");
 const placement = JSON.parse(readFileSync(new URL("../data/placement.json", import.meta.url)));
 const probes = JSON.parse(readFileSync(new URL("../probes.json", import.meta.url)));
 
@@ -52,5 +52,29 @@ eq("synth angle", sp[0].angleDeg, 30); // -90 + 3*40, spread 0
 eq("corner deterministic",
    JSON.stringify(cornerMapPoints(placement.members, will.levels, "@wbic16", 24)),
    JSON.stringify(pts));
+
+
+// 5. label layout — a crowded sector stays legible
+const bounds = { w: 520, h: 520, cx: 260, cy: 260, R: 196 };
+const overlap = (a, b) => Math.abs(a.x - b.x) * 2 < a.w + b.w &&
+                          Math.abs(a.y - b.y) * 2 < a.h + b.h;
+const crowd = [
+  { x: 300, y: 300, w: 92, h: 12, angleDeg: 150, r: 60 },
+  { x: 306, y: 303, w: 88, h: 12, angleDeg: 155, r: 64 },
+];
+const lay = layoutLabels(crowd, [], bounds);
+eq("crowd labels do not overlap",
+   overlap({ ...lay[0], w: 92, h: 12 }, { ...lay[1], w: 88, h: 12 }), false);
+eq("crowd second label displaced, leader drawn", lay[1].leader, true);
+eq("layout deterministic",
+   JSON.stringify(layoutLabels(crowd, [], bounds)), JSON.stringify(lay));
+const wall = [{ x: 300, y: 286, w: 110, h: 16 }];
+const lay2 = layoutLabels([crowd[0]], wall, bounds);
+eq("label avoids obstacle",
+   overlap({ ...lay2[0], w: 92, h: 12 }, wall[0]), false);
+const edge = [{ x: 505, y: 260, w: 92, h: 12, angleDeg: 0, r: 245 }];
+const lay3 = layoutLabels(edge, [], bounds);
+eq("label stays on canvas",
+   lay3[0].x + 46 <= 520 && lay3[0].x - 46 >= 0, true);
 
 process.exit(fail ? 1 : 0);

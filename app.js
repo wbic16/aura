@@ -65,6 +65,51 @@ function cornerMapPoints(members, levels, excludeHandle, n) {
     .slice(0, n || 24);
 }
 
+/* Label layout for the corner map — pure and deterministic.
+   items: [{x, y, w, h, angleDeg, r}] (label size, point in canvas px);
+   obstacles: [{x, y, w, h}] rects a label must avoid (sector names, dots).
+   Each label, in order, takes the first candidate that overlaps nothing
+   already placed and stays on the canvas: candidates start beside the
+   point and end pulled off the grid along the point's own direction.
+   leader=true when the label ended up away from its point — the caller
+   draws an arrow from the label to the exact point. */
+function layoutLabels(items, obstacles, bounds) {
+  const hit = (a, b) => Math.abs(a.x - b.x) * 2 < a.w + b.w &&
+                        Math.abs(a.y - b.y) * 2 < a.h + b.h;
+  const inside = r => r.x - r.w / 2 >= 2 && r.x + r.w / 2 <= bounds.w - 2 &&
+                      r.y - r.h / 2 >= 2 && r.y + r.h / 2 <= bounds.h - 2;
+  const placed = [];
+  return items.map(it => {
+    const cands = [];
+    const offs = [[0, -(it.h / 2 + 8)], [0, it.h / 2 + 8],
+                  [it.w / 2 + 8, 0], [-(it.w / 2 + 8), 0],
+                  [it.w / 2 + 6, -(it.h / 2 + 6)], [-(it.w / 2 + 6), -(it.h / 2 + 6)],
+                  [it.w / 2 + 6, it.h / 2 + 6], [-(it.w / 2 + 6), it.h / 2 + 6]];
+    offs.forEach(([ox, oy]) => cands.push({ x: it.x + ox, y: it.y + oy }));
+    const base = it.angleDeg * Math.PI / 180;
+    [26, 52, 78, 104].forEach(extra => {
+      [0, 20, -20, 40, -40].forEach(shift => {
+        const a = base + shift * Math.PI / 180;
+        const rr = Math.min(it.r + extra, bounds.R + 20);
+        cands.push({ x: bounds.cx + rr * Math.cos(a),
+                     y: bounds.cy + rr * Math.sin(a) });
+      });
+    });
+    let best = null, bestIdx = -1, bestHits = Infinity;
+    cands.forEach((c, idx) => {
+      const rect = { x: c.x, y: c.y, w: it.w, h: it.h };
+      if (!inside(rect)) return;
+      const hits = obstacles.concat(placed)
+        .filter(o => hit(rect, o)).length;
+      if (hits < bestHits) { best = c; bestIdx = idx; bestHits = hits; }
+    });
+    if (!best) { best = { x: it.x, y: it.y - (it.h / 2 + 8) }; bestIdx = 0; }
+    placed.push({ x: best.x, y: best.y, w: it.w, h: it.h });
+    return { x: best.x, y: best.y, leader: bestIdx > 0 };
+  });
+}
+
+
 /* Probe scoring — see PROBE-SCORING.md. answers: array of "agree"/"disagree"
    in probes.json order. Recognition (axis 0) has two probes: average, round
    half up, min 1. Every other axis has exactly one probe. */
@@ -86,7 +131,7 @@ function scoreProbe(probes, answers) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { AXES, WILL_LEVELS, cellOf, indexOf, manhattan,
                      proximityToWill, axisMeasured, nearestNeighbours, scoreProbe,
-                     cornerMapPoints };
+                     cornerMapPoints, layoutLabels };
 }
 
 /* ── browser wiring ─────────────────────────────────────────────── */
@@ -139,6 +184,11 @@ if (typeof document !== "undefined") {
     const dmax = Math.max(3, ...pts.map(p => p.distance));
     const R = W / 2 - 64;
     const rad = d => R * Math.sqrt(Math.max(d, 0.45) / dmax);
+    const proj = pts.map(p => {
+      const a = p.angleDeg * Math.PI / 180, r = rad(p.distance);
+      return { handle: p.handle, angleDeg: p.angleDeg, r,
+               px: cx + r * Math.cos(a), py: cy + r * Math.sin(a) };
+    });
     ctx.clearRect(0, 0, W, H);
     ctx.strokeStyle = "#232a35"; ctx.fillStyle = "#5f6873";
     ctx.font = "10px ui-monospace, Menlo, monospace"; ctx.lineWidth = 1;
@@ -147,28 +197,52 @@ if (typeof document !== "undefined") {
       ctx.beginPath(); ctx.arc(cx, cy, rad(d), 0, Math.PI * 2); ctx.stroke();
       ctx.fillText(String(d), cx + rad(d) * 0.7071 + 2, cy - rad(d) * 0.7071);
     }
-    ctx.fillStyle = "#9aa4b0"; ctx.font = "11px Georgia, serif";
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    AXES.forEach((ax, i) => {
+    ctx.font = "11px Georgia, serif";
+    const sectorRects = AXES.map((ax, i) => {
       const a = (-90 + i * 40) * Math.PI / 180;
-      ctx.fillText(ax, cx + (R + 34) * Math.cos(a), cy + (R + 34) * Math.sin(a));
+      return { label: ax, x: cx + (R + 34) * Math.cos(a),
+               y: cy + (R + 34) * Math.sin(a),
+               w: ctx.measureText(ax).width + 4, h: 13 };
     });
-    pts.forEach((p, i) => {
-      const a = p.angleDeg * Math.PI / 180, r = rad(p.distance);
-      const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+    proj.forEach(p => {
       ctx.fillStyle = "#7fc97f";
-      ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
-      if (i < 10) {
-        ctx.fillStyle = "#e6e9ee"; ctx.font = "11px Georgia, serif";
-        ctx.fillText(p.handle, x, y - 10);
-      }
+      ctx.beginPath(); ctx.arc(p.px, p.py, 3.5, 0, Math.PI * 2); ctx.fill();
     });
+    const labelItems = proj.slice(0, 10).map(p => ({
+      x: p.px, y: p.py, angleDeg: p.angleDeg, r: p.r,
+      w: ctx.measureText(p.handle).width + 4, h: 12 }));
+    const obstacles = sectorRects
+      .concat(proj.map(p => ({ x: p.px, y: p.py, w: 8, h: 8 })))
+      .concat([{ x: cx, y: cy - 14, w: 26, h: 13 },
+               { x: cx, y: cy, w: 11, h: 11 }]);
+    const layout = layoutLabels(labelItems, obstacles, { w: W, h: H, cx, cy, R });
+    ctx.strokeStyle = "#9aa4b0"; ctx.lineWidth = 1;
+    layout.forEach((L, i) => {
+      if (!L.leader) return;
+      const p = proj[i], it = labelItems[i];
+      const lx = Math.max(L.x - it.w / 2, Math.min(p.px, L.x + it.w / 2));
+      const ly = Math.max(L.y - it.h / 2, Math.min(p.py, L.y + it.h / 2));
+      const ang = Math.atan2(p.py - ly, p.px - lx);
+      ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(p.px, p.py); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(p.px, p.py);
+      ctx.lineTo(p.px - 6 * Math.cos(ang - 0.42), p.py - 6 * Math.sin(ang - 0.42));
+      ctx.moveTo(p.px, p.py);
+      ctx.lineTo(p.px - 6 * Math.cos(ang + 0.42), p.py - 6 * Math.sin(ang + 0.42));
+      ctx.stroke();
+    });
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "#e6e9ee";
+    layout.forEach((L, i) => ctx.fillText(proj[i].handle, L.x, L.y));
+    ctx.fillStyle = "#9aa4b0";
+    sectorRects.forEach(s => ctx.fillText(s.label, s.x, s.y));
     ctx.fillStyle = "#e8b84b";
     ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
     ctx.font = "bold 12px Georgia, serif";
     ctx.fillText("you", cx, cy - 14);
     ctx.textAlign = "start"; ctx.textBaseline = "alphabetic";
   }
+
   function showMember(m) {
     $("lookup-result").innerHTML =
       "<h3>" + esc(m.name) + " <span class='handle'>" + esc(m.handle) + "</span></h3>" +
