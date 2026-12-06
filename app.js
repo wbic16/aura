@@ -40,6 +40,31 @@ function nearestNeighbours(members, levels, excludeHandle, n) {
     .sort((x, y) => x.distance - y.distance || (x.handle < y.handle ? -1 : 1))
     .slice(0, n || 3);
 }
+
+/* Corner map — the visitor's particular corner of the field.
+   For each of the nearest n members: distance = manhattan steps from the
+   visitor; direction = the axis of greatest difference (nine axes, one
+   40-degree sector each, Recognition at top, clockwise), spread within
+   the sector by the signed delta on the next-greatest axis. A pure,
+   deterministic function of the two cells — no randomness anywhere. */
+function cornerMapPoints(members, levels, excludeHandle, n) {
+  const ex = (excludeHandle || "").toLowerCase();
+  return members
+    .filter(m => m.handle.toLowerCase() !== ex)
+    .map(m => {
+      const deltas = m.levels.map((v, i) => v - levels[i]);
+      const order = deltas.map((d, i) => i)
+        .sort((a, b) => Math.abs(deltas[b]) - Math.abs(deltas[a]) || a - b);
+      const dom = order[0];
+      const spread = Math.max(-1, Math.min(1, (deltas[order[1]] || 0) / 3)) * 16;
+      return { handle: m.handle, name: m.name, cell: m.cell,
+               distance: manhattan(levels, m.levels),
+               dominantAxis: AXES[dom], angleDeg: -90 + dom * 40 + spread };
+    })
+    .sort((x, y) => x.distance - y.distance || (x.handle < y.handle ? -1 : 1))
+    .slice(0, n || 24);
+}
+
 /* Probe scoring — see PROBE-SCORING.md. answers: array of "agree"/"disagree"
    in probes.json order. Recognition (axis 0) has two probes: average, round
    half up, min 1. Every other axis has exactly one probe. */
@@ -60,7 +85,8 @@ function scoreProbe(probes, answers) {
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { AXES, WILL_LEVELS, cellOf, indexOf, manhattan,
-                     proximityToWill, axisMeasured, nearestNeighbours, scoreProbe };
+                     proximityToWill, axisMeasured, nearestNeighbours, scoreProbe,
+                     cornerMapPoints };
 }
 
 /* ── browser wiring ─────────────────────────────────────────────── */
@@ -87,15 +113,61 @@ if (typeof document !== "undefined") {
     return "<table class='axes'><tr><th>Axis</th><th>Level</th><th>Evidence</th></tr>" +
            rows + "</table>";
   }
-  function proximityBlock(levels, excludeHandle) {
+  function proximityBlock(levels, excludeHandle, mapId) {
     const pw = proximityToWill(levels);
     const nn = nearestNeighbours(MEMBERS, levels, excludeHandle, 3);
-    let h = "<p>Proximity to Will (@wbic16): <strong>" + pw.pct +
+    let h = "<p>Alignment to Wavefront 1: <strong>" + pw.pct +
             "%</strong> — distance " + pw.distance + " of 27 across the nine axes.</p>";
     h += "<p>Nearest Wavefront 1 neighbours:</p><ul>";
     nn.forEach(m => { h += "<li>" + esc(m.handle) + " (" + esc(m.name) +
       ") — distance " + m.distance + ", cell " + esc(m.cell) + "</li>"; });
-    return h + "</ul>";
+    h += "</ul>";
+    h += "<canvas id='" + mapId + "' class='corner-map' width='520' height='520'></canvas>" +
+      "<p class='note'>Your corner of the Exocortex: you at the center, your nearest " +
+      "Wavefront 1 members around you. Each direction is one of the nine axes — a member " +
+      "lies toward the axis where they differ from you most; the rings are alignment " +
+      "distance in cell steps.</p>";
+    return h;
+  }
+
+  function drawCornerMap(canvasId, levels, excludeHandle) {
+    const cv = $(canvasId);
+    if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height, cx = W / 2, cy = H / 2;
+    const pts = cornerMapPoints(MEMBERS, levels, excludeHandle, 24);
+    const dmax = Math.max(3, ...pts.map(p => p.distance));
+    const R = W / 2 - 64;
+    const rad = d => R * Math.sqrt(Math.max(d, 0.45) / dmax);
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = "#232a35"; ctx.fillStyle = "#5f6873";
+    ctx.font = "10px ui-monospace, Menlo, monospace"; ctx.lineWidth = 1;
+    const step = dmax > 10 ? 2 : 1;
+    for (let d = step; d <= dmax; d += step) {
+      ctx.beginPath(); ctx.arc(cx, cy, rad(d), 0, Math.PI * 2); ctx.stroke();
+      ctx.fillText(String(d), cx + rad(d) * 0.7071 + 2, cy - rad(d) * 0.7071);
+    }
+    ctx.fillStyle = "#9aa4b0"; ctx.font = "11px Georgia, serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    AXES.forEach((ax, i) => {
+      const a = (-90 + i * 40) * Math.PI / 180;
+      ctx.fillText(ax, cx + (R + 34) * Math.cos(a), cy + (R + 34) * Math.sin(a));
+    });
+    pts.forEach((p, i) => {
+      const a = p.angleDeg * Math.PI / 180, r = rad(p.distance);
+      const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+      ctx.fillStyle = "#7fc97f";
+      ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
+      if (i < 10) {
+        ctx.fillStyle = "#e6e9ee"; ctx.font = "11px Georgia, serif";
+        ctx.fillText(p.handle, x, y - 10);
+      }
+    });
+    ctx.fillStyle = "#e8b84b";
+    ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.font = "bold 12px Georgia, serif";
+    ctx.fillText("you", cx, cy - 14);
+    ctx.textAlign = "start"; ctx.textBaseline = "alphabetic";
   }
   function showMember(m) {
     $("lookup-result").innerHTML =
@@ -103,11 +175,12 @@ if (typeof document !== "undefined") {
       "<p class='cell'>" + esc(m.cell) + "</p>" +
       "<p>Cell index " + m.cell_index.toLocaleString() + " of 262,144 · class " +
       esc(m.class_) + "</p>" + axisTable(m.levels, m) +
-      proximityBlock(m.levels, m.handle) +
+      proximityBlock(m.levels, m.handle, "lookup-map") +
       "<p class='note'>Axes marked <em>default — unmeasured</em> carry the original " +
       "derivation's flat defaults: the archive holds Will's side of the conversation " +
       "only, so there was nothing first-person to measure. They are shown as defaults, " +
       "never as measurements.</p>";
+    drawCornerMap("lookup-map", m.levels, m.handle);
   }
   function doLookup() {
     let h = $("handle").value.trim().toLowerCase();
@@ -144,7 +217,7 @@ if (typeof document !== "undefined") {
     $("probe-result").innerHTML =
       "<h3>Your Wavefront 2 cell</h3><p class='cell'>" + cellOf(levels) + "</p>" +
       "<p>Cell index " + indexOf(levels).toLocaleString() + " of 262,144</p>" +
-      axisTable(levels, null) + proximityBlock(levels, null) +
+      axisTable(levels, null) + proximityBlock(levels, null, "probe-map") +
       "<p class='note'>Placement into Wavefront 2 is <strong>permanent</strong> and " +
       "binds to your phext.tech SSO identity — one identity, one placement. Your " +
       "<em>position</em> is not frozen: you may reposition during Wavefront 2's era, " +
@@ -153,6 +226,7 @@ if (typeof document !== "undefined") {
       "<p class='note'><strong>Computed, not yet recorded.</strong> Recording opens " +
       "when phext.tech SSO for aura is switched on — that is an operator step in " +
       "flight, and nothing about this result has been stored anywhere.</p>";
+    drawCornerMap("probe-map", levels, null);
   }
   window.addEventListener("DOMContentLoaded", () => {
     fetch("data/placement.json").then(r => r.json()).then(d => { MEMBERS = d.members; });
