@@ -67,9 +67,15 @@
   </div>
   <div class="banner" role="note">
     <p><strong>The Exocortex is opt-in.</strong> Wavefront 1 was chosen from the archive; Wavefront 2 chooses.
-    This map shows only what <code>data/placement.json</code> already publishes — 522 placements
-    made from the archive, not by the people placed. Nothing about you is read, sent or stored here.</p>
+    Wavefront 1 placements were made from the archive, not by the people placed — so the map shows
+    <strong>only people who signed in and approved it</strong>, and each can withdraw at any time. It shows
+    nothing about anyone else, not even a count. The rest of the field is just the field.</p>
   </div>
+
+  <section id="consent" aria-labelledby="consent-h" class="banner" style="border-color:var(--line);background:#0e131b">
+    <h2 id="consent-h" style="font-size:1.1rem;margin:.1rem 0">Your placement — shown only if you say so</h2>
+    <div id="consent-body" aria-live="polite"></div>
+  </section>
 
   <noscript><p>The map needs JavaScript. Nothing is sent anywhere either way.</p></noscript>
 
@@ -89,8 +95,8 @@
         <button type="button" class="chip" id="chip-open_water" aria-pressed="true"><i style="background:hsl(200,75%,62%)"></i>Open water</button>
         <button type="button" class="chip" id="chip-hearth" aria-pressed="true"><i style="background:hsl(42,92%,62%)"></i>Hearth</button>
         <button type="button" class="chip" id="chip-shoals" aria-pressed="true"><i style="background:hsl(330,75%,62%)"></i>Shoals</button>
-        <button type="button" class="chip" id="wander"><i style="border:1px solid #8a94a0"></i>Frontier — wander to an empty cell</button>
-        <button type="button" class="chip" id="zw1">Zoom to Wavefront 1</button>
+        <button type="button" class="chip" id="wander"><i style="border:1px solid #8a94a0"></i>Frontier — wander to a cell no one has shown</button>
+        <button type="button" class="chip" id="zw1">Zoom to the people shown</button>
       </div>
       <p class="status" id="status" role="status" aria-live="polite">Loading the map…</p>
     </div>
@@ -110,18 +116,20 @@
 
       <section class="detail" id="detail" aria-live="polite" aria-labelledby="detail-h" style="border-top:0;padding-top:.6rem">
         <h2 id="detail-h">Pick a cell</h2>
-        <p>Tap or click a cell — any cell, occupied or empty — to see its aura and who stands there. The field is a quadtree: each zoom step splits the cell by the next axis, in order, from Recognition to Uplift. Almost all of this space is frontier; the empty coordinates are part of the map's meaning.</p>
+        <p>Tap or click a cell — any cell, occupied or empty — to see its aura and who has chosen to be shown there. The field is a quadtree: each zoom step splits the cell by the next axis, in order, from Recognition to Uplift. Almost all of this space is frontier; the coordinates no one has shown are part of the map's meaning.</p>
         <p class="note">Nearby on the screen is not the same as aligned: use the stepper below a cell to walk one axis at a time.</p>
-        <h3>Wavefront 1 cells</h3>
+        <h3>Cells with people shown</h3>
         <div class="cells" id="cells"></div>
       </section>
+
     </div>
   </div>
 
-  <footer>Copyright © 2026 Phext, Inc. · aura.phext.io · the map reads <code>data/placement.json</code>
-  when you open it (and again on Reload), not a baked copy. Placement is location, not judgment.</footer>
+  <footer>Copyright © 2026 Phext, Inc. · aura.phext.io · the map reads the approved-only list
+  (<code>/api/placements</code>) when you open it and when anyone approves or withdraws, not a baked copy. Placement is location, not judgment.</footer>
 </main>
 <script src="aura-art.js"></script>
 <script src="map.js"></script>
+<script src="consent.js"></script>
 </body>
 </html>

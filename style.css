@@ -23,6 +23,9 @@
   button { background: var(--gold); color:#14100a; border:0; padding:.6rem 1.2rem; min-height:44px;
     font-size:1rem; font-family: inherit; border-radius:6px; cursor:pointer; font-weight:bold; }
   button:hover { background: var(--gold-hi); }
+  a.button { display:inline-block; background: var(--gold); color:#14100a; padding:.6rem 1.2rem; min-height:44px;
+    box-sizing:border-box; line-height:1.7rem; border-radius:6px; font-weight:bold; text-decoration:none; }
+  a.button:hover { background: var(--gold-hi); }
   button.secondary { background: transparent; color: var(--gold); border: 1px solid #5a4a22; font-weight: normal; }
   button.secondary:hover { background: #1d1a12; }
   button:disabled { opacity: .5; cursor: default; }

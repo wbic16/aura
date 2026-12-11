@@ -42,7 +42,9 @@
     <h2 id="lookup-h">Wavefront 1 — are you already placed?</h2>
     <p>Wavefront 1 is 522 accounts, placed into the Wavefront 2 field: nine
     alignment axes at four levels each — 4<sup>9</sup> = 262,144 cells. Those placements were made
-    from the archive, not by the people placed.</p>
+    from the archive, not by the people placed, so <strong>nobody is shown here until they sign in and
+    approve it</strong> (below). Looking up a handle shows a placement only for someone who has
+    approved; for anyone else it shows nothing — and does not say whether they are placed.</p>
     <form id="lookup-form" class="row" autocomplete="off">
       <label for="handle" class="note" style="flex-basis:100%">X handle</label>
       <input type="text" id="handle" name="handle" placeholder="@yourhandle" autocomplete="off"
@@ -56,6 +58,12 @@
     </div>
   </section>
 
+  <section id="consent" aria-labelledby="consent-h">
+    <h2 id="consent-h">Your placement — shown only if you say so</h2>
+    <div id="consent-body" aria-live="polite"><noscript><p>Approving needs JavaScript. Until you do,
+    nobody is shown.</p></noscript></div>
+  </section>
+
   <section id="step-in" aria-labelledby="stepin-h">
     <h2 id="stepin-h">Step in — only if you choose to</h2>
     <p><a href="https://phext.tech/api/auth/sso/aura?return=/">Sign in with phext.tech</a></p>
@@ -67,10 +75,11 @@
   </section>
 
   <footer>Copyright © 2026 Phext, Inc. · aura.phext.io · placements are computed
-  from the Wavefront archive (placement data: remeasure of the 522, EE 2471);
+  from the Wavefront archive (remeasure of the 522, EE 2471) and shown only with the person's approval;
   defaults are flagged, never dressed as measurements.</footer>
 </main>
 <script src="aura-art.js"></script>
 <script src="app.js"></script>
+<script src="consent.js"></script>
 </body>
 </html>

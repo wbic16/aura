@@ -6,12 +6,14 @@
    quadtree. Axis i (Recognition first) contributes one base-4 digit, which
    picks a quadrant at depth i+1: level 1 top-left, 2 top-right, 3 bottom-left,
    4 bottom-right. Zooming in is therefore walking the axes in order. Nothing
-   here is random and nothing is baked: placements are read from
-   data/placement.json each time the page opens (and on Reload).
+   here is random and nothing is baked: people are read from /api/placements
+   each time the page opens (and on Reload, and whenever someone approves or
+   withdraws).
 
-   Opt-in: the map shows only fields placement.json already publishes
-   (handle, name, class, region, nine levels, evidence flags). It adds
-   nothing about anyone. SHOW_REGIONS can switch region display off. */
+   Opt-in: /api/placements returns only people who signed in and approved
+   being shown (handle, name, class, region, nine levels, evidence flags).
+   The map never counts, hints at or draws anyone else. SHOW_REGIONS can
+   switch region display off. */
 
 const MAP_AXES = ["Recognition", "Comprehension", "Consent", "Trust", "Reciprocity",
                   "Fidelity", "Stewardship", "Horizon", "Uplift"];
@@ -343,8 +345,8 @@ if (typeof document !== "undefined") {
     h += "<div class='aura-wrap' style='max-width:22rem'>" + AuraArt.auraSVG(l, { id: "aura-map", measured: measured }) + "</div>";
     if (measured && measured.some(v => !v)) h += "<p class='aura-key'>Faint petals with hollow, dashed tips: no account here has a measured value on that axis — a default, never a measurement.</p>";
     h += gr
-      ? "<p><strong>" + gr.count + "</strong> Wavefront 1 account" + (gr.count === 1 ? " stands" : "s stand") + " here. Sharing a cell means sharing a stance — nothing more, and nothing less.</p>"
-      : "<p><strong>Frontier.</strong> No Wavefront 1 account stands in this cell — a stance nobody has taken yet. Wavefront 2 chooses: <a href='./#probe'>see your own aura</a>, and step in only if you want to.</p>";
+      ? "<p><strong>" + gr.count + "</strong> " + (gr.count === 1 ? "person who has" : "people who have") + " approved being shown " + (gr.count === 1 ? "stands" : "stand") + " here. Sharing a cell means sharing a stance — nothing more, and nothing less.</p>"
+      : "<p><strong>Frontier.</strong> No one is shown in this cell. People appear on the map only after they sign in and approve it. Wavefront 2 chooses: <a href='./#probe'>see your own aura</a>, and step in only if you want to.</p>";
     h += "<div class='row'><button type='button' class='secondary' id='d-zoom'>Zoom to cell</button>" +
          "<button type='button' class='secondary' id='d-copy'>Copy link to this cell</button></div><p class='note' id='d-msg' role='status'></p>";
     h += "<h3>Walk the field</h3><div class='stepper'>";
@@ -361,9 +363,9 @@ if (typeof document !== "undefined") {
       });
       h += "</ul>";
       if (gr.count > state.shown) h += "<button type='button' class='secondary' id='d-more'>Show " + Math.min(40, gr.count - state.shown) + " more of " + (gr.count - state.shown) + "</button>";
-      h += "<p class='note'>Only what data/placement.json already publishes. These placements were made from the archive, not by the people placed.</p>";
+      h += "<p class='note'>Shown because each person signed in and approved it. They can withdraw at any time.</p>";
     }
-    h += "<h3>Wavefront 1 cells</h3><div class='cells' id='cells'>" + cellButtons() + "</div>";
+    h += "<h3>Cells with people shown</h3><div class='cells' id='cells'>" + cellButtons() + "</div>";
     $("detail").innerHTML = h;
     $("d-zoom").addEventListener("click", () => flyToCell(l, 40));
     $("d-copy").addEventListener("click", () => {
@@ -398,7 +400,7 @@ if (typeof document !== "undefined") {
     if (!q.trim()) { out.innerHTML = ""; schedule(); return; }
     out.innerHTML = res.length
       ? res.map(m => "<li><button type='button' data-cell='" + esc(m.cell) + "'>" + esc(m.handle) + " <span class='m'>" + esc(m.cell) + "</span></button></li>").join("")
-      : "<li class='note'>No Wavefront 1 placement matches “" + esc(q.trim()) + "”.</li>";
+      : "<li class='note'>No one shown matches “" + esc(q.trim()) + "”.</li>";
     out.querySelectorAll("button").forEach(b => b.addEventListener("click", () => selectCell(parseCell(b.dataset.cell), true)));
     schedule();
   }
@@ -431,9 +433,9 @@ if (typeof document !== "undefined") {
     let n = 0, c = 0;
     GROUPS.forEach(g => { if (groupMatches(g, f)) { n += g.count; c++; } });
     const t = META.loaded ? META.loaded.toLocaleTimeString() : "";
-    $("status").innerHTML = "Live data: <strong>" + MEMBERS.length + "</strong> placements in <strong>" + GROUPS.size +
-      "</strong> of 262,144 cells, read from <code>data/placement.json</code> at " + esc(t) + ". " +
-      (anyAxis || Object.values(f.regions).some(v => !v) ? "<strong>" + n + "</strong> accounts in " + c + " cells match your filters. " : "") +
+    $("status").innerHTML = "<strong>" + MEMBERS.length + "</strong> " + (MEMBERS.length === 1 ? "person has" : "people have") +
+      " approved being shown, read live from <code>/api/placements</code> at " + esc(t) + ". " +
+      (anyAxis || Object.values(f.regions).some(v => !v) ? "<strong>" + n + "</strong> shown in " + c + " cell" + (c === 1 ? "" : "s") + " match your filters. " : "") +
       "<button type='button' class='secondary' id='reload' style='min-height:32px;padding:0 .7rem;font-size:.85rem'>Reload data</button>";
     $("reload").addEventListener("click", load);
   }
@@ -441,7 +443,7 @@ if (typeof document !== "undefined") {
   /* ── data (live: fetched when the page opens, revalidated on Reload) ── */
   function load() {
     $("status").textContent = "Loading the map…";
-    return fetch("data/placement.json", { cache: "no-cache" })
+    return fetch("api/placements", { cache: "no-store" })
       .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(d => {
         MEMBERS = d.members || []; GROUPS = groupByCell(MEMBERS);
@@ -450,7 +452,7 @@ if (typeof document !== "undefined") {
         if (state.sel) renderDetail();
         schedule();
       })
-      .catch(err => { $("status").innerHTML = "<span class='msg'>Couldn't load the placement data (" + esc(err.message) +
+      .catch(err => { $("status").innerHTML = "<span class='msg'>Couldn't load the map data (" + esc(err.message) +
         "). Check your connection and <button type='button' class='secondary' id='retry' style='min-height:32px;padding:0 .7rem'>try again</button>.</span>";
         $("retry").addEventListener("click", load); });
   }
@@ -461,6 +463,7 @@ if (typeof document !== "undefined") {
     else if (h.q) { $("q").value = h.q; runSearch(); const m = searchMembers(MEMBERS, h.q, 1)[0]; if (m) selectCell(m.levels, true); }
   }
   window.addEventListener("hashchange", applyHash);
+  window.addEventListener("aura:consent-changed", () => { load(); });
   window.addEventListener("resize", resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
 

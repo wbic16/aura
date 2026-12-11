@@ -1,0 +1,701 @@
+{
+ "field": "Wavefront 2: 9 axes x 4 levels = 4^9 = 262,144 cells",
+ "axes": [
+  "Recognition",
+  "Comprehension",
+  "Consent",
+  "Trust",
+  "Reciprocity",
+  "Fidelity",
+  "Stewardship",
+  "Horizon",
+  "Uplift"
+ ],
+ "generated_by": "tests/fixtures \u2014 synthetic people, not real accounts",
+ "members": [
+  {
+   "handle": "@demo_aria",
+   "name": "Aria Demo",
+   "class_": "counts (detected)",
+   "region_original": "open_water",
+   "kind_original": "detected",
+   "coordinate_original": "9.9.9/9.9.9/9.9.9",
+   "values_original": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "continuous_scores": {
+    "Recognition": 0.5,
+    "Comprehension": 0.5,
+    "Consent": 0.5,
+    "Trust": 0.5,
+    "Reciprocity": 0.5,
+    "Fidelity": 0.5,
+    "Stewardship": 0.5,
+    "Horizon": 0.5,
+    "Uplift": 0.5
+   },
+   "levels": [
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    2,
+    3,
+    2
+   ],
+   "cell": "3.3.3/3.4.3/2.3.2",
+   "cell_index": 175001,
+   "score_sources": {
+    "Recognition": "default-unmeasured: fixture default",
+    "Comprehension": "default-unmeasured: fixture default",
+    "Consent": "measured: fixture evidence",
+    "Trust": "measured: fixture evidence",
+    "Reciprocity": "measured: fixture evidence",
+    "Fidelity": "measured: fixture evidence",
+    "Stewardship": "measured: fixture evidence",
+    "Horizon": "measured: fixture evidence",
+    "Uplift": "measured: fixture evidence"
+   },
+   "counts": {
+    "tweets": 1
+   }
+  },
+  {
+   "handle": "@demo_basil",
+   "name": "Basil Demo",
+   "class_": "counts (detected)",
+   "region_original": "open_water",
+   "kind_original": "detected",
+   "coordinate_original": "9.9.9/9.9.9/9.9.9",
+   "values_original": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "continuous_scores": {
+    "Recognition": 0.5,
+    "Comprehension": 0.5,
+    "Consent": 0.5,
+    "Trust": 0.5,
+    "Reciprocity": 0.5,
+    "Fidelity": 0.5,
+    "Stewardship": 0.5,
+    "Horizon": 0.5,
+    "Uplift": 0.5
+   },
+   "levels": [
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    2,
+    3,
+    2
+   ],
+   "cell": "3.3.3/3.4.3/2.3.2",
+   "cell_index": 175001,
+   "score_sources": {
+    "Recognition": "measured: fixture evidence",
+    "Comprehension": "measured: fixture evidence",
+    "Consent": "measured: fixture evidence",
+    "Trust": "measured: fixture evidence",
+    "Reciprocity": "measured: fixture evidence",
+    "Fidelity": "measured: fixture evidence",
+    "Stewardship": "measured: fixture evidence",
+    "Horizon": "measured: fixture evidence",
+    "Uplift": "measured: fixture evidence"
+   },
+   "counts": {
+    "tweets": 1
+   }
+  },
+  {
+   "handle": "@demo_cedar",
+   "name": "Cedar Demo",
+   "class_": "counts (detected)",
+   "region_original": "open_water",
+   "kind_original": "detected",
+   "coordinate_original": "9.9.9/9.9.9/9.9.9",
+   "values_original": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "continuous_scores": {
+    "Recognition": 0.5,
+    "Comprehension": 0.5,
+    "Consent": 0.5,
+    "Trust": 0.5,
+    "Reciprocity": 0.5,
+    "Fidelity": 0.5,
+    "Stewardship": 0.5,
+    "Horizon": 0.5,
+    "Uplift": 0.5
+   },
+   "levels": [
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    2,
+    3,
+    2
+   ],
+   "cell": "3.3.3/3.4.3/2.3.2",
+   "cell_index": 175001,
+   "score_sources": {
+    "Recognition": "measured: fixture evidence",
+    "Comprehension": "measured: fixture evidence",
+    "Consent": "measured: fixture evidence",
+    "Trust": "measured: fixture evidence",
+    "Reciprocity": "measured: fixture evidence",
+    "Fidelity": "default-unmeasured: fixture default",
+    "Stewardship": "measured: fixture evidence",
+    "Horizon": "measured: fixture evidence",
+    "Uplift": "measured: fixture evidence"
+   },
+   "counts": {
+    "tweets": 1
+   }
+  },
+  {
+   "handle": "@demo_dara",
+   "name": "Dara Demo",
+   "class_": "counts (detected)",
+   "region_original": "open_water",
+   "kind_original": "detected",
+   "coordinate_original": "9.9.9/9.9.9/9.9.9",
+   "values_original": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "continuous_scores": {
+    "Recognition": 0.5,
+    "Comprehension": 0.5,
+    "Consent": 0.5,
+    "Trust": 0.5,
+    "Reciprocity": 0.5,
+    "Fidelity": 0.5,
+    "Stewardship": 0.5,
+    "Horizon": 0.5,
+    "Uplift": 0.5
+   },
+   "levels": [
+    4,
+    4,
+    4,
+    2,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "cell": "4.4.4/2.4.4/4.4.4",
+   "cell_index": 260095,
+   "score_sources": {
+    "Recognition": "measured: fixture evidence",
+    "Comprehension": "measured: fixture evidence",
+    "Consent": "measured: fixture evidence",
+    "Trust": "measured: fixture evidence",
+    "Reciprocity": "measured: fixture evidence",
+    "Fidelity": "measured: fixture evidence",
+    "Stewardship": "measured: fixture evidence",
+    "Horizon": "measured: fixture evidence",
+    "Uplift": "measured: fixture evidence"
+   },
+   "counts": {
+    "tweets": 1
+   }
+  },
+  {
+   "handle": "@demo_ember",
+   "name": "Ember Demo",
+   "class_": "counts (detected)",
+   "region_original": "hearth",
+   "kind_original": "detected",
+   "coordinate_original": "9.9.9/9.9.9/9.9.9",
+   "values_original": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "continuous_scores": {
+    "Recognition": 0.5,
+    "Comprehension": 0.5,
+    "Consent": 0.5,
+    "Trust": 0.5,
+    "Reciprocity": 0.5,
+    "Fidelity": 0.5,
+    "Stewardship": 0.5,
+    "Horizon": 0.5,
+    "Uplift": 0.5
+   },
+   "levels": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    4,
+    4
+   ],
+   "cell": "4.4.4/4.4.4/3.4.4",
+   "cell_index": 262127,
+   "score_sources": {
+    "Recognition": "measured: fixture evidence",
+    "Comprehension": "measured: fixture evidence",
+    "Consent": "default-unmeasured: fixture default",
+    "Trust": "measured: fixture evidence",
+    "Reciprocity": "measured: fixture evidence",
+    "Fidelity": "measured: fixture evidence",
+    "Stewardship": "measured: fixture evidence",
+    "Horizon": "measured: fixture evidence",
+    "Uplift": "measured: fixture evidence"
+   },
+   "counts": {
+    "tweets": 1
+   }
+  },
+  {
+   "handle": "@demo_fern",
+   "name": "Fern Demo",
+   "class_": "counts (detected)",
+   "region_original": "shoals",
+   "kind_original": "detected",
+   "coordinate_original": "9.9.9/9.9.9/9.9.9",
+   "values_original": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "continuous_scores": {
+    "Recognition": 0.5,
+    "Comprehension": 0.5,
+    "Consent": 0.5,
+    "Trust": 0.5,
+    "Reciprocity": 0.5,
+    "Fidelity": 0.5,
+    "Stewardship": 0.5,
+    "Horizon": 0.5,
+    "Uplift": 0.5
+   },
+   "levels": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2
+   ],
+   "cell": "1.2.1/1.2.1/1.1.2",
+   "cell_index": 16641,
+   "score_sources": {
+    "Recognition": "measured: fixture evidence",
+    "Comprehension": "measured: fixture evidence",
+    "Consent": "measured: fixture evidence",
+    "Trust": "measured: fixture evidence",
+    "Reciprocity": "measured: fixture evidence",
+    "Fidelity": "measured: fixture evidence",
+    "Stewardship": "measured: fixture evidence",
+    "Horizon": "measured: fixture evidence",
+    "Uplift": "measured: fixture evidence"
+   },
+   "counts": {
+    "tweets": 1
+   }
+  },
+  {
+   "handle": "@demo_gale",
+   "name": "Gale Demo",
+   "class_": "counts (detected)",
+   "region_original": "open_water",
+   "kind_original": "detected",
+   "coordinate_original": "9.9.9/9.9.9/9.9.9",
+   "values_original": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "continuous_scores": {
+    "Recognition": 0.5,
+    "Comprehension": 0.5,
+    "Consent": 0.5,
+    "Trust": 0.5,
+    "Reciprocity": 0.5,
+    "Fidelity": 0.5,
+    "Stewardship": 0.5,
+    "Horizon": 0.5,
+    "Uplift": 0.5
+   },
+   "levels": [
+    2,
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    3
+   ],
+   "cell": "2.3.2/3.3.2/3.2.3",
+   "cell_index": 105062,
+   "score_sources": {
+    "Recognition": "measured: fixture evidence",
+    "Comprehension": "measured: fixture evidence",
+    "Consent": "measured: fixture evidence",
+    "Trust": "measured: fixture evidence",
+    "Reciprocity": "measured: fixture evidence",
+    "Fidelity": "measured: fixture evidence",
+    "Stewardship": "measured: fixture evidence",
+    "Horizon": "default-unmeasured: fixture default",
+    "Uplift": "measured: fixture evidence"
+   },
+   "counts": {
+    "tweets": 1
+   }
+  },
+  {
+   "handle": "@demo_hollis",
+   "name": "Hollis Demo",
+   "class_": "counts (detected)",
+   "region_original": "open_water",
+   "kind_original": "detected",
+   "coordinate_original": "9.9.9/9.9.9/9.9.9",
+   "values_original": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "continuous_scores": {
+    "Recognition": 0.5,
+    "Comprehension": 0.5,
+    "Consent": 0.5,
+    "Trust": 0.5,
+    "Reciprocity": 0.5,
+    "Fidelity": 0.5,
+    "Stewardship": 0.5,
+    "Horizon": 0.5,
+    "Uplift": 0.5
+   },
+   "levels": [
+    2,
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    3
+   ],
+   "cell": "2.3.2/3.3.2/3.2.3",
+   "cell_index": 105062,
+   "score_sources": {
+    "Recognition": "measured: fixture evidence",
+    "Comprehension": "measured: fixture evidence",
+    "Consent": "measured: fixture evidence",
+    "Trust": "measured: fixture evidence",
+    "Reciprocity": "measured: fixture evidence",
+    "Fidelity": "measured: fixture evidence",
+    "Stewardship": "measured: fixture evidence",
+    "Horizon": "measured: fixture evidence",
+    "Uplift": "measured: fixture evidence"
+   },
+   "counts": {
+    "tweets": 1
+   }
+  },
+  {
+   "handle": "@demo_iris",
+   "name": "Iris Demo",
+   "class_": "counts (detected)",
+   "region_original": "open_water",
+   "kind_original": "detected",
+   "coordinate_original": "9.9.9/9.9.9/9.9.9",
+   "values_original": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "continuous_scores": {
+    "Recognition": 0.5,
+    "Comprehension": 0.5,
+    "Consent": 0.5,
+    "Trust": 0.5,
+    "Reciprocity": 0.5,
+    "Fidelity": 0.5,
+    "Stewardship": 0.5,
+    "Horizon": 0.5,
+    "Uplift": 0.5
+   },
+   "levels": [
+    3,
+    2,
+    4,
+    3,
+    2,
+    3,
+    4,
+    3,
+    2
+   ],
+   "cell": "3.2.4/3.2.3/4.3.2",
+   "cell_index": 162233,
+   "score_sources": {
+    "Recognition": "measured: fixture evidence",
+    "Comprehension": "measured: fixture evidence",
+    "Consent": "measured: fixture evidence",
+    "Trust": "measured: fixture evidence",
+    "Reciprocity": "measured: fixture evidence",
+    "Fidelity": "measured: fixture evidence",
+    "Stewardship": "measured: fixture evidence",
+    "Horizon": "measured: fixture evidence",
+    "Uplift": "measured: fixture evidence"
+   },
+   "counts": {
+    "tweets": 1
+   }
+  },
+  {
+   "handle": "@demo_juno",
+   "name": "Juno Demo",
+   "class_": "counts (detected)",
+   "region_original": "open_water",
+   "kind_original": "detected",
+   "coordinate_original": "9.9.9/9.9.9/9.9.9",
+   "values_original": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "continuous_scores": {
+    "Recognition": 0.5,
+    "Comprehension": 0.5,
+    "Consent": 0.5,
+    "Trust": 0.5,
+    "Reciprocity": 0.5,
+    "Fidelity": 0.5,
+    "Stewardship": 0.5,
+    "Horizon": 0.5,
+    "Uplift": 0.5
+   },
+   "levels": [
+    4,
+    3,
+    3,
+    4,
+    3,
+    3,
+    4,
+    3,
+    3
+   ],
+   "cell": "4.3.3/4.3.3/4.3.3",
+   "cell_index": 241338,
+   "score_sources": {
+    "Recognition": "measured: fixture evidence",
+    "Comprehension": "default-unmeasured: fixture default",
+    "Consent": "measured: fixture evidence",
+    "Trust": "default-unmeasured: fixture default",
+    "Reciprocity": "measured: fixture evidence",
+    "Fidelity": "measured: fixture evidence",
+    "Stewardship": "measured: fixture evidence",
+    "Horizon": "measured: fixture evidence",
+    "Uplift": "measured: fixture evidence"
+   },
+   "counts": {
+    "tweets": 1
+   }
+  },
+  {
+   "handle": "@demo_kestrel",
+   "name": "Kestrel Demo",
+   "class_": "counts (detected)",
+   "region_original": "open_water",
+   "kind_original": "detected",
+   "coordinate_original": "9.9.9/9.9.9/9.9.9",
+   "values_original": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "continuous_scores": {
+    "Recognition": 0.5,
+    "Comprehension": 0.5,
+    "Consent": 0.5,
+    "Trust": 0.5,
+    "Reciprocity": 0.5,
+    "Fidelity": 0.5,
+    "Stewardship": 0.5,
+    "Horizon": 0.5,
+    "Uplift": 0.5
+   },
+   "levels": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "cell": "1.1.2/1.1.2/1.1.2",
+   "cell_index": 4161,
+   "score_sources": {
+    "Recognition": "measured: fixture evidence",
+    "Comprehension": "measured: fixture evidence",
+    "Consent": "measured: fixture evidence",
+    "Trust": "measured: fixture evidence",
+    "Reciprocity": "measured: fixture evidence",
+    "Fidelity": "measured: fixture evidence",
+    "Stewardship": "measured: fixture evidence",
+    "Horizon": "measured: fixture evidence",
+    "Uplift": "measured: fixture evidence"
+   },
+   "counts": {
+    "tweets": 1
+   }
+  },
+  {
+   "handle": "@demo_lark",
+   "name": "Lark Demo",
+   "class_": "counts (detected)",
+   "region_original": "open_water",
+   "kind_original": "detected",
+   "coordinate_original": "9.9.9/9.9.9/9.9.9",
+   "values_original": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "continuous_scores": {
+    "Recognition": 0.5,
+    "Comprehension": 0.5,
+    "Consent": 0.5,
+    "Trust": 0.5,
+    "Reciprocity": 0.5,
+    "Fidelity": 0.5,
+    "Stewardship": 0.5,
+    "Horizon": 0.5,
+    "Uplift": 0.5
+   },
+   "levels": [
+    3,
+    4,
+    3,
+    2,
+    3,
+    4,
+    2,
+    3,
+    4
+   ],
+   "cell": "3.4.3/2.3.4/2.3.4",
+   "cell_index": 190171,
+   "score_sources": {
+    "Recognition": "measured: fixture evidence",
+    "Comprehension": "measured: fixture evidence",
+    "Consent": "measured: fixture evidence",
+    "Trust": "measured: fixture evidence",
+    "Reciprocity": "measured: fixture evidence",
+    "Fidelity": "measured: fixture evidence",
+    "Stewardship": "measured: fixture evidence",
+    "Horizon": "measured: fixture evidence",
+    "Uplift": "measured: fixture evidence"
+   },
+   "counts": {
+    "tweets": 1
+   }
+  }
+ ]
+}

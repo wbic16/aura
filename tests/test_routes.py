@@ -11,7 +11,9 @@ from http.server import ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-os.environ.update(AURA_SSO_SECRET="test-only-not-a-secret", AURA_SESSION_SECRET="test-only-not-a-secret")
+import json, tempfile
+os.environ.update(AURA_SSO_SECRET="test-only-not-a-secret", AURA_SESSION_SECRET="test-only-not-a-secret",
+                  AURA_PHEXT_PATH=os.path.join(tempfile.mkdtemp(prefix="aura-routes-"), "aura.phext"))
 spec = importlib.util.spec_from_file_location("aura_app", os.path.join(ROOT, "app", "aura.py"))
 aura = importlib.util.module_from_spec(spec); spec.loader.exec_module(aura)
 
@@ -51,10 +53,36 @@ class Routes(unittest.TestCase):
 
     def test_everything_else_is_404(self):
         for p in ("/index.html", "/README.md", "/aura.phext", "/app/aura.py", "/tests/test_routes.py",
-                  "/.git/HEAD", "/.git/config", "/PROBES.md", "/data/", "/data/../app/aura.py",
+                  "/.git/HEAD", "/.git/config", "/PROBES.md", "/data/", "/data/placement.json", "/data/../app/aura.py",
                   "/../README.md", "/%2e%2e/README.md", "/map.js/../app/aura.py", "/deploy/deploy.sh"):
             st, _, _ = self.req("GET", p); self.assertEqual(st, 404, p)
             st, _, _ = self.req("HEAD", p); self.assertEqual(st, 404, "HEAD " + p)
+
+    def test_real_placement_data_is_not_public(self):
+        """The real 522-handle file stays on disk for the server only. Nobody has approved
+        anyone here, so no public response may contain any real handle."""
+        self.assertEqual(self.req("GET", "/data/placement.json")[0], 404)
+        self.assertEqual(self.req("HEAD", "/data/placement.json")[0], 404)
+        self.assertNotIn("/data/placement.json", aura.STATIC)
+        with open(os.path.join(ROOT, "data", "placement.json"), encoding="utf-8") as f:
+            handles = [m["handle"] for m in json.load(f)["members"]]
+        self.assertGreater(len(handles), 500)
+        st, hd, data = self.req("GET", "/api/placements"); self.assertEqual(st, 200)
+        self.assertEqual(json.loads(data)["members"], []); self.assertIn("no-store", hd["Cache-Control"])
+        # probes.json is public but stripped: the ten statements, none of Will's placement notes
+        st, _, data = self.req("GET", "/probes.json"); self.assertEqual(st, 200)
+        probes = json.loads(data); self.assertEqual(len(probes), 10)
+        for p in probes: self.assertEqual(set(p) - set(aura.PROBE_PUBLIC_FIELDS), set())
+        t = data.decode()
+        for word in ("rationale", "Wavefront 1 member", "default-unmeasured", "contact points", "record-placed",
+                     "placement.json", "expected_direction", "source"):
+            self.assertNotIn(word, t)
+        self.assertEqual(self.req("HEAD", "/probes.json")[0], 200)
+        probe_authors = {p["author_handle"] for p in probes}   # public tweet authors, not placements
+        for path in list(aura.STATIC) + ["/api/placements", "/api/me"]:
+            t = self.req("GET", path)[2].decode("utf-8", "replace")
+            for h in handles:
+                if h not in probe_authors: self.assertNotIn('"' + h + '"', t, path)
 
     def test_sso_and_write_path_unchanged(self):
         st, hd, _ = self.req("GET", "/login")

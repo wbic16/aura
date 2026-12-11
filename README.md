@@ -42,12 +42,21 @@ leads with the visitor's own choice: answer the ten statements, see the aura,
 nothing stored. Stepping in (SSO, recording) is a separate, later choice.
 Wavefront 1 placements were made from the archive, not by the people placed.
 
-## v1 scope (tonight)
+**The consent gate.** Because of that, nobody's placement is shown — not their cell, levels,
+aura, region or neighbours, in the lookup or on the map — until that person has signed in
+(the site's phext.tech SSO) and pressed *Approve*; *Withdraw* hides it again at once. Approvals are
+append-only `aura consent` hops in `aura.phext` (never served). The raw handle-to-cell file
+`data/placement.json` is read by `app/aura.py` from disk and is **not** served (404); the public
+view is `GET /api/placements`, which returns only approved people, with only the public fields.
+For anyone not approved the lookup says the same thing whether or not they are placed. The map shows
+no counts or hints about anyone unapproved. `probes.json` is served stripped to the statement,
+author handle, axis and levels (the working notes about each author's placement stay on disk).
 
-Live as a static site: Wavefront 1 lookup (cell, per-axis levels with
-measured/default flags, proximity to Will + nearest neighbours) and the
-ten-tweet probe (placement computed in the browser). Nothing is stored:
-there is no backend running yet, and the site says so on its face.
+## v1 scope
+
+Wavefront 1 lookup and map (only for people who approved being shown: cell, per-axis levels with
+measured/default flags, proximity to Will + nearest approved neighbours) and the ten-tweet probe
+(placement computed in the browser; nothing about the visitor is stored).
 
 **Named blockers for the write path** (recording placements in
 `aura.phext` via the SQ back-channel, bound to SSO identity):
@@ -63,21 +72,25 @@ there is no backend running yet, and the site says so on its face.
 
 - `index.html`, `app.js` — the site (dark mode, dependency-free)
 - `map.html`, `map.js`, `style.css` — the browsable Wavefront map (lazy: only `map.html` loads `map.js`);
-  reads `data/placement.json` at runtime, shows only what that file already publishes
+  reads `/api/placements` (approved people only) at runtime
+- `consent.js` — the sign-in / Approve / Withdraw panel (index and map)
 - `deploy/deploy.sh`, `deploy/deploy.md` — the only supported way to deploy (see deploy.md)
-- `tests/test_routes.py`, `tests/map.test.mjs` — route allow-list and map-core tests
+- `tests/test_routes.py`, `tests/test_consent.py`, `tests/map.test.mjs` — route allow-list, consent gate and map-core tests;
+  `tests/e2e/consent-e2e.cjs` — optional browser test (puppeteer-core + Chrome); `tests/fixtures/` — synthetic people
 - `aura-art.js` — the aura: a nine-axis position drawn as a deterministic SVG
   (petal length = level, colour by triad, seeded motes per cell; defaults drawn
   faint and hollow, never as measurements). Exports PNG/SVG in the browser only.
-- `data/placement.json` — the 522 placements (full remeasure output)
+- `data/placement.json` — the 522 placements (full remeasure output). Server-side input only; never served
 - `probes.json`, `PROBES.md`, `PROBE-SCORING.md` — the probe instrument
 - `aura.phext` — the user store (genesis scroll documents the format)
-- `app/aura.py` — the future SSO consumer + placement writer
+- `app/aura.py` — the backend: static allow-list, SSO consumer, consent API, placement writer
 - `config.json` — `{sso_audience, sso_base, wavefront2_close: null}`
 - `tests/scoring.test.mjs` — `node tests/scoring.test.mjs`
 
-Run locally: `python3 -m http.server` in this directory, open
-`http://localhost:8000/` (the map is at `/map.html`). Tests: `node tests/scoring.test.mjs`,
-`node tests/map.test.mjs`, `python3 tests/test_routes.py`; or `bash deploy/deploy.sh --check`.
+Run locally (the lookup, map and sign-in need the API, so run the app, not a plain file server):
+`AURA_SSO_SECRET=dev AURA_SESSION_SECRET=dev AURA_PORT=8454 python3 app/aura.py`, open
+`http://127.0.0.1:8454/` (the map is at `/map.html`; with nobody approved it is empty by design).
+Tests: `node tests/scoring.test.mjs`, `node tests/map.test.mjs`, `python3 tests/test_routes.py`,
+`python3 tests/test_consent.py`; or `bash deploy/deploy.sh --check` for all of them.
 
 Copyright (c) 2026 Phext, Inc.
