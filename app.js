@@ -157,15 +157,24 @@ if (typeof document !== "undefined") {
     Uplift: "the effect your contact has on other people"
   };
 
-  /* Data loads once; lookup waits for it instead of answering "not placed"
-     while the 900 KB placement file is still in flight. */
+  /* Only people who signed in and approved being shown are ever returned by
+     /api/placements (the server holds everything else). Lookup waits for it
+     instead of answering before it arrives; it reloads when someone approves
+     or withdraws (consent.js fires aura:consent-changed). */
+  function loadMembers() {
+    return fetch("api/placements", { cache: "no-store" })
+      .then(r => { if (!r.ok) throw new Error("placements " + r.status); return r.json(); })
+      .then(d => { MEMBERS = d.members || []; });
+  }
   const dataReady = Promise.all([
-    fetch("data/placement.json").then(r => { if (!r.ok) throw new Error("placement " + r.status); return r.json(); })
-      .then(d => { MEMBERS = d.members; }),
+    loadMembers(),
     fetch("probes.json").then(r => { if (!r.ok) throw new Error("probes " + r.status); return r.json(); })
       .then(d => { PROBES = d; }),
     fetch("config.json").then(r => r.json()).then(d => { CONFIG = d; }).catch(() => {})
   ]);
+  window.addEventListener("aura:consent-changed", () => {
+    loadMembers().then(() => { if ($("lookup-result")) $("lookup-result").innerHTML = ""; }).catch(() => {});
+  });
 
   function axisTable(levels, member) {
     let rows = "";
@@ -185,16 +194,17 @@ if (typeof document !== "undefined") {
            rows + "</table></div>";
   }
 
-  /* Is anyone in Wavefront 1 standing where this cell is? Counts only —
-     no handles. Frontier = unoccupied (the map's own word for it). */
+  /* Who is shown in this cell? Counts only people who approved being shown —
+     it says nothing about anyone else, so it never claims a cell is empty. */
   function occupancyLine(levels, excludeHandle) {
     const ex = (excludeHandle || "").toLowerCase();
     const cell = cellOf(levels);
     const n = MEMBERS.filter(m => m.cell === cell && m.handle.toLowerCase() !== ex).length;
+    const other = ex ? " else" : "", others = ex ? "other " : "";
     return n === 0
-      ? "<strong>Frontier.</strong> No Wavefront 1 account stands in this cell — a stance nobody has taken yet."
-      : "<strong>" + n + "</strong> Wavefront 1 account" + (n === 1 ? " stands" : "s stand") +
-        " in this cell. Sharing a cell means sharing a stance — nothing more.";
+      ? "No one" + other + " is shown in this cell." + (ex ? "" : " People appear only after they sign in and approve it.")
+      : "<strong>" + n + "</strong> " + others + (n === 1 ? "person who has" : "people who have") +
+        " approved being shown stand" + (n === 1 ? "s" : "") + " in this cell. Sharing a cell means sharing a stance — nothing more.";
   }
 
   function auraBlock(levels, member, id, withSave, caption) {
@@ -242,7 +252,11 @@ if (typeof document !== "undefined") {
       manhattan(levels, m.levels) === nn[0].distance).length : 0;
     let h = "<p>Alignment to Wavefront 1: <strong>" + pw.pct +
             "%</strong> — distance " + pw.distance + " of 27 across the nine axes.</p>";
-    h += "<p>Nearest Wavefront 1 neighbours:</p><ul>";
+    if (!nn.length) {
+      return h + "<p class='note'>No one else is shown yet, so there are no neighbours to list. People appear " +
+        "only after they sign in and approve it.</p>";
+    }
+    h += "<p>Nearest neighbours among the people who approved being shown:</p><ul>";
     nn.forEach(m => { h += "<li>" + esc(m.handle) + " (" + esc(m.name) +
       ") — distance " + m.distance + ", cell " + esc(m.cell) + "</li>"; });
     h += "</ul>";
@@ -251,10 +265,10 @@ if (typeof document !== "undefined") {
            "; these " + nn.length + " are first alphabetically, not closest.</p>";
     }
     h += "<canvas id='" + mapId + "' class='corner-map' role='img' width='520' height='520' " +
-      "aria-label='Corner map: you at the centre, your nearest Wavefront 1 members around you, " +
+      "aria-label='Corner map: you at the centre, your nearest shown members around you, " +
       "one direction per axis.'></canvas>" +
       "<p class='note'>Your corner of the Exocortex: you at the center, your nearest " +
-      "Wavefront 1 members around you. Each direction is one of the nine axes — a member " +
+      "members who chose to be shown around you. Each direction is one of the nine axes — a member " +
       "lies toward the axis where they differ from you most; the rings are alignment " +
       "distance in cell steps.</p>";
     return h;
@@ -337,13 +351,15 @@ if (typeof document !== "undefined") {
   }
 
   function showMember(m) {
-    /* Wavefront 1 placements were made from the archive, so the aura is shown
-       here for looking only: no save buttons (those are for the probe, where
-       the visitor chose to answer). See PR: FOR WILL'S SIGN-OFF. */
+    /* Only reached for someone who signed in and approved being shown (the
+       server returns no one else). The aura is for looking only: no save
+       buttons (those are for the probe, where the visitor chose to answer). */
     $("lookup-result").innerHTML =
       "<h3>" + esc(m.name) + " <span class='handle'>" + esc(m.handle) + "</span></h3>" +
+      "<p class='note'>" + esc(m.handle) + " signed in and approved being shown here. They can withdraw at any time.</p>" +
       auraBlock(m.levels, m, "aura-lookup", false) +
       "<p class='cell'>" + esc(m.cell) + "</p>" +
+      "<p><a href='map.html#cell=" + encodeURIComponent(m.cell) + "'>See this cell on the map →</a></p>" +
       "<p>Cell index " + m.cell_index.toLocaleString() + " of 262,144 · class " +
       esc(m.class_) + "</p><p>" + occupancyLine(m.levels, m.handle) + "</p>" +
       axisTable(m.levels, m) +
@@ -375,7 +391,10 @@ if (typeof document !== "undefined") {
       const m = MEMBERS.find(x => x.handle.toLowerCase() === h);
       if (m) { showMember(m); $("probe-offer").style.display = "none"; }
       else {
-        out.innerHTML = "<p>No Wavefront 1 placement for <strong>" + esc(h) + "</strong>.</p>";
+        /* The same words for every handle that is not shown — placed or not. */
+        out.innerHTML = "<p>Nothing is shown for <strong>" + esc(h) + "</strong>. People appear here only after they " +
+          "sign in and approve it, so this does not say whether anyone is placed. " +
+          "If this is you, <a href='#consent'>sign in below</a> to choose.</p>";
         $("probe-offer").style.display = "block";
       }
     }).catch(() => {
@@ -431,6 +450,8 @@ if (typeof document !== "undefined") {
         "<h3>This is your aura</h3>" +
         auraBlock(levels, null, "aura-probe", true, "") +
         "<p class='cell'>" + cellOf(levels) + "</p>" +
+        "<p><a href='map.html#cell=" + encodeURIComponent(cellOf(levels)) + "'>See where this cell sits on the map →</a> " +
+        "<span class='note'>(the cell stays in your address bar; nothing is sent)</span></p>" +
         "<p>Cell index " + indexOf(levels).toLocaleString() + " of 262,144 · " +
         occupancyLine(levels, null) + "</p>" +
         "<div class='choice-card'><h3>It is only a picture, and it is yours</h3>" +

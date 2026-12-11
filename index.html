@@ -7,93 +7,7 @@
 <meta name="description" content="The Exocortex is opt-in. Wavefront 2 chooses. Answer ten statements and see your aura — drawn in your browser, stored nowhere.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e13'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23e8b84b' fill-opacity='.18'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23e8b84b' fill-opacity='.5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23fff3c9'/%3E%3C/svg%3E">
-<style>
-  :root { color-scheme: dark; --bg:#0b0e13; --panel:#10141b; --line:#232a35; --text:#e6e9ee;
-          --muted:#9aa4b0; --faint:#8a94a0; --gold:#e8b84b; --gold-hi:#f2cd72; }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { background: radial-gradient(ellipse 60rem 28rem at 50% -6rem, #1a2030 0%, var(--bg) 70%) no-repeat, var(--bg);
-         color: var(--text); font-family: Georgia, 'Times New Roman', serif; font-size: 1.0625rem;
-         line-height: 1.6; margin: 0; padding: 2.5rem 1rem 4rem; }
-  main { max-width: 44rem; margin: 0 auto; }
-  h1 { font-size: 3rem; line-height: 1.1; margin: 0 0 .4rem; letter-spacing: .02em; }
-  h1 .dot { color: var(--gold); }
-  h2 { font-size: 1.45rem; line-height: 1.25; margin: 0 0 .6rem; }
-  h3 { font-size: 1.15rem; margin: 1.4rem 0 .4rem; }
-  p { margin: .6rem 0; }
-  .lede { font-size: 1.3rem; line-height: 1.4; color: var(--text); margin: .2rem 0 .8rem; }
-  .lede em { color: var(--gold); font-style: normal; }
-  .sub { color: var(--muted); margin-top: 0; max-width: 38rem; }
-  section { border-top: 1px solid var(--line); padding: 1.6rem 0; }
-  section.hero { border-top: 0; padding-top: 0; }
-  label { cursor: pointer; }
-  input[type=text] { background:#12161d; color:var(--text); border:1px solid #2c3542;
-    padding:.6rem .8rem; font-size:1rem; font-family: inherit; width:16rem; max-width:100%; border-radius:6px; min-height:44px; }
-  button { background: var(--gold); color:#14100a; border:0; padding:.6rem 1.2rem; min-height:44px;
-    font-size:1rem; font-family: inherit; border-radius:6px; cursor:pointer; font-weight:bold; }
-  button:hover { background: var(--gold-hi); }
-  button.secondary { background: transparent; color: var(--gold); border: 1px solid #5a4a22; font-weight: normal; }
-  button.secondary:hover { background: #1d1a12; }
-  button:disabled { opacity: .5; cursor: default; }
-  :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
-  .row { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
-  .cell { font-size:1.7rem; color:var(--gold); font-family: ui-monospace, Menlo, monospace;
-    margin:.3rem 0; overflow-wrap:anywhere; }
-  .tablewrap { overflow-x:auto; }
-  table.axes { border-collapse:collapse; margin:1rem 0; width:100%;
-    font-family: ui-monospace, Menlo, monospace; font-size:.9rem; }
-  table.axes th, table.axes td { border-bottom:1px solid var(--line); padding:.35rem .5rem;
-    text-align:left; }
-  table.axes td.lvl { color:var(--gold); font-weight:bold; white-space:nowrap; }
-  table.axes .note { font-family: Georgia, 'Times New Roman', serif; font-size:.88rem; }
-  .measured { color:#7fc97f; } .defaulted { color:#d99a5b; }
-  .note { color:var(--muted); font-size:.95rem; }
-  .handle { color:var(--muted); font-size:1rem; }
-  .corner-map { display:block; margin:1rem auto; background:var(--bg);
-    border:1px solid var(--line); border-radius:6px; max-width:100%; }
-  .probe { border:1px solid var(--line); border-radius:8px; padding:.8rem 1rem; margin:.7rem 0;
-    background:var(--panel); }
-  .probe legend { padding: 0; float: left; width: 100%; }
-  .probe .tweet { font-size:1.08rem; margin:.1rem 0; }
-  .probe .by { color:var(--muted); font-size:.9rem; margin:.2rem 0 .4rem; clear: both; }
-  .probe .choices { display:flex; gap:.5rem; }
-  .probe .choices label { display:inline-flex; align-items:center; gap:.45rem; min-height:44px;
-    padding:0 1rem 0 .7rem; border:1px solid var(--line); border-radius:6px; }
-  .probe .choices label:hover { border-color:#3a4658; }
-  .probe .choices label:has(input:checked) { border-color: var(--gold); background:#1b1810; }
-  .probe .choices input { width:1.15rem; height:1.15rem; accent-color: var(--gold); margin:0; }
-  .progress { position:sticky; top:0; z-index:2; background:rgba(11,14,19,.92); backdrop-filter: blur(6px);
-    padding:.5rem 0; margin:.5rem 0; }
-  .progress .bar { height:4px; background:var(--line); border-radius:2px; overflow:hidden; }
-  .progress .bar i { display:block; height:100%; width:0; background:var(--gold); transition:width .25s; }
-  .progress[hidden] { display:none; }
-  .progress span { font-size:.9rem; color:var(--muted); }
-  .msg { color:#f0b27a; min-height:1.4em; }
-  .aura-wrap { text-align:center; margin:1rem auto .4rem; max-width:34rem; }
-  .aura-wrap .aura-svg { width:100%; height:auto; display:block; }
-  .aura-key { color:var(--muted); font-size:.9rem; margin:.2rem 0 .8rem; }
-  .aura-actions { justify-content:center; margin:.6rem 0 1rem; }
-  .choice-card { border:1px solid #4a3d1c; background:#15130d; border-radius:8px; padding:.4rem 1rem .8rem; margin:1rem 0; }
-  .choice-card h3 { margin-top: .8rem; color: var(--gold); }
-  a { color: var(--gold); }
-  .skip { position:absolute; left:-999px; }
-  .skip:focus { left:1rem; top:1rem; background:var(--gold); color:#14100a; padding:.4rem .8rem; z-index:5; }
-  footer { color:var(--faint); font-size:.88rem; border-top:1px solid var(--line);
-    padding-top:1rem; margin-top:2rem; }
-  noscript p { border:1px solid #4a3d1c; padding:.8rem 1rem; border-radius:8px; }
-  @keyframes auraIn { from { opacity:0; transform: scale(.82) rotate(-6deg); } to { opacity:1; transform:none; } }
-  @keyframes auraBreathe { 0%,100% { opacity:.85; transform:scale(1); } 50% { opacity:1; transform:scale(1.035); } }
-  .aura-svg .aura-petals, .aura-svg .aura-motes { transform-box: view-box; transform-origin: 50% 50%; animation: auraIn 1.1s cubic-bezier(.2,.8,.2,1) both; }
-  .aura-svg .aura-halo { transform-box: view-box; transform-origin: 50% 50%; animation: auraBreathe 7s ease-in-out 1.1s infinite; }
-  @media (prefers-reduced-motion: reduce) { .aura-svg * { animation: none !important; } .progress .bar i { transition:none; } }
-  @media (max-width: 30rem) {
-    body { padding-top: 1.5rem; font-size: 1rem; }
-    h1 { font-size: 2.5rem; } .lede { font-size: 1.15rem; }
-    .cell { font-size: 1.3rem; }
-    .probe .choices label { flex: 1; justify-content: center; }
-    input[type=text] { width: 100%; }
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#probe">Skip to the questions</a>
@@ -104,6 +18,7 @@
     <p class="sub">Nothing here is done to you. Answer ten statements and see your aura — it is
     drawn in your browser and goes nowhere. Stepping into Wavefront 2 is a separate choice, and
     it is yours to make or not.</p>
+    <p class="sub"><a href="map.html">Browse the whole Wavefront map →</a></p>
     <noscript><p>aura needs JavaScript to draw your aura. Nothing is sent anywhere either way.</p></noscript>
   </section>
 
@@ -127,7 +42,9 @@
     <h2 id="lookup-h">Wavefront 1 — are you already placed?</h2>
     <p>Wavefront 1 is 522 accounts, placed into the Wavefront 2 field: nine
     alignment axes at four levels each — 4<sup>9</sup> = 262,144 cells. Those placements were made
-    from the archive, not by the people placed.</p>
+    from the archive, not by the people placed, so <strong>nobody is shown here until they sign in and
+    approve it</strong> (below). Looking up a handle shows a placement only for someone who has
+    approved; for anyone else it shows nothing — and does not say whether they are placed.</p>
     <form id="lookup-form" class="row" autocomplete="off">
       <label for="handle" class="note" style="flex-basis:100%">X handle</label>
       <input type="text" id="handle" name="handle" placeholder="@yourhandle" autocomplete="off"
@@ -141,6 +58,12 @@
     </div>
   </section>
 
+  <section id="consent" aria-labelledby="consent-h">
+    <h2 id="consent-h">Your placement — shown only if you say so</h2>
+    <div id="consent-body" aria-live="polite"><noscript><p>Approving needs JavaScript. Until you do,
+    nobody is shown.</p></noscript></div>
+  </section>
+
   <section id="step-in" aria-labelledby="stepin-h">
     <h2 id="stepin-h">Step in — only if you choose to</h2>
     <p><a href="https://phext.tech/api/auth/sso/aura?return=/">Sign in with phext.tech</a></p>
@@ -152,10 +75,11 @@
   </section>
 
   <footer>Copyright © 2026 Phext, Inc. · aura.phext.io · placements are computed
-  from the Wavefront archive (placement data: remeasure of the 522, EE 2471);
+  from the Wavefront archive (remeasure of the 522, EE 2471) and shown only with the person's approval;
   defaults are flagged, never dressed as measurements.</footer>
 </main>
 <script src="aura-art.js"></script>
 <script src="app.js"></script>
+<script src="consent.js"></script>
 </body>
 </html>

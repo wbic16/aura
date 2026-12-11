@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aura — the Wavefront map</title>
+<meta name="description" content="Browse the whole Wavefront 2 field: 262,144 cells, nine axes. Pan, zoom, search, and open any cell to see its aura.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e13'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23e8b84b' fill-opacity='.18'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23e8b84b' fill-opacity='.5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23fff3c9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+  main.wide { max-width: 74rem; }
+  .topbar { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem 1.2rem; }
+  .topbar h1 { font-size: 2.2rem; margin: 0; }
+  .topbar nav a { margin-right: 1rem; }
+  .banner { border:1px solid #4a3d1c; background:#15130d; border-radius:8px; padding:.5rem 1rem; margin:.8rem 0 1rem; font-size:.95rem; }
+  .banner p { margin:.3rem 0; }
+  .layout { display:grid; grid-template-columns: minmax(0,1fr); gap:1rem; }
+  @media (min-width: 62rem) { .layout { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); align-items:start; } .panel { position: sticky; top: .8rem; max-height: calc(100vh - 1.6rem); overflow:auto; } }
+  .stage { position:relative; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#070a0f; }
+  #map { display:block; width:100%; height:min(62vh, calc(100vw + 40px)); min-height:340px; max-height:720px; touch-action:none; cursor:grab; outline-offset:-3px; }
+  #map.dragging { cursor:grabbing; }
+  .hud { position:absolute; left:.6rem; bottom:.5rem; font-size:.82rem; color:var(--muted); background:rgba(7,10,15,.7); padding:.15rem .5rem; border-radius:4px; pointer-events:none; max-width:70%; }
+  .zoombtns { position:absolute; right:.5rem; top:.5rem; display:flex; flex-direction:column; gap:.35rem; }
+  .zoombtns button { width:44px; min-height:44px; padding:0; font-size:1.3rem; background:rgba(16,20,27,.9); color:var(--gold); border:1px solid #3a3320; }
+  .tools { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.6rem 0; }
+  .chip { display:inline-flex; align-items:center; gap:.4rem; min-height:40px; padding:0 .8rem; border:1px solid var(--line); border-radius:20px; background:transparent; color:var(--text); font-weight:normal; font-size:.95rem; cursor:pointer; }
+  .chip:hover { background:#141a24; }
+  .chip[aria-pressed="false"] { opacity:.45; }
+  .chip i { width:.8rem; height:.8rem; border-radius:50%; display:inline-block; }
+  .search { display:flex; gap:.5rem; flex-wrap:wrap; margin:.4rem 0; }
+  .search input { flex:1 1 14rem; width:auto; }
+  .results { list-style:none; margin:.3rem 0; padding:0; display:flex; flex-wrap:wrap; gap:.4rem; }
+  .results button { min-height:40px; background:#141a24; color:var(--text); font-weight:normal; border:1px solid var(--line); }
+  .results button:hover { border-color:var(--gold); }
+  details.axfilter { margin:.4rem 0; border:1px solid var(--line); border-radius:8px; padding:.3rem .8rem; }
+  details.axfilter summary { cursor:pointer; min-height:36px; display:flex; align-items:center; }
+  .axgrid { display:grid; grid-template-columns: repeat(auto-fill,minmax(9.5rem,1fr)); gap:.5rem; margin:.5rem 0; }
+  .axgrid label { display:flex; flex-direction:column; font-size:.85rem; color:var(--muted); }
+  select { background:#12161d; color:var(--text); border:1px solid #2c3542; border-radius:6px; min-height:40px; font-size:1rem; font-family:inherit; padding:0 .4rem; }
+  .status { color:var(--muted); font-size:.88rem; margin:.4rem 0; }
+  .detail h2 { margin-top:0; }
+  .detail .cell { font-size:1.35rem; }
+  .stepper { display:grid; grid-template-columns: repeat(auto-fill,minmax(14rem,1fr)); gap:.3rem .8rem; margin:.5rem 0; }
+  .stepper div { display:flex; align-items:center; justify-content:space-between; gap:.4rem; border-bottom:1px solid var(--line); padding:.15rem 0; font-size:.92rem; }
+  .stepper button { min-height:36px; width:36px; padding:0; font-size:1.1rem; }
+  .stepper b { font-family: ui-monospace, Menlo, monospace; color:var(--gold); min-width:1.2rem; text-align:center; }
+  ul.members { list-style:none; padding:0; margin:.4rem 0; max-height:20rem; overflow:auto; border:1px solid var(--line); border-radius:8px; }
+  ul.members li { padding:.35rem .7rem; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:.1rem .6rem; align-items:baseline; font-size:.95rem; }
+  ul.members li:last-child { border-bottom:0; }
+  ul.members .h { color:var(--text); font-family: ui-monospace, Menlo, monospace; font-size:.9rem; }
+  ul.members .m { color:var(--muted); font-size:.85rem; }
+  .tag { font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; border:1px solid var(--line); border-radius:10px; padding:0 .45rem; color:var(--muted); }
+  .tag.shoals { color:#f08fb8; border-color:#6a3550; } .tag.hearth { color:var(--gold); border-color:#5a4a22; } .tag.open_water { color:#8fc8f0; border-color:#2f4a62; }
+  .cells { display:flex; flex-wrap:wrap; gap:.35rem; margin:.4rem 0; }
+  .cells button { min-height:40px; font-family: ui-monospace, Menlo, monospace; font-size:.82rem; font-weight:normal; background:#141a24; color:var(--text); border:1px solid var(--line); padding:0 .6rem; }
+  .cells button:hover, .cells button[aria-current="true"] { border-color:var(--gold); }
+  .cells button small { color:var(--gold); margin-left:.4rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#map">Skip to the map</a>
+<main class="wide">
+  <div class="topbar">
+    <h1>aura<span class="dot" style="color:var(--gold)">.</span> <span style="font-size:1.3rem;font-weight:normal">the Wavefront map</span></h1>
+    <nav aria-label="Pages"><a href="./">See your aura</a><a href="./#lookup">Wavefront 1 lookup</a><a href="./#step-in">Step in</a></nav>
+  </div>
+  <div class="banner" role="note">
+    <p><strong>The Exocortex is opt-in.</strong> Wavefront 1 was chosen from the archive; Wavefront 2 chooses.
+    Wavefront 1 placements were made from the archive, not by the people placed — so the map shows
+    <strong>only people who signed in and approved it</strong>, and each can withdraw at any time. It shows
+    nothing about anyone else, not even a count. The rest of the field is just the field.</p>
+  </div>
+
+  <section id="consent" aria-labelledby="consent-h" class="banner" style="border-color:var(--line);background:#0e131b">
+    <h2 id="consent-h" style="font-size:1.1rem;margin:.1rem 0">Your placement — shown only if you say so</h2>
+    <div id="consent-body" aria-live="polite"></div>
+  </section>
+
+  <noscript><p>The map needs JavaScript. Nothing is sent anywhere either way.</p></noscript>
+
+  <div class="layout">
+    <div>
+      <div class="stage">
+        <canvas id="map" tabindex="0" role="application"
+          aria-label="Wavefront map: 262,144 cells in a 512 by 512 quadtree. Drag to pan, scroll or pinch to zoom, arrow keys to move, plus and minus to zoom, Enter to open the cell at the centre."></canvas>
+        <div class="zoombtns">
+          <button type="button" id="zin" aria-label="Zoom in">+</button>
+          <button type="button" id="zout" aria-label="Zoom out">−</button>
+          <button type="button" id="zfit" aria-label="Show the whole field" title="Whole field">⤢</button>
+        </div>
+        <div class="hud" id="hud" aria-hidden="true"></div>
+      </div>
+      <div class="tools" role="group" aria-label="Regions">
+        <button type="button" class="chip" id="chip-open_water" aria-pressed="true"><i style="background:hsl(200,75%,62%)"></i>Open water</button>
+        <button type="button" class="chip" id="chip-hearth" aria-pressed="true"><i style="background:hsl(42,92%,62%)"></i>Hearth</button>
+        <button type="button" class="chip" id="chip-shoals" aria-pressed="true"><i style="background:hsl(330,75%,62%)"></i>Shoals</button>
+        <button type="button" class="chip" id="wander"><i style="border:1px solid #8a94a0"></i>Frontier — wander to a cell no one has shown</button>
+        <button type="button" class="chip" id="zw1">Zoom to the people shown</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite">Loading the map…</p>
+    </div>
+
+    <div class="panel">
+      <form class="search" id="search-form" role="search" autocomplete="off">
+        <label for="q" class="note" style="flex-basis:100%">Search handles and names, or go to a cell</label>
+        <input type="text" id="q" placeholder="@handle, name, or 3.3.3/3.3.3/2.2.2" autocapitalize="off" spellcheck="false" aria-describedby="search-out">
+        <button type="submit">Search</button>
+      </form>
+      <ul class="results" id="search-out" aria-live="polite"></ul>
+      <details class="axfilter">
+        <summary>Filter by axis level</summary>
+        <div class="axgrid" id="axgrid"></div>
+        <button type="button" class="secondary" id="axclear">Clear axis filters</button>
+      </details>
+
+      <section class="detail" id="detail" aria-live="polite" aria-labelledby="detail-h" style="border-top:0;padding-top:.6rem">
+        <h2 id="detail-h">Pick a cell</h2>
+        <p>Tap or click a cell — any cell, occupied or empty — to see its aura and who has chosen to be shown there. The field is a quadtree: each zoom step splits the cell by the next axis, in order, from Recognition to Uplift. Almost all of this space is frontier; the coordinates no one has shown are part of the map's meaning.</p>
+        <p class="note">Nearby on the screen is not the same as aligned: use the stepper below a cell to walk one axis at a time.</p>
+        <h3>Cells with people shown</h3>
+        <div class="cells" id="cells"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer>Copyright © 2026 Phext, Inc. · aura.phext.io · the map reads the approved-only list
+  (<code>/api/placements</code>) when you open it and when anyone approves or withdraws, not a baked copy. Placement is location, not judgment.</footer>
+</main>
+<script src="aura-art.js"></script>
+<script src="map.js"></script>
+<script src="consent.js"></script>
+</body>
+</html>
