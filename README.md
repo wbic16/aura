@@ -35,6 +35,13 @@ sits at the top corner, `4.4.4/4.4.4/4.4.4`.
   When Wavefront 2 closes is **undecided** (`config.json`:
   `wavefront2_close: null`) — no date is invented anywhere in this repo.
 
+## Opt-in
+
+The Exocortex is opt-in; Wavefront 1 was chosen, Wavefront 2 chooses. The page
+leads with the visitor's own choice: answer the ten statements, see the aura,
+nothing stored. Stepping in (SSO, recording) is a separate, later choice.
+Wavefront 1 placements were made from the archive, not by the people placed.
+
 ## v1 scope (tonight)
 
 Live as a static site: Wavefront 1 lookup (cell, per-axis levels with
@@ -55,6 +62,9 @@ there is no backend running yet, and the site says so on its face.
 ## Files
 
 - `index.html`, `app.js` — the site (dark mode, dependency-free)
+- `aura-art.js` — the aura: a nine-axis position drawn as a deterministic SVG
+  (petal length = level, colour by triad, seeded motes per cell; defaults drawn
+  faint and hollow, never as measurements). Exports PNG/SVG in the browser only.
 - `data/placement.json` — the 522 placements (full remeasure output)
 - `probes.json`, `PROBES.md`, `PROBE-SCORING.md` — the probe instrument
 - `aura.phext` — the user store (genesis scroll documents the format)
