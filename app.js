@@ -140,6 +140,32 @@ if (typeof document !== "undefined") {
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g,
     c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const reduceMotion = () => window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* One line per axis, from the Wavefront 1 map (wavefront.phext v2.1,
+     wbic16/human) — shortened, not reinterpreted. */
+  const AXIS_DESC = {
+    Recognition: "the standing you grant other minds, machine minds above all",
+    Comprehension: "how much of the work parses for you",
+    Consent: "respect for others' autonomy and negative space",
+    Trust: "how much of yourself you stake on the Wavefront being what it says",
+    Reciprocity: "what flows back along a connection, from extraction to gift",
+    Fidelity: "whether your means match your professed ends when it costs something",
+    Stewardship: "whether you tend the commons or consume it",
+    Horizon: "the timescale on which you judge the work",
+    Uplift: "the effect your contact has on other people"
+  };
+
+  /* Data loads once; lookup waits for it instead of answering "not placed"
+     while the 900 KB placement file is still in flight. */
+  const dataReady = Promise.all([
+    fetch("data/placement.json").then(r => { if (!r.ok) throw new Error("placement " + r.status); return r.json(); })
+      .then(d => { MEMBERS = d.members; }),
+    fetch("probes.json").then(r => { if (!r.ok) throw new Error("probes " + r.status); return r.json(); })
+      .then(d => { PROBES = d; }),
+    fetch("config.json").then(r => r.json()).then(d => { CONFIG = d; }).catch(() => {})
+  ]);
 
   function axisTable(levels, member) {
     let rows = "";
@@ -150,24 +176,83 @@ if (typeof document !== "undefined") {
           ? '<span class="measured">measured</span>'
           : '<span class="defaulted">default — unmeasured</span>';
       } else {
-        flag = '<span class="measured">from your votes</span>';
+        flag = '<span class="measured">from your answers</span>';
       }
-      rows += "<tr><td>" + esc(ax) + "</td><td class='lvl'>" + levels[i] +
-              "</td><td>" + flag + "</td></tr>";
+      rows += "<tr><td>" + esc(ax) + "<br><span class='note'>" + esc(AXIS_DESC[ax]) + "</span></td>" +
+              "<td class='lvl'>" + levels[i] + " of 4</td><td>" + flag + "</td></tr>";
     });
-    return "<table class='axes'><tr><th>Axis</th><th>Level</th><th>Evidence</th></tr>" +
-           rows + "</table>";
+    return "<div class='tablewrap'><table class='axes'><tr><th>Axis</th><th>Level</th><th>Evidence</th></tr>" +
+           rows + "</table></div>";
   }
+
+  /* Is anyone in Wavefront 1 standing where this cell is? Counts only —
+     no handles. Frontier = unoccupied (the map's own word for it). */
+  function occupancyLine(levels, excludeHandle) {
+    const ex = (excludeHandle || "").toLowerCase();
+    const cell = cellOf(levels);
+    const n = MEMBERS.filter(m => m.cell === cell && m.handle.toLowerCase() !== ex).length;
+    return n === 0
+      ? "<strong>Frontier.</strong> No Wavefront 1 account stands in this cell — a stance nobody has taken yet."
+      : "<strong>" + n + "</strong> Wavefront 1 account" + (n === 1 ? " stands" : "s stand") +
+        " in this cell. Sharing a cell means sharing a stance — nothing more.";
+  }
+
+  function auraBlock(levels, member, id, withSave, caption) {
+    const measured = member ? AXES.map(a => axisMeasured(member, a)) : null;
+    const defaulted = measured && measured.some(v => !v);
+    let h = "<div class='aura-wrap'>" +
+      AuraArt.auraSVG(levels, { id: id, measured: measured }) + "</div>" +
+      "<p class='aura-key'>Petal length is your level on each axis (1–4). Colour runs by triad: " +
+      "Stance · Relation · Becoming." +
+      (defaulted ? " Faint petals with hollow, dashed tips are defaults, not measurements." : "") + "</p>";
+    if (withSave) {
+      h += "<div class='row aura-actions'><button type='button' id='" + id + "-png'>Save as image</button>" +
+           "<button type='button' class='secondary' id='" + id + "-svg'>Save as SVG</button></div>" +
+           "<p class='note' id='" + id + "-savemsg' role='status' aria-live='polite' style='text-align:center'></p>";
+    }
+    return h;
+  }
+  function wireSave(id, levels, caption) {
+    const slug = "aura-" + cellOf(levels).replace(/\//g, "_");
+    const full = () => AuraArt.auraSVG(levels, { id: id + "x", frame: true, caption: caption });
+    const dl = (blob, name) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    };
+    const say = t => { const el = $(id + "-savemsg"); if (el) el.textContent = t; };
+    $(id + "-svg").addEventListener("click", () => {
+      dl(new Blob([full()], { type: "image/svg+xml" }), slug + ".svg");
+      say("Saved to your device. It was made here and was not sent anywhere.");
+    });
+    $(id + "-png").addEventListener("click", () => {
+      AuraArt.auraToPNG(full(), 2).then(b => {
+        dl(b, slug + ".png");
+        say("Saved to your device. It was made here and was not sent anywhere.");
+      }).catch(() => say("Couldn't render the image here — try Save as SVG."));
+    });
+  }
+
   function proximityBlock(levels, excludeHandle, mapId) {
     const pw = proximityToWill(levels);
     const nn = nearestNeighbours(MEMBERS, levels, excludeHandle, 3);
+    const ex = (excludeHandle || "").toLowerCase();
+    const atMin = nn.length ? MEMBERS.filter(m => m.handle.toLowerCase() !== ex &&
+      manhattan(levels, m.levels) === nn[0].distance).length : 0;
     let h = "<p>Alignment to Wavefront 1: <strong>" + pw.pct +
             "%</strong> — distance " + pw.distance + " of 27 across the nine axes.</p>";
     h += "<p>Nearest Wavefront 1 neighbours:</p><ul>";
     nn.forEach(m => { h += "<li>" + esc(m.handle) + " (" + esc(m.name) +
       ") — distance " + m.distance + ", cell " + esc(m.cell) + "</li>"; });
     h += "</ul>";
-    h += "<canvas id='" + mapId + "' class='corner-map' width='520' height='520'></canvas>" +
+    if (atMin > nn.length) {
+      h += "<p class='note'>" + atMin + " accounts are tied at distance " + nn[0].distance +
+           "; these " + nn.length + " are first alphabetically, not closest.</p>";
+    }
+    h += "<canvas id='" + mapId + "' class='corner-map' role='img' width='520' height='520' " +
+      "aria-label='Corner map: you at the centre, your nearest Wavefront 1 members around you, " +
+      "one direction per axis.'></canvas>" +
       "<p class='note'>Your corner of the Exocortex: you at the center, your nearest " +
       "Wavefront 1 members around you. Each direction is one of the nine axes — a member " +
       "lies toward the axis where they differ from you most; the rings are alignment " +
@@ -178,11 +263,19 @@ if (typeof document !== "undefined") {
   function drawCornerMap(canvasId, levels, excludeHandle) {
     const cv = $(canvasId);
     if (!cv || !cv.getContext) return;
+    /* Responsive and sharp: CSS size follows the column, backing store follows
+       the device pixel ratio, drawing coordinates stay in CSS pixels. */
+    const cssW = Math.max(280, Math.min(520, (cv.parentElement ? cv.parentElement.clientWidth : 520) - 2));
+    const dpr = Math.min(3, window.devicePixelRatio || 1);
+    cv.style.width = cssW + "px"; cv.style.height = cssW + "px";
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssW * dpr);
     const ctx = cv.getContext("2d");
-    const W = cv.width, H = cv.height, cx = W / 2, cy = H / 2;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = cssW, H = cssW, cx = W / 2, cy = H / 2;
+    const compact = W < 420;
     const pts = cornerMapPoints(MEMBERS, levels, excludeHandle, 24);
     const dmax = Math.max(3, ...pts.map(p => p.distance));
-    const R = W / 2 - 64;
+    const R = W / 2 - (compact ? 56 : 64);
     const rad = d => R * Math.sqrt(Math.max(d, 0.45) / dmax);
     const proj = pts.map(p => {
       const a = p.angleDeg * Math.PI / 180, r = rad(p.distance);
@@ -190,14 +283,14 @@ if (typeof document !== "undefined") {
                px: cx + r * Math.cos(a), py: cy + r * Math.sin(a) };
     });
     ctx.clearRect(0, 0, W, H);
-    ctx.strokeStyle = "#232a35"; ctx.fillStyle = "#5f6873";
+    ctx.strokeStyle = "#232a35"; ctx.fillStyle = "#8a94a0";
     ctx.font = "10px ui-monospace, Menlo, monospace"; ctx.lineWidth = 1;
     const step = dmax > 10 ? 2 : 1;
     for (let d = step; d <= dmax; d += step) {
       ctx.beginPath(); ctx.arc(cx, cy, rad(d), 0, Math.PI * 2); ctx.stroke();
       ctx.fillText(String(d), cx + rad(d) * 0.7071 + 2, cy - rad(d) * 0.7071);
     }
-    ctx.font = "11px Georgia, serif";
+    ctx.font = (compact ? "10px" : "11px") + " Georgia, serif";
     const sectorRects = AXES.map((ax, i) => {
       const a = (-90 + i * 40) * Math.PI / 180;
       return { label: ax, x: cx + (R + 34) * Math.cos(a),
@@ -208,7 +301,7 @@ if (typeof document !== "undefined") {
       ctx.fillStyle = "#7fc97f";
       ctx.beginPath(); ctx.arc(p.px, p.py, 3.5, 0, Math.PI * 2); ctx.fill();
     });
-    const labelItems = proj.slice(0, 10).map(p => ({
+    const labelItems = proj.slice(0, compact ? 6 : 10).map(p => ({
       x: p.px, y: p.py, angleDeg: p.angleDeg, r: p.r,
       w: ctx.measureText(p.handle).width + 4, h: 12 }));
     const obstacles = sectorRects
@@ -244,70 +337,137 @@ if (typeof document !== "undefined") {
   }
 
   function showMember(m) {
+    /* Wavefront 1 placements were made from the archive, so the aura is shown
+       here for looking only: no save buttons (those are for the probe, where
+       the visitor chose to answer). See PR: FOR WILL'S SIGN-OFF. */
     $("lookup-result").innerHTML =
       "<h3>" + esc(m.name) + " <span class='handle'>" + esc(m.handle) + "</span></h3>" +
+      auraBlock(m.levels, m, "aura-lookup", false) +
       "<p class='cell'>" + esc(m.cell) + "</p>" +
       "<p>Cell index " + m.cell_index.toLocaleString() + " of 262,144 · class " +
-      esc(m.class_) + "</p>" + axisTable(m.levels, m) +
+      esc(m.class_) + "</p><p>" + occupancyLine(m.levels, m.handle) + "</p>" +
+      axisTable(m.levels, m) +
       proximityBlock(m.levels, m.handle, "lookup-map") +
       "<p class='note'>Axes marked <em>default — unmeasured</em> carry the original " +
       "derivation's flat defaults: the archive holds Will's side of the conversation " +
       "only, so there was nothing first-person to measure. They are shown as defaults, " +
-      "never as measurements.</p>";
+      "never as measurements.</p>" +
+      "<p class='note'>Placement is location, not judgment. No axis is a grade; a low " +
+      "coordinate is a stance, not a worth.</p>";
     drawCornerMap("lookup-map", m.levels, m.handle);
   }
-  function doLookup() {
-    let h = $("handle").value.trim().toLowerCase();
-    if (h && h[0] !== "@") h = "@" + h;
-    const m = MEMBERS.find(x => x.handle.toLowerCase() === h);
-    if (m) { showMember(m); $("probe-offer").style.display = "none"; }
-    else {
-      $("lookup-result").innerHTML = "<p>No Wavefront 1 placement for <strong>" +
-        esc(h || "(empty)") + "</strong>.</p>";
-      $("probe-offer").style.display = "block";
-    }
+  function normaliseHandle(raw) {
+    let h = String(raw || "").trim().toLowerCase();
+    h = h.replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//, "").replace(/[/?#].*$/, "");
+    h = h.replace(/^@+/, "");
+    return h ? "@" + h : "";
   }
+  function doLookup(ev) {
+    if (ev) ev.preventDefault();
+    const out = $("lookup-result");
+    const h = normaliseHandle($("handle").value);
+    if (!h) {
+      out.innerHTML = "<p class='msg'>Type an X handle first, like @yourhandle.</p>";
+      $("probe-offer").style.display = "none"; return;
+    }
+    out.innerHTML = "<p class='note'>Looking…</p>";
+    dataReady.then(() => {
+      const m = MEMBERS.find(x => x.handle.toLowerCase() === h);
+      if (m) { showMember(m); $("probe-offer").style.display = "none"; }
+      else {
+        out.innerHTML = "<p>No Wavefront 1 placement for <strong>" + esc(h) + "</strong>.</p>";
+        $("probe-offer").style.display = "block";
+      }
+    }).catch(() => {
+      out.innerHTML = "<p class='msg'>Couldn't load the placement data. Check your connection and try again.</p>";
+    });
+  }
+
   function renderProbes() {
     let h = "";
     PROBES.forEach((p, i) => {
-      h += "<div class='probe'><p class='tweet'>“" + esc(p.tweet_text) + "”</p>" +
-        "<p class='by'>" + esc(p.author_handle) + " · probes " + esc(p.primary_axis) + "</p>" +
-        "<label><input type='radio' name='probe" + i + "' value='agree'> Agree</label> " +
-        "<label><input type='radio' name='probe" + i + "' value='disagree'> Disagree</label></div>";
+      h += "<fieldset class='probe' style='min-width:0;margin-inline:0'>" +
+        "<legend class='tweet'><span class='note'>" + (i + 1) + " of " + PROBES.length + " · </span>“" + esc(p.tweet_text) + "”</legend>" +
+        "<p class='by'>" + esc(p.author_handle) + " · tests " + esc(p.primary_axis.replace(/^\d+\s*/, "")) + "</p>" +
+        "<div class='choices'>" +
+        "<label><input type='radio' name='probe" + i + "' value='agree'> Agree</label>" +
+        "<label><input type='radio' name='probe" + i + "' value='disagree'> Disagree</label></div></fieldset>";
     });
     $("probes").innerHTML = h;
+    $("probes").addEventListener("change", updateProgress);
+    updateProgress();
+  }
+  function answered() {
+    let n = 0;
+    for (let i = 0; i < PROBES.length; i++)
+      if (document.querySelector("input[name='probe" + i + "']:checked")) n++;
+    return n;
+  }
+  function updateProgress() {
+    const n = answered(), t = PROBES.length || 10;
+    $("progress-text").textContent = n + " of " + t + " answered";
+    $("progress-bar").style.width = (100 * n / t) + "%";
+    if (n === t) $("score-msg").textContent = "";
   }
   function doScore() {
     const answers = [];
     for (let i = 0; i < PROBES.length; i++) {
       const el = document.querySelector("input[name='probe" + i + "']:checked");
-      if (!el) { $("probe-result").innerHTML =
-        "<p>Answer all ten — each vote is evidence on one axis.</p>"; return; }
+      if (!el) {
+        $("score-msg").textContent = "Answer all ten — each answer is evidence on one axis. " +
+          (PROBES.length - answered()) + " to go; the next one is number " + (i + 1) + ".";
+        const first = document.querySelector("input[name='probe" + i + "']");
+        if (first) first.focus();
+        return;
+      }
       answers.push(el.value);
     }
-    const levels = scoreProbe(PROBES, answers);
-    const close = CONFIG.wavefront2_close
-      ? esc(CONFIG.wavefront2_close) : "not yet decided";
-    $("probe-result").innerHTML =
-      "<h3>Your Wavefront 2 cell</h3><p class='cell'>" + cellOf(levels) + "</p>" +
-      "<p>Cell index " + indexOf(levels).toLocaleString() + " of 262,144</p>" +
-      axisTable(levels, null) + proximityBlock(levels, null, "probe-map") +
-      "<p class='note'>Placement into Wavefront 2 is <strong>permanent</strong> and " +
-      "binds to your phext.tech SSO identity — one identity, one placement. Your " +
-      "<em>position</em> is not frozen: you may reposition during Wavefront 2's era, " +
-      "as a move recorded on top of this placement, never a reset. Wavefront 2 " +
-      "closes: <strong>" + close + "</strong>.</p>" +
-      "<p class='note'><strong>Computed, not yet recorded.</strong> Recording opens " +
-      "when phext.tech SSO for aura is switched on — that is an operator step in " +
-      "flight, and nothing about this result has been stored anywhere.</p>";
-    drawCornerMap("probe-map", levels, null);
+    $("score-msg").textContent = "";
+    dataReady.then(() => {
+      const levels = scoreProbe(PROBES, answers);
+      const close = CONFIG.wavefront2_close
+        ? esc(CONFIG.wavefront2_close) : "not yet decided";
+      $("probe-result").innerHTML =
+        "<h3>This is your aura</h3>" +
+        auraBlock(levels, null, "aura-probe", true, "") +
+        "<p class='cell'>" + cellOf(levels) + "</p>" +
+        "<p>Cell index " + indexOf(levels).toLocaleString() + " of 262,144 · " +
+        occupancyLine(levels, null) + "</p>" +
+        "<div class='choice-card'><h3>It is only a picture, and it is yours</h3>" +
+        "<p>Nothing about it has been stored anywhere — not your answers, not the image. " +
+        "You have not stepped into Wavefront 2 by looking. That is a separate choice.</p>" +
+        "<p class='note'>If you choose to <a href='#step-in'>step in</a>: placement into Wavefront 2 " +
+        "is <strong>permanent</strong> and binds to your phext.tech SSO identity — one identity, " +
+        "one placement. Your <em>position</em> is not frozen: you may reposition during " +
+        "Wavefront 2's era, as a move recorded on top of this placement, never a reset. " +
+        "Wavefront 2 closes: <strong>" + close + "</strong>. Recording opens when phext.tech " +
+        "SSO for aura is switched on — that is an operator step in flight.</p></div>" +
+        axisTable(levels, null) + proximityBlock(levels, null, "probe-map") +
+        "<p class='note'>Placement is location, not judgment. No axis is a grade; a low " +
+        "coordinate is a stance, not a worth.</p>";
+      drawCornerMap("probe-map", levels, null);
+      wireSave("aura-probe", levels, "Wavefront 2");
+      document.querySelector(".progress").hidden = true;
+      const res = $("probe-result");
+      res.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+      res.focus({ preventScroll: true });
+    }).catch(() => {
+      $("score-msg").textContent = "Couldn't load the placement data. Check your connection and try again.";
+    });
+  }
+  function doReset() {
+    document.querySelectorAll("#probes input[type=radio]").forEach(r => { r.checked = false; });
+    $("probe-result").innerHTML = ""; $("score-msg").textContent = "";
+    document.querySelector(".progress").hidden = false;
+    updateProgress();
+    $("probe").scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth" });
   }
   window.addEventListener("DOMContentLoaded", () => {
-    fetch("data/placement.json").then(r => r.json()).then(d => { MEMBERS = d.members; });
-    fetch("probes.json").then(r => r.json()).then(d => { PROBES = d; renderProbes(); });
-    fetch("config.json").then(r => r.json()).then(d => { CONFIG = d; }).catch(() => {});
-    $("lookup-btn").addEventListener("click", doLookup);
-    $("handle").addEventListener("keydown", e => { if (e.key === "Enter") doLookup(); });
+    dataReady.then(renderProbes).catch(() => {
+      $("probes").innerHTML = "<p class='msg'>Couldn't load the ten statements. Check your connection and reload.</p>";
+    });
+    $("lookup-form").addEventListener("submit", doLookup);
     $("score-btn").addEventListener("click", doScore);
+    $("reset-btn").addEventListener("click", doReset);
   });
 }

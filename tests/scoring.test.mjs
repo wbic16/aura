@@ -77,4 +77,18 @@ const lay3 = layoutLabels(edge, [], bounds);
 eq("label stays on canvas",
    lay3[0].x + 46 <= 520 && lay3[0].x - 46 >= 0, true);
 
+
+// 9. aura-art: the aura is a pure function of the levels, and honest about defaults
+const { auraSVG, auraRadius } = require("../aura-art.js");
+const lv = [3,4,2,1,4,3,2,1,4];
+eq("aura deterministic", auraSVG(lv, { id: "t" }) === auraSVG(lv, { id: "t" }), true);
+eq("aura differs by cell", auraSVG(lv, { id: "t" }) === auraSVG([3,4,2,1,4,3,2,1,3], { id: "t" }), false);
+eq("aura radius level 1..4", [1,2,3,4].map(auraRadius), [46, 88, 130, 172]);
+const svgAll = auraSVG(lv, { id: "t" });
+eq("aura measured: nine solid tips", (svgAll.match(/stroke-dasharray="2 2.4"/g) || []).length, 0);
+const mixed = auraSVG(lv, { id: "t", measured: [true,true,true,true,false,true,true,false,true] });
+eq("aura default axes drawn hollow (2)", (mixed.match(/stroke-dasharray="2 2.4"/g) || []).length, 2);
+eq("aura is accessible (title+desc)", /<title id="t-title">Aura for cell 3\.4\.2\/1\.4\.3\/2\.1\.4<\/title>/.test(svgAll) && /<desc id="t-desc">/.test(svgAll), true);
+eq("aura frame carries cell caption", /AURA\.PHEXT\.IO/.test(auraSVG(lv, { id: "t", frame: true })), true);
+eq("aura caption is escaped", auraSVG(lv, { frame: true, caption: "<b>" }).includes("<b>"), false);
 process.exit(fail ? 1 : 0);
