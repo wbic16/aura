@@ -62,6 +62,10 @@ there is no backend running yet, and the site says so on its face.
 ## Files
 
 - `index.html`, `app.js` — the site (dark mode, dependency-free)
+- `map.html`, `map.js`, `style.css` — the browsable Wavefront map (lazy: only `map.html` loads `map.js`);
+  reads `data/placement.json` at runtime, shows only what that file already publishes
+- `deploy/deploy.sh`, `deploy/deploy.md` — the only supported way to deploy (see deploy.md)
+- `tests/test_routes.py`, `tests/map.test.mjs` — route allow-list and map-core tests
 - `aura-art.js` — the aura: a nine-axis position drawn as a deterministic SVG
   (petal length = level, colour by triad, seeded motes per cell; defaults drawn
   faint and hollow, never as measurements). Exports PNG/SVG in the browser only.
@@ -73,6 +77,7 @@ there is no backend running yet, and the site says so on its face.
 - `tests/scoring.test.mjs` — `node tests/scoring.test.mjs`
 
 Run locally: `python3 -m http.server` in this directory, open
-`http://localhost:8000/`.
+`http://localhost:8000/` (the map is at `/map.html`). Tests: `node tests/scoring.test.mjs`,
+`node tests/map.test.mjs`, `python3 tests/test_routes.py`; or `bash deploy/deploy.sh --check`.
 
 Copyright (c) 2026 Phext, Inc.

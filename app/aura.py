@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """aura.phext.io — consumer backend (future; NOT deployed in v1).
 
-The v1 site is static: lookup and probe scoring run client-side from
-data/placement.json + probes.json. This server is the write-path leg.
-It stays OFF until the operator step lands:
+The v1 site is static: lookup, probe scoring and the map run client-side from
+data/placement.json + probes.json. This server serves those files from an
+explicit allow-list (STATIC below) and is the write-path leg.
+It refuses to start without its secrets; the operator step is:
 
   1. phext-lattice gains the SSO audience "aura" (branch
      emise/aura-sso-audience) and is merged to exo;
@@ -97,6 +98,23 @@ def append_placement_hop(scroll_text):
         with open(PHEXT_PATH, "ab") as f: f.write(data)
 
 
+# The static site is served from an explicit allow-list — nothing else under
+# ROOT is reachable (no .git, no app/, no aura.phext). Adding a page or a script
+# to the site means adding it here; tests/test_routes.py checks the table.
+STATIC = {
+    "/":                  ("index.html",          "text/html; charset=utf-8"),
+    "/map":               ("map.html",            "text/html; charset=utf-8"),
+    "/map.html":          ("map.html",            "text/html; charset=utf-8"),
+    "/style.css":         ("style.css",           "text/css; charset=utf-8"),
+    "/app.js":            ("app.js",              "text/javascript"),
+    "/aura-art.js":       ("aura-art.js",         "text/javascript"),
+    "/map.js":            ("map.js",              "text/javascript"),
+    "/probes.json":       ("probes.json",         "application/json"),
+    "/config.json":       ("config.json",         "application/json"),
+    "/data/placement.json": ("data/placement.json", "application/json"),
+}
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args): pass
 
@@ -113,14 +131,24 @@ class Handler(BaseHTTPRequestHandler):
         for k, v in (extra or {}).items(): self.send_header(k, v)
         self.end_headers()
 
-    def send_file(self, path, ctype):
+    def send_file(self, path, ctype, head=False):
         try:
             with open(path, "rb") as f: body = f.read()
         except OSError:
             self.send_error(404); return
         self.send_response(200); self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body))); self.end_headers()
-        self.wfile.write(body)
+        if not head: self.wfile.write(body)
+
+    def do_HEAD(self):
+        """HEAD for the static allow-list only (deploy verification, caches).
+        Everything else keeps its GET behaviour, so a HEAD never has side effects."""
+        u = urlparse(self.path)
+        if u.path in STATIC:
+            name, ctype = STATIC[u.path]
+            self.send_file(os.path.join(ROOT, *name.split("/")), ctype, head=True)
+        else:
+            self.send_error(404)
 
     def do_GET(self):
         u = urlparse(self.path); q = parse_qs(u.query)
@@ -131,15 +159,9 @@ class Handler(BaseHTTPRequestHandler):
             self.redirect(f"{SSO_BASE}/api/auth/sso/{AUD}?return={quote(ret)}")
         elif u.path == "/api/auth/callback":
             self.callback(q)
-        elif u.path == "/":
-            self.send_file(os.path.join(ROOT, "index.html"), "text/html; charset=utf-8")
-        elif u.path in ("/app.js", "/probes.json", "/config.json"):
-            self.send_file(os.path.join(ROOT, u.path.lstrip("/")),
-                           "application/json" if u.path.endswith(".json")
-                           else "text/javascript")
-        elif u.path == "/data/placement.json":
-            self.send_file(os.path.join(ROOT, "data", "placement.json"),
-                           "application/json")
+        elif u.path in STATIC:
+            name, ctype = STATIC[u.path]
+            self.send_file(os.path.join(ROOT, *name.split("/")), ctype)
         else:
             self.send_error(404)
 

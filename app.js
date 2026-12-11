@@ -344,6 +344,7 @@ if (typeof document !== "undefined") {
       "<h3>" + esc(m.name) + " <span class='handle'>" + esc(m.handle) + "</span></h3>" +
       auraBlock(m.levels, m, "aura-lookup", false) +
       "<p class='cell'>" + esc(m.cell) + "</p>" +
+      "<p><a href='map.html#cell=" + encodeURIComponent(m.cell) + "'>See this cell on the map →</a></p>" +
       "<p>Cell index " + m.cell_index.toLocaleString() + " of 262,144 · class " +
       esc(m.class_) + "</p><p>" + occupancyLine(m.levels, m.handle) + "</p>" +
       axisTable(m.levels, m) +
@@ -431,6 +432,8 @@ if (typeof document !== "undefined") {
         "<h3>This is your aura</h3>" +
         auraBlock(levels, null, "aura-probe", true, "") +
         "<p class='cell'>" + cellOf(levels) + "</p>" +
+        "<p><a href='map.html#cell=" + encodeURIComponent(cellOf(levels)) + "'>See where this cell sits on the map →</a> " +
+        "<span class='note'>(the cell stays in your address bar; nothing is sent)</span></p>" +
         "<p>Cell index " + indexOf(levels).toLocaleString() + " of 262,144 · " +
         occupancyLine(levels, null) + "</p>" +
         "<div class='choice-card'><h3>It is only a picture, and it is yours</h3>" +
