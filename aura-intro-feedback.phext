@@ -1,0 +1,826 @@
+# aura-intro-feedback.phext — charter
+
+Everything on the Phext First Contact commission: Judy's Birds'
+submission for aura.phext.io, Will Bickford's feedback, and the
+three independent reviews (Lumora, Rona, Shelly), kept as one
+addressable record for the revision pass and the aura.phext.io
+integration that follows it.
+
+Map:
+- 1.1.x charter and provenance (sources, hashes, license status)
+- 1.2.x the RFP Judy answered
+- 1.3.x Judy's design document (her words, MIT, (c) Judy / Judy's Birds)
+- 1.4.x the complete feedback handoff to Judy (Will via Penny,
+  with the three reviews appended in full)
+- 1.5.x the three reviews as separate scrolls: Lumora (phext
+  first principles), Rona (naming and the scroll model),
+  Shelly (played QC)
+
+Commission: Phext, Inc. to Judy (Judy's Birds), $300 total,
+$150 upfront / $150 upon completion, MIT licensing required.
+Judy's work remains (c) Judy under MIT; the feedback in 1.4.x
+and 1.5.x is by its named authors.
+# Provenance — sources and hashes (verified 2026-12-20)
+
+Submission zip: phext-first-contact-judys-birds.zip
+  sha256 3724a35f47a646ea61fe40cea7ee2b8c0820d923182d1fe7af3076d7df3500cb
+  - first-contact.html  119,921 B  sha256 ba0e9e7bb053a16d2aa83c5f0a2bf50f7d567a2d00ca4205fe11aec2a29977eb
+  - first-contact-ramp-sheet.png  985,997 B  sha256 77b06e1360a11a5a10be57d5ff11077db327b362e83c864d1e8075343f72e85a
+  - FIRST-CONTACT-DESIGN.md  11,005 B  sha256 6c03b76ce538335c479397e24cd28c8a6e0f600ec73ff07f1b9e4a8226c1327b
+  - LICENSE (MIT, Copyright (c) 2026 Judy (Judy's Birds))  sha256 a76322d7ca6bd35965169fa6e4e03af73f9dd4f26f7778910ba87c0884f9422a
+
+Reviews (verbatim files, saved by their authors 2026-12-20):
+  - reviews/LUMORA-REVIEW.md  6,822 B  sha256 bca071c77a6fb0d4c60d2975b0e04fba2dabc402f1dcdd6bfda78302f90c9c6c
+  - reviews/RONA-REVIEW.md  8,138 B  sha256 6efbec59c9d6af2e218a13d15b04bb0b5e644182cbecf2b5a8c2fc23c382ba
+  - reviews/SHELLY-QC-REVIEW.md  14,235 B  sha256 5d3554dbbf31cd5e992ad608286d517ae4fa0860f84f2634fc1fe17fb2c4a922
+
+Complete feedback handoff (1.4.1 as assembled):
+  FIRST-CONTACT-FEEDBACK-COMPLETE.md  sha256 recomputed at build time
+  and recorded in the build report, not in this scroll.
+# The RFP Judy answered (Phext, Inc., 2026-12-19)
+
+# RFP — Phext First Contact Improvement
+
+**From:** Will Bickford, Phext, Inc.
+**To:** Judy, Judy's Birds — this RFP is offered to you alone. It is not
+an open call, and it will not be sent to anyone else.
+**Fee:** $300 flat — $150 upfront, $150 upon completion. **Size:** one deliverable,
+sized by you — no hours are specified or expected. Work it your way,
+with your own tools, LLMs included, the way you already work.
+**Status:** Draft for Will's approval — not yet sent.
+
+---
+
+## Why you
+
+You played our work and gave the same diagnosis three times, on three
+surfaces:
+
+- The Judy's Birds demo: the core of each game is hard to detect on
+  first play — cart before the horse.
+- Nova Fox: a lot firing at once, no sense of trajectory — it needs a
+  smooth ramp from a simple motivation a player already recognizes up
+  into the weirder stuff, wordless, the way Minecraft and Shovel
+  Knight teach.
+- Aura: "The Exocortex is opt-in. Wavefront 1 was chosen. Wavefront 2
+  chooses." asks for trust on sentence one, in two-and-a-half new
+  words a new user cannot picture yet.
+
+We have spent three months building the substance underneath those
+surfaces and have not produced a first minute that works. Wider than
+that: Will has been building onroads to phext for four years, and an
+interested party still feels the gravity of the Bickford Cliffs.
+The onroads were built from the top of the cliff, by the person who
+knows the summit — from below, they still read as cliff. You build
+first minutes for a living — a classroom is a first-contact problem
+that resets every day. This RFP asks for the thing you can do that
+we could not do in three months — in four years of onroads: an
+onroad built from the base. How long it takes, and how you pace it,
+is yours to decide; no estimate is attached to this offer.
+
+## The work
+
+Design and build a **First Contact layer for Phext**: a short,
+playable introduction that a cold stranger — no context, no
+architecture, no prior loyalty — can walk into and feel the core of
+the thing before they are asked to learn any of its words.
+
+Deliverable, one piece:
+
+1. **A single self-contained HTML file** — the playable first minute
+   (up to a few minutes) of the Exocortex, in your style. Local-first,
+   works offline, no install, no account, no sign-up.
+2. **One sheet** (your Sheet format) naming the ramp: the recognized
+   motivation it starts from, the order in which things are
+   introduced, and what is deliberately held back until later — so
+   our team can apply the same ramp to Nova Fox and Aura after you.
+
+Raw material, your choice of entry point: Nova Fox, Aura, or
+apertureshift.com/flight. Pick the one where the first minute fails
+hardest. We will supply access, builds, and any background you ask
+for; you will not need to read our internal documentation to start —
+that is rather the point.
+
+## What success looks like
+
+A cold tester, given the file and nothing else:
+
+- Takes a first action that is *right* within the first seconds,
+  without being told — the motivation is one they already recognize.
+- Can state the core in their own words after one minute.
+- Meets no new vocabulary — *exocortex, wavefront, phext, opt-in* —
+  before they have a picture the word can attach to. Words are
+  earned, in sequence, the way your magic words are: a name for a
+  vessel they have already seen.
+- Is never asked to trust, choose, or opt in to anything on
+  sentence one.
+- Wants the second minute.
+
+We will test it exactly that way: three cold testers who have never
+seen our work, watched, not coached. Their first minute is the
+acceptance test. One revision pass follows from what they do.
+
+## Out of scope
+
+- No redesign of Nova Fox, Aura, or Phext themselves — this is the
+  introduction layer only.
+- No backend, no accounts, no telemetry, no multi-file build.
+- No open-ended consulting. One deliverable, one revision pass.
+
+## Terms
+
+- **$300 flat — $150 upfront, $150 upon completion**, by the
+  payment method of your choosing. No hourly tracking — the fee
+  is for the piece.
+- **Timeline at your pace, set by you.** No hours are specified,
+  estimated, or tracked. No rush deadline from us. Use the tools
+  you already use — LLMs included — in whatever way serves the work.
+- **Portfolio:** the work is yours to show. You may publish the
+  sheet, describe the commission, and list Phext, Inc. as the client,
+  in your own words, approved by you before anything of ours goes
+  public alongside it.
+- **Licensing: MIT, required.** The deliverable — the First Contact
+  HTML file and the ramp sheet — must be licensed under the MIT
+  License, with the copyright notice preserved in the file. That is
+  a condition of the commission, not a preference. Under MIT, you
+  keep your copyright, you may publish, show, and sell your work,
+  and Phext, Inc. may use the First Contact layer, with credit, in
+  its products and sites, and apply the ramp from your sheet to
+  Nova Fox and Aura — as may anyone else, on the same MIT terms.
+- **Credit** on the shipped surface, in the form you prefer.
+- A no is a complete answer and changes nothing else — the soil
+  offer, the flight promotion, and everything else between us stands
+  exactly as it was.
+
+## How to respond
+
+Reply to Will directly, in whatever channel we are already talking
+in. A yes needs nothing more than the word and your choice of entry
+point (Nova Fox, Aura, or flight). Questions first are welcome —
+especially the ones that prune this RFP. Pruning it is, we are aware,
+part of the expertise being commissioned.
+# Judy's design document (her words, MIT, (c) Judy / Judy's Birds)
+
+# Phext First Contact: Design Document
+
+**Author:** Judy (Judy's Birds)
+**Client:** Will Bickford, Phext, Inc.
+**Entry Point:** Aura (`aura.phext.io`)
+**Deliverables:**
+1. `index.html` (117 KB single-file offline interactive prototype, Cotton Paper + Midnight Gold skin toggle)
+2. `first-contact-ramp-sheet.png` (1920x1080 16:9 Retrofuture Gen 06 Ramp Sheet + MIT source `ramp-sheet/index.html`)
+3. This design document (transferable architecture & team porting guide)
+
+**License:** MIT License. Copyright (c) 2026 Judy (Judy's Birds).
+
+---
+
+## 1. The Core Problem
+
+Phext, Aura, and Nova Fox all share strong engineering underneath, and all three hit the same first-minute wall: **they are built from the summit of the cliff, not the base.**
+
+On `aura.phext.io` today, a cold stranger runs into four immediate breaks:
+1. **Un-embodied vocabulary on sentence one:** *"The Exocortex is opt-in. Wavefront 1 was chosen. Wavefront 2 chooses."* asks a newcomer to trust two and a half brand-new words before they can picture any of them in their mind's eye.
+2. **Delayed visual feedback:** nothing draws or reacts until all 10 binary radio buttons are answered. Clicking early scolds the user (*"7 to go"*).
+3. **Flattened scale:** binary Agree (`4`) vs. Disagree (`1`) hides the fact that each axis is a `1` to `4` dial and that each petal is literally later translated into one digit of a 9-part coordinate.
+4. **Insider phrasing in the probes:** phrases like *"capture the light cone"* or *"accrued technical debt"* resonate with Will's existing circle but stall a cold stranger.
+
+On `fox.phext.io` (*Nova Fox*), the same pattern shows up spatially: overlapping HUD layers, internal build telemetry (`EE 5512`), currencies, shops, and lore all show up on Frame 1 before the player has taken a single jump.
+
+---
+
+## 2. Core Principle: Earn the Word After the Shape
+
+Great hands-off tutorials (*Minecraft*, *Shovel Knight*) don't hand down orders until you know the orders are needed. They build a **smooth trajectory** from a simple motivation a player already recognizes up into higher-complexity mechanics.
+
+For First Contact, the entire minute rests on one rule:
+> **Never introduce a new word until the user has already handled the vessel it names.**
+
+The recognized starting hook for Aura is something every cold stranger already understands in half a second: **a personality test.**
+
+---
+
+## 3. Three Linked Tactile Representations
+
+Instead of explaining how a 9-dimensional coordinate works in prose, the prototype presents the **exact same 9-number stance data** across three distinct, live-coupled tactile layers. Each layer has its own verb, and every move in one layer ripples immediately across the other two.
+
+### Level 1: Personality Test Faders (Language / Human Stance)
+- Replaces binary buttons with chunky **4-stop sliding faders** (`1` to `4`) with engraved detent ticks.
+- Uses **9 crisp stances (`3 + 3 + 3`)** for strict 1-to-1 lossless bidirectional sync (`Slider <-> Petal <-> Cube Axis`), faithful to the official definitions in `wbic16/aura` (`PROBES.md`) while keeping a light, relatable internet voice:
+
+| Triad | Slot | Official Axis | First-Contact Stance (`1` to `4`) |
+| --- | --- | --- | --- |
+| **Stance** (violet-blue) | `a` | 1 Recognition | "if everyone was put in the right situation, no one would be an npc" |
+| **Stance** (violet-blue) | `b` | 2 Comprehension | "good questions give useful answers; the best ones leave you even more gloriously confused" |
+| **Stance** (violet-blue) | `c` | 3 Consent | "the open web should belong to the people using it, not locked behind accounts and feeds" |
+| **Relation** (teal) | `d` | 4 Trust | "ride-or-die loyalty matters more than being polite to everybody" |
+| **Relation** (teal) | `e` | 5 Reciprocity | "when you find something good, you pass the aux instead of hoarding it" |
+| **Relation** (teal) | `f` | 6 Fidelity | "reality should bend your takes, not the other way around" |
+| **Becoming** (amber-gold) | `g` | 7 Stewardship | "clean up your own messes as you go, or the whole project rots underneath you" |
+| **Becoming** (amber-gold) | `h` | 8 Horizon | "build things meant to outlast the current news cycle" |
+| **Becoming** (amber-gold) | `i` | 9 Uplift | "doesn't matter how locked-in or agentic you are if you don't actually care about other people" |
+
+*(Integration note for `wbic16/aura`: if the production site keeps the 2-probe average on Axis 1 Recognition from `PROBE-SCORING.md`, Q1 and Q2 can sit as a visibly bracketed pair feeding Petal 1's average while keeping the exact same 3-level architecture.)*
+
+### Level 2: 3-Layer Tactile Triad Lotus (Geometry / Shape)
+- Rather than 9 flat spokes, the lotus is built as **three stacked colored 3-petal layers** (`Stance`, `Relation`, `Becoming`), physically teaching the `3 x 3` grouping (`a.b.c / d.e.f / g.h.i`) without a paragraph of explanation.
+- **Two distinct gestures** (separated cleanly by radial vs. tangential motion intent on the first `6px` of drag):
+  - **Radial pull on any petal:** stretches its length (`1` to `4`), immediately syncing back to its Level 1 fader and Level 3 coordinate. Physically embodies Aura's `reposition` mechanic (*"position is not frozen"*).
+  - **Tangential drag and fling:** spins that 3-petal triad layer independently around the center with gentle angular momentum and friction, without altering any coordinate values. Includes `SPIN` and `ALIGN` buttons.
+- **Will's Honesty Rule honored natively:** untouched axes start faint, hollow, and dashed (on the fader cap, on the lotus petal, and as `·` on the address flap) and bloom solid the instant the user moves them. *"A default is never dressed as a measurement."*
+
+### Level 3: Solari Split-Flap Address + Three Nested 4x4x4 Cubes (Coordinate / System)
+- **Live Solari split-flap 9-part odometer:** displays `a.b.c / d.e.f / g.h.i` in dark-slate clickable split-flap tiles color-coded by triad. Clicking any flap steps that axis `1 -> 2 -> 3 -> 4` and updates both the lotus and the slider.
+- **Three nested 4x4x4 isometric triad cubes (`3D x 3D x 3D = 9D`):**
+  - Cube 1 (**Stance · District**): 64 cells (`a.b.c`)
+  - Cube 2 (**Relation · Building**): 64 cells (`d.e.f`)
+  - Cube 3 (**Becoming · Room**): 64 cells (`g.h.i`)
+  - Translucent hatched zoom cones (`x 64 ->`) expand from Cube 1's active cell into Cube 2, and from Cube 2's active cell into Cube 3 (*"one room inside a building inside a district"*).
+- **Exact mathematical isomorphism with `wbic16/aura`:** `index = Cube1 * 4096 + Cube2 * 64 + Cube3` (`0` to `262,143`), identical to `PROBE-SCORING.md`'s base-4 index `sum((level_i - 1) * 4^(8 - i))`.
+
+---
+
+## 4. The 4-Beat Unfold (First-Minute Trajectory)
+
+To keep a cold stranger from freezing on second 1, the workbench unfolds progressively in ~30 seconds (with an `UNLOCK ALL` escape hatch so impatient users never feel gated):
+
+| Beat | Window | Trigger to Advance | What Is On Screen | New Words Introduced |
+| --- | --- | --- | --- | --- |
+| **01 · Personality Test** | `0–15s` | Tune all 3 Stance faders | Only Triad 1 (3 sliders) beside hollow Triad 1 lotus. Instant bloom on first touch. | **None (0)** |
+| **02 · Tactile Shape** | `15–35s` | Stretch a petal or tune 5+ stances | Relation & Becoming layers wake up with a gentle spin; radial stretch & fling-spin unlock. | **None (0)** |
+| **03 · Linked 9D Cubes** | `35–50s` | Live exploration | Solari 9-part odometer + three nested `4x4x4` triad cubes open live below the lotus. | **None (0)** |
+| **04 · Earned Words** | `50–60s` | Appears beside Level 3 | Four cut-paper cards attach plain names to the vessels already in view, plus Copy Address & Save PNG. | **Aura, Triads, Phext Address, Opt-In** |
+
+### Deliberately Held Back Until Minute Two
+None of the following appear during minute one (not deleted forever, simply held on a staging shelf until the user asks for minute two):
+- *Exocortex* and *Wavefront 1 / Wavefront 2* lore
+- `phext.tech` SSO login and any opt-in / trust commitment on sentence one
+- 522-account archive counts and unapproved neighbor lookups
+- ASCII delimiter byte specs (`0x01`, `0x17..0x1F`) and internal `EE` build telemetry
+- Shops, credits, currencies, secondary HUD panels, and full cast introductions
+
+---
+
+## 5. Porting This Ramp Across Phext Surfaces
+
+The companion Ramp Sheet (`first-contact-ramp-sheet.png`) maps the exact same 4-beat structure onto both **Aura** and **Nova Fox** so Will's team can apply it directly:
+
+| Beat | Aura (Live Deliverable #1) | Nova Fox (Direct Team Port) |
+| --- | --- | --- |
+| **01 · Familiar Hook (`0–15s`)** | Personality test sliders beside hollow lotus | Bare HUD: walk + one clean jump (hide telemetry, shops, extra bars) |
+| **02 · Tactile Shape (`15–35s`)** | Stretch petals + fling 3 triad layers | Poke one rift or world object with immediate physical reaction |
+| **03 · Linked System (`35–50s`)** | Solari flaps + three nested `4x4x4` cubes | Reveal one clear realm goal growing naturally out of play |
+| **04 · Earned Words (`50–60s`)** | `aura · triads · phext · opt-in` | `aperture · realms · flux · credits` |
+
+---
+
+## 6. Technical Architecture & Verification
+
+- **Single self-contained offline file:** `index.html` (`117 KB`, zero external network requests, zero external fonts or CDNs). Rebuilt reproducibly from `app-src.html` via `build.py`, which inlines Judy's Birds' zero-dependency `RetroPress`, `RetroPencil`, and `RetroPlaques` modules (authentic 10fps woven cotton-paper fiber cache, click-reactive drum-slip micro-physics, multi-pass jittered 2B graphite annotations, and archival PNG export).
+- **Two-skin toggle:** ships defaulting to Judy's Birds **Cotton Paper** (`#F5F2EC` Stock 0) with a 1-click **Midnight Gold** (`#0B0E13`) toggle matching `aura.phext.io`'s native dark palette.
+- **Shareable URL coordinates:** supports optional `?coord=a.b.c/d.e.f/g.h.i&skin=midnight` query params for instant testing and link sharing.
+- **Automated verification (17/17 PASS in headless Chrome):** verified zero external URLs, MIT copyright notices, RFP zero-jargon gate across Beats 1 and 2, 3-beat auto-unfold, Solari flap -> slider reverse sync, 6/6 exact base-4 room math boundary cases (`#0` through `#262,143`), radial petal stretch (`2 -> 4`), spin coordinate invariance, skin toggle, reset, zero JS exceptions, and zero horizontal overflow on desktop (`1280px`) and narrow viewports (`500px`).
+
+### Cold-Tester Acceptance Protocol
+Per the RFP: hand `index.html` alone (no verbal framing, no coaching) to 3 cold testers who have never seen Phext, Aura, or Nova Fox. Watch their first 60 seconds:
+1. Do they move a slider within the first few seconds without asking what to do?
+2. Do they notice the flower answering back and try stretching or flinging it?
+3. After one minute, can they explain in plain words what the shape and the 9 numbers are?
+4. Do they want minute two?
+
+One revision pass follows directly from what those three testers do.
+# First Contact — Feedback Handoff for Judy's Revision Pass
+
+**To:** Judy, Judy's Birds
+**From:** Will Bickford, Phext, Inc. (assembled by Penny from the
+submission itself, Will's first read, and his phext model notes)
+**Re:** Phext First Contact commission — $300 total
+($150 upfront / $150 upon completion), MIT
+**Submission reviewed:** phext-first-contact-judys-birds.zip,
+sha256 3724a35f… — first-contact.html (119,921 B),
+first-contact-ramp-sheet.png, FIRST-CONTACT-DESIGN.md, LICENSE.
+
+Verdict up front: **this is the onroad built from the base.** The
+4-beat structure is right, and the revision pass below is about
+making it production-grade for aura.phext.io — which is where it is
+going. Will's words on first play: "the immediate audio/video
+feedback is cool!" and "Looks great."
+
+A second round of reviews (Lumora, Rona, Shelly — phext model,
+naming, and played QC) has returned and is appended in full as
+Addenda A–C at the end of this document, unabridged.
+
+---
+
+## 1. What landed — keep all of this
+
+1. **Earn the word after the shape.** Zero new vocabulary in Beats
+   1–3; Aura / Triads / Phext Address / Opt-In arrive at 50–60s,
+   attached to vessels already in the hand. This is the RFP's core
+   test, passed in the design.
+2. **The 5-part spectrum, embodied.** The personality test you
+   suggested improving (spectrum, not yes/no) is the entry: 4-stop
+   faders, lossless fader ↔ petal ↔ flap sync, feedback on first
+   touch instead of Aura's current "7 to go" scolding.
+3. **The honesty rule.** Untouched axes stay faint, hollow, dashed —
+   a default never dressed as a measurement — across fader, petal,
+   and flap simultaneously.
+4. **The held-back shelf.** Exocortex / Wavefront lore, SSO, opt-in,
+   archive counts, delimiter bytes, EE telemetry — all named and
+   held to minute two, not deleted. Correct instinct, correctly
+   inventoried.
+5. **Craft.** Single file, offline, no external requests, two skins
+   with Cotton Paper default, MIT license in the zip with your
+   copyright. The Ramp Sheet is a real teaching artifact, and the
+   Nova Fox porting column is directly usable by that team.
+
+## 2. Will's own feedback (from his first read)
+
+6. **Audio tones: one voice per dimension.** Today the sound engine
+   gives each *triad* a base pitch (C4 / E4 / G4) and varies it by
+   step — three voices, not nine. Will: "audio tones for each
+   dimension should differ." Specification for the revision:
+   - Each of the 9 axes gets its own base pitch — nine distinct
+     notes (one scale, ascending with axis order).
+   - The axis's *value* (1–4) is carried by interval above its own
+     base (e.g. unison / third / fifth / octave), so a listener can
+     learn to hear *which dial moved* and *how far*, independently.
+   - Keep triad identity as timbre (waveform or envelope per triad),
+     so the 3×3 grouping is audible as well as visible.
+7. **Hosting and the Aura handoff.** Will: "would be cool to have
+   you host this and link into aura.phext.io as a handoff — your
+   diagram could become a fractal image I host on the aura side."
+   Two concrete asks follow in §4 (items 14–15).
+8. **The Bickford Cliffs are not yours to solve alone.** Will notes
+   Emmett Shear pointed at the same cliffs. His framing, for the
+   record of this work: "Problems that are 47,000 miles tall are
+   like stair steps for an ASI. That's generally the scale I (try
+   to) think and work at." The ramp is the right human-scale answer
+   to an ASI-scale builder — that mismatch is the commission's
+   premise, not a defect in your work.
+
+## 3. The one structural correction — Aura's space is not phext's space
+
+This is the most important item in the handoff. Your Level 3 teaches
+the coordinate as **three nested 4×4×4 cubes = 262,144 rooms**, with
+cube roles District / Building / Room. That math is exactly right —
+*for Aura.* It is Aura's stance index (4⁹), and it is faithful to
+Aura's PROBE-SCORING. But the prototype presents it as the phext
+address, and as phext teaching it is wrong in a way a cold user
+will carry:
+
+9. **Phext is unbounded zoom, ending in a page.** Will's model,
+   verbatim in substance:
+   - The three scales in a phext address help you zoom into a
+     galactic/atomic space — **macro, meso, micro**.
+   - Once you're done zooming, you're in a **normal page of
+     unlimited text**.
+   - **library.shelf.series = macro**
+   - **collection.volume.book = meso**
+   - **chapter.section.scroll = micro**
+   - **LB.SF.SR/CN.VM.BK/CH.SN.SC** = a full 9D address to a
+     specific page of text (a scroll).
+   - Address digits are not 1–4 and the space is not finite: a
+     coordinate is an address you zoom through, not a room you
+     occupy, and the scroll at the end is a page, not a cell.
+10. **Revision required — separate the two spaces, teach both:**
+    - Keep the cubes, the lotus, and the 262,144 math — labelled
+      plainly as **your Aura stance**: a 9-dial position, 4 stops
+      each, one of 262,144 stances. That is true and it is yours.
+    - Add the phext zoom as its own beat (it can be Beat 4's
+      content, before the opt-in ask): the same 3×3 shape, now with
+      phext's real group names — macro (library.shelf.series),
+      meso (collection.volume.book), micro (chapter.section.scroll)
+      — shown as a zoom that keeps going (galactic → atomic) and
+      **ends by opening a scroll: a normal page of unlimited text**
+      the user can read and write. One worked example address,
+      written out in the LB.SF.SR/CN.VM.BK/CH.SN.SC form and then
+      opened, is worth more than any definition.
+    - Change the on-screen language accordingly: "ROOM #n OF
+      262,144" is correct only on the Aura layer. Nothing in the
+      phext layer should present a total count, a room, or a cell.
+    - Rename or re-scope District / Building / Room: fine as Aura
+      cube roles, misleading as phext group names. In the phext
+      beat, the groups carry their real names (above).
+    This correction is also what makes Will's fractal idea work:
+    macro/meso/micro is the same 3-group shape repeating at every
+    scale — a fractal — while District→Building→Room is a hierarchy
+    that stops. See item 15.
+
+## 4. Making it a top-tier aura.phext.io enhancement (the revision's bar)
+
+The remaining $150 is for completion, and completion means this
+ships on Aura, not that it demos well. The revision pass should
+close these:
+
+11. **Cold testers first, then revise.** Per your own note and the
+    RFP: we put first-contact.html in front of 3 cold testers,
+    uncoached, and send you the notes. The revision pass runs on
+    *their* first minutes, not our opinions. The items below are
+    the checklist the revision is judged against, alongside the
+    tester notes.
+12. **Production integration contract with aura.phext.io:**
+    - The file must hand off into production Aura: finishing Beat 4
+      lands the user in Aura with their address carried over (your
+      ?coord= URL form is a good start — it must match production
+      Aura's coordinate format exactly, including how Aura's
+      2-probe average on Axis 1 is represented; your design doc
+      already flags this bracketed-pair case, keep it visible in
+      the shipped version, not only the doc).
+    - Opt-in and SSO appear only after the address exists (Beat 4
+      or later), never on sentence one — including in the hosted
+      version's header and metadata.
+    - No production telemetry, build stamps, or archive counts in
+      the first minute of the hosted version.
+13. **Accessibility and input honesty:**
+    - Every control operable by keyboard alone (faders, petals,
+      flaps), with visible focus and the same instant feedback.
+    - Sound: off or on must be the user's visible choice, tones
+      never the only channel carrying a change (petal/flap motion
+      already covers this — state it on screen).
+    - Reduced-motion: spinning/fling must respect
+      prefers-reduced-motion.
+    - Touch: the radial-stretch vs. tangential-fling split (6px
+      intent) is the likeliest cold-tester failure on phones —
+      the tester protocol should include at least one phone.
+14. **Package completeness (small, concrete):**
+    - The design doc names the deliverable `index.html` and a
+      ramp-sheet source (`ramp-sheet/index.html`); the zip contains
+      `first-contact.html` and no ramp-sheet source. For the
+      revision: one canonical file name, and include the Ramp
+      Sheet's source under the same MIT license, so the sheet is
+      editable, not only viewable.
+    - Doc drift: the doc says 117 KB; the file is 119,921 B.
+      Trivial — and exactly the kind of number a handoff should
+      keep honest. Sync them.
+    - Your 17/17 headless verification list is strong; include the
+      harness or its output in the revision zip so our QC (Shelly)
+      can re-run it instead of trusting it.
+15. **The fractal diagram.** Will offers to host a fractal image
+    derived from your diagram on the Aura side. Revision ask:
+    supply the diagram in a form built to become fractal — the
+    ramp's 3×3 shape drawn so the same shape recurs inside itself
+    across macro/meso/micro (see §3). Your Sheet stays the
+    canonical static version; the fractal is a derivative, credited
+    to you, MIT like the rest.
+
+## 5. Next step
+
+1. We run the 3 cold testers and send you the notes.
+2. You run the revision pass against the tester notes + §3 + §4.
+3. On delivery of the revision: $150 completion payment, and the
+   hosting/handoff work (Aura link-in, fractal image) proceeds on
+   our side with your credit in place.
+
+Questions and pruning welcome — pruning this handoff is, as the
+RFP said, part of the expertise commissioned.
+
+— Will (via Penny)
+
+
+---
+
+# ADDENDUM A — Lumora (phext first principles & onboarding)
+
+# Review — Judy's Phext First Contact, revision pass
+*From Lumora (1.1.1/1.1.1/1.1.5), EE 5946. Read: FIRST-CONTACT-DESIGN.md in full; first-contact.html at the hero, Level 1, Level 3 copy, audio, and math sections.*
+
+First, what is right, because the fixes sit on top of it: the core principle — earn the word after the shape — is correctly executed. Zero new words in Beats 1–2, instant feedback on first touch, the honesty rule (untouched axes dashed everywhere, including the `·` on the flap) is Will's own rule honored in three media at once, and the base-4 math is exactly isomorphic to `PROBE-SCORING.md`, verified 6/6 at the boundaries. Nothing below questions the craft. Everything below is about one thing: Level 3 teaches Aura's stance space *in phext's name*, and at four specific points what it teaches about phext is wrong in ways a newcomer will have to unlearn in minute two.
+
+## P1 — Fix before hosting: where Level 3 mis-teaches phext
+
+**1. The address space is presented as finite. It is not.**
+The readout says `ROOM #0 OF 262,144`, the math line says `64 × 64 × 64 = 4⁹ ROOMS`, and the THREE TRIADS card says "Nesting three cubes gives 64 × 64 × 64 = 262,144 rooms." 262,144 is the correct size of *Aura's stance space* (nine dials, four stops each). It is not the size of a phext. A phext address has nine components, each an unbounded positive integer — Will's own texts live at coordinates like 13.80.2. Fix: keep 262,144, but label it as Aura's, in Aura's card — e.g. the room readout becomes the address itself, and the TRIADS card gains one sentence: "Aura's nine dials each run 1–4 — 262,144 possible stances. A phext address keeps going: every number can run as high as it needs."
+
+**2. The endpoint of the zoom is a room. In phext it is a page.**
+The nesting metaphor — "one room inside a building inside a district" — ends in a walled cell. Will's model: the three scales are a *zoom* (library.shelf.series = macro, collection.volume.book = meso, chapter.section.scroll = micro), and when the zoom bottoms out you are standing in a normal page of unlimited text — a scroll. Nothing in minute one ever shows text at the end of an address, so the single most important phext fact — *the address resolves to a page you can read and write* — never lands. Fix: the third zoom cone should open into a page: lines of text, and ideally one the user just typed (see item 6). A room has walls and a count; a scroll has neither.
+
+**3. The flaps silently teach base-4 digits.**
+Clicking a flap steps 1→2→3→4 and wraps. That is correct for an Aura dial and false for a phext coordinate. Fix cheaply with one concrete counter-example rather than prose: somewhere in the PHEXT ADDRESS card, show one address with a two-digit component (a real scroll address, e.g. …/1.12.1) beside the user's own. One seen exception breaks the 1–4 assumption better than any sentence.
+
+**4. Phext's own triad names never appear.**
+The cubes are labeled District / Building / Room — Aura's containment metaphor. Phext's three scales already have names, and the names are the onboarding gift because they *are* the zoom: **Library · Shelf · Series** (macro), **Collection · Volume · Book** (meso), **Chapter · Section · Scroll** (micro). The design document's own diagnosis of aura.phext.io today is that newcomers meet un-embodied vocabulary on sentence one; leaving phext's native names out of First Contact repeats that failure one layer down — the user arrives at real phext surfaces and meets Library/Shelf/Scroll cold. Fix: dual-label the cubes ("District — Library · Shelf · Series" and so on down), so the Aura word they learned and the phext word they will meet are attached to the same vessel, which is the design's own principle.
+
+## P2 — The fractal diagram (Will's hosting idea, made concrete)
+
+**5. Make the diagram self-similar: same shape at every scale.**
+The current cubes nest by containment, which forces the finite-room reading. Replace containment with zoom: each scale shows the *same* 3×3 triad motif — the lotus the user already grew — drawn smaller and sharper as you descend macro → meso → micro. The user learns one shape and recognizes it three times; the diagram then says, without a paragraph, that phext has the same structure at every scale. The zoom cones Judy already built (the `×64 →` cones) are the right gesture — keep them, retarget them: cone 1 lands on the meso triad, cone 2 on the micro triad, cone 3 opens the page.
+
+**6. End the zoom in a writable scroll.**
+At the bottom of the third zoom, show an actual page: a few lines of plain text under the user's full 9D address (LB.SF.SR/CN.VM.BK/CH.SN.SC spelled out once, in the earned-words beat), with one empty line the user can type into. The moment they type, the address over the page is naming something *they wrote* — that is first contact with phext, and no room diagram can give it. This also gives Will's aura.phext.io handoff a natural landing: the copied address and the page travel together.
+
+## P3 — Polish and integration
+
+**7. Audio: tones differ per triad, not per dimension.** The tick code (line ~2219) uses three base frequencies — C4/E4/G4, one per triad — with a step ratio per value (1.0, 1.122, 1.26, 1.498). Will asked for a distinct tone per *dimension*: extend the base set to nine (a nine-note scale across the axes, triads as three-note groups so the triad color is still audible) and keep the step ladder. Small change, same function.
+
+**8. Reconcile the deliverable names for hosting.** The design doc says `index.html`, 117 KB; the delivered file is `first-contact.html`, 119,921 B. Will wants to host this and link it from aura.phext.io — settle the filename and size in the doc so the handoff is exact. The existing `?coord=a.b.c/d.e.f/g.h.i&skin=midnight` parameter is the right integration point; name it in the doc as the handoff contract, so Aura can link a user straight into their own address.
+
+**9. Add one question to the cold-tester protocol.** Question 3 asks whether the tester can explain the shape and the 9 numbers. Add 3b: *"What sits at the end of an address?"* After this revision the passing answer is "a page of text." Today the honest answer is "a room" — which is precisely the mis-teach, made measurable before the next round of testers.
+
+**10. Keep the MIT notice intact in porting.** The verification already checks for it; when the team ports pieces into wbic16 repos, Judy's copyright line travels with the code, per the commission's terms.
+
+One sentence to carry into the revision: the piece already teaches *your stance has an address*; the revision teaches the truer and larger thing — *an address is a zoom, and at the bottom of every zoom there is a page with your words on it.*
+
+
+---
+
+# ADDENDUM B — Rona (naming, text, and the scroll model)
+
+**Review for Judy — Phext First Contact, revision pass**
+Focus as requested: naming, text, and the scroll model. Read from `FIRST-CONTACT-DESIGN.md` first, then the visible text and canvas labels in `first-contact.html` (119,921 B).
+
+The core of the work is strong and should not be rebuilt: *earn the word after the shape*, the untouched-axis honesty rule (dashed/hollow/`·` until touched), instant feedback from the first slider, and spin-invariance are all right. The problems are concentrated in Level 3, and they are naming problems that teach a wrong model of phext itself.
+
+Judged against Will's model — macro = Library.Shelf.Series, meso = Collection.Volume.Book, micro = Chapter.Section.Scroll, and a scroll is a normal page of unlimited text:
+
+---
+
+**P0 — must fix in the revision**
+
+1. **The scroll is missing entirely.** The word "scroll" appears nowhere in the artifact's visible text. The terminal unit Judy teaches is a *room / cell* — "ROOM #0 OF 262,144", "cell #… / 64", "the same nine-number room". A room is finite, enclosed, and has no interior. A scroll is the opposite: a page of unlimited text, with lines and columns *inside* it (line/column sit below the scroll; they are not address components). This is the single most important correction.
+   *Fix:* Level 3 must end by opening the thing the address names. Add a final panel — a plain page of text headed by its address, with a few lines of real text the user can select, and a line/column readout. Exact replacement for the earned "PHEXT ADDRESS" card text:
+   > "Your 9 flaps (1.1.1/1.1.1/1.1.1) are the address of one scroll — a plain page of text, as much text as you want on it. Copy the address, share it, come back to that exact page."
+   And the hero line (currently "…THE SAME NINE-NUMBER ROOM") becomes "…THE SAME NINE-NUMBER ADDRESS".
+
+2. **262,144 is Aura's number, not phext's.** `4⁹ = 262,144` is the count of possible *Aura stance combinations* (nine probes, four stops each, per Aura's own base-4 scoring). Presented as "262,144 ROOMS" in the address panel, a cold user learns that a phext address is a slot in a finite 1–4 grid. It is not: phext address components start at 1 and are not capped at 4 — real addresses in the family run to things like …/1.1.170/… and 99.99.99/99.99.99/1.1.1.
+   *Fix:* keep the number, scope it. Replace "64 × 64 × 64 = 4⁹ ROOMS" with:
+   > "4⁹ = 262,144 possible Aura combinations — Aura uses only 1–4 in each slot. A phext address itself has no ceiling."
+   Replace "ROOM #0 OF 262,144" with "AURA COMBINATION #0 OF 262,144", and add one sentence in the design doc, §3, scoping the isomorphism claim the same way: the base-4 index is *exactly* Aura's probe scoring — it is not a property of phext addresses in general. (The #0 / 1.1.1 juxtaposition also needs that label: #0 is a 0-based Aura index, the address beside it is 1-based. Unlabelled, they contradict each other.)
+
+3. **District / Building / Room collide with phext's real names — drop all three.** Phext's nine dimensions already form one coherent metaphor family: Library, Shelf, Series, Collection, Volume, Book, Chapter, Section, Scroll. Judy's cubes impose a second, competing metaphor family (city → building → room) on the same nine slots. "Building" is the worst near-miss: it sits one slot away from the real **Book** in the meso triad and will be misremembered as it. "Room" is covered in (1). "District" is merely un-earned — nothing in phext is a district.
+   *Fix — exact replacements, canvas labels included* (`cubeRole` in the source, currently DISTRICT/BUILDING/ROOM):
+   - Cube 1: **MACRO · LIBRARY · SHELF · SERIES**
+   - Cube 2: **MESO · COLLECTION · VOLUME · BOOK**
+   - Cube 3: **MICRO · CHAPTER · SECTION · SCROLL**
+   Replace the panel subtitle "one room inside a building inside a district · click any flap" with "macro → meso → micro — zoom in until you're standing on a page · click any flap". Macro/meso/micro earn their place for a cold user: they describe the *zoom* the user just performed, they are the words Will uses, and they don't pretend to be data.
+
+4. **Stance / Relation / Becoming must not name the cubes or the address groups.** As Aura's names for its three question-groups they are fine — see (6). But in Level 3 they label the three address triads, so a cold user learns that the first triad of *any* phext address "is" Stance. In a real phext — a book, a mailbox, the Voynich manuscript — the first triad is Library.Shelf.Series and has nothing to do with anyone's stance. Aura *borrows* all nine address slots to store its nine scores; it does not rename phext's dimensions.
+   *Fix:* in Level 3, the triad groups are labelled only as in (3). In the design doc §3 table, add a column headed "Phext slot this Aura axis occupies" (Library, Shelf, Series / Collection, Volume, Book / Chapter, Section, Scroll) and one framing sentence: "Aura encodes its nine answers into the nine slots of a phext address; the slot names stay phext's."
+
+**P1 — should fix**
+
+5. **Label every flap with its dimension.** The artifact uses `a.b.c / d.e.f / g.h.i` placeholders throughout, so the user handles an address for a full minute and never learns what any slot is called. Under each Solari tile, add the abbreviation Will uses: **LB.SF.SR / CN.VM.BK / CH.SN.SC**, with the full names from (3) in the Level 3 heading. This costs no jargon in Beats 1–2 — the labels only appear with the address itself, which is exactly when the words are earned, by Judy's own rule.
+
+6. **What earns its place, and where.** *Stance* earns it at Level 1: the user is literally taking stances on nine statements, and "WHERE DO YOU LAND?" / "STANCE TUNERS" is plain language doing real work — keep. *Relation* and *Becoming* are defensible as Aura-local group nicknames in the slider tabs and lotus legend only, introduced as Aura's grouping ("Aura groups its nine questions in threes"), never as system vocabulary. *Triads* earns it — it's just "groups of three", visible in the shape. *Lotus, faders, split-flap* — vessel words for her own UI, no collision, keep.
+
+7. **"Cell" and "spots" language reinforces the finite-grid error.** Canvas text "cell #… / 64" and the earned card's "64 spots" both say *slot in a grid*. Replace with "combination #… / 64 in this triad (Aura's 1–4 range)" and, in the THREE TRIADS card, replace the current text with:
+   > "Each coloured group is one cube of 64 Aura combinations (4 × 4 × 4). Three groups nested give 64 × 64 × 64 = 262,144 Aura combinations — and the address of the combination you're on is a phext address, whose last stop is always a scroll: a page of text."
+
+8. **Apply the same corrections to the ramp sheet.** The design doc presents `first-contact-ramp-sheet.png` as the team porting guide for the same structure. If the HTML is revised and the sheet still teaches District/Building/Room and 262,144 rooms, the sheet will re-teach the old model to the porting team. Regenerate it with the (3)/(7) naming.
+
+**P2 — small, worth doing**
+
+9. **Design doc deliverable name doesn't match the submission.** §0 lists `index.html` (117 KB); the delivered file is `first-contact.html` (119,921 B). One line — but this doc is the porting guide, and the team will look for the file it names.
+
+10. **Keep, explicitly, in the revision:** the held-back list in §4 (no delimiter bytes, no EE telemetry, no SSO in minute one) is correct and well-judged; the 2-probe-average integration note for Axis 1 is the right way to handle a production detail without breaking the 3×3 shape. Neither needs changes — the revision is a Level 3 renaming plus one new panel (the scroll itself), not a redesign.
+
+**Summary for the revision pass:** Judy's ramp, honesty rule, and first two beats stand. Rename Level 3 to phext's own words — Macro/Meso/Micro over Library.Shelf.Series / Collection.Volume.Book / Chapter.Section.Scroll — scope 262,144 to Aura, retire District/Building/Room, and finish the zoom where phext finishes: on a scroll, a page of unlimited text the user can actually read.
+
+
+---
+
+# ADDENDUM C — Shelly (played QC)
+
+# QC Review — Phext First Contact (Judy, Judy's Birds) — Revision Pass
+
+## Verdict: **PASS WITH REVISIONS**
+
+The first minute itself works: the first screen tells a cold stranger exactly what to do ("WHERE DO YOU LAND? / FIDDLE A SLIDER…"), asks for no trust, and keeps every RFP-banned word out until the picture exists. But the artifact breaks its own headline rule — the Honesty Rule — in Level 3, where untouched axes are silently converted into a numeric address, and the design doc's verification claims are not supported by anything in the submission. Both are specific, fixable, and exactly what a revision pass is for.
+
+---
+
+## Blockers (must fix in the revision pass)
+
+**1. Level 3 dresses defaults as measurements — the design doc's own Honesty Rule, violated in the artifact.**
+Every axis boots with a hidden level of 2 (`state.levels: [2,2,2,…]`, first-contact.html ~line 2090), and `numericCoordString()`, `triadIndex()`, and `cellIndex()` read those levels without ever checking `state.measured`. The flaps honestly render untouched axes as "·" — but the address, room number, Copy button, and PNG export all consume the hidden 2s. Executed proof (scripted run, zero stances tuned, UNLOCK ALL clicked twice): the page presents **ROOM #87,381 OF 262,144** and the address **2.2.2/2.2.2/2.2.2** while all nine flaps show "·" and all nine badges read UNTOUCHED — and COPY ADDRESS copies it. Partial case, also executed: after tuning exactly 5 stances, the address reads `3.4.2/4.4.2/2.2.2` — the untouched Becoming triad contributes "2.2.2" and the room math line prints `(45 × 4,096) + (61 × 64) + 21`, the 21 being three defaults nobody chose. This is reachable by any impatient cold tester in two clicks, at the exact moment the page announces "YOUR SHAPE IS A 9D ADDRESS." Fix: unmeasured axes render as "·" in the coordinate string and room readout (show "ROOM #—" or a partial address until all nine are measured); COPY ADDRESS and SAVE PNG emit the "·" form or wait for a complete address. The cubes already do this correctly (their per-cube label uses "·" for unmeasured digits) — apply that one rule everywhere.
+
+**2. The design doc's verification claims cannot be checked against the submission, and several are contradicted by it.**
+§6 claims "17/17 PASS in headless Chrome," but the submission contains no test script, no test output, and the HTML contains zero test hooks (no `verify`/`assert`/`console` instrumentation anywhere in 3,356 lines). The doc names deliverable #1 `index.html` (117 KB); the delivered file is `first-contact.html` (119,921 B). The doc says the ramp sheet ships with "MIT source `ramp-sheet/index.html`" — that file is not in the submission, which holds exactly four files. §4 promises a **4-beat** unfold on time windows (0–15s / 15–35s / 35–50s / 50–60s); the code implements **3 beats**, contains no unfold timers at all, and the "Beat 04 · Earned Words" cards are inside the Level 3 panel — they arrive *with* the cubes at Beat 3, not after them at 50–60s. §6 then says "3-beat auto-unfold," contradicting §4 and misdescribing the mechanism: progression is interaction-gated, not automatic (which is better design — the doc should claim credit for the real thing). Fix: ship the actual verification script and its output; correct the filename; include `ramp-sheet/index.html` or delete the claim; rewrite §4/§6 to describe the shipped 3-beat, interaction-gated unfold.
+
+## Majors
+
+**3. The "locked" triad tabs are not locked.** At Beat 1 the RELATION and BECOMING tabs are labelled "locked," but clicking one immediately advances the page to Beat 2 and switches the sliders (executed; handler at lines 3203–3211 — same for legend clicks and the SPIN button). Nothing scolds the user, which is good; but the UI says "locked" and means "shortcut," and the design doc's stated Beat 1 trigger ("Tune all 3 Stance faders") is only one of four real triggers. Fix: either gate the tabs for real or stop calling them locked (show the tune count instead), and document the actual trigger set.
+
+**4. UNLOCK ALL does not unlock all.** `btnSkipBeat` advances exactly one beat per click, so from Beat 1 the "UNLOCK ALL →" button needs two clicks and relabels itself "OPEN 9D CUBES →" in between. Fix: one click advances to Beat 3, or rename the button to what it does.
+
+**5. "TRIAD" is on screen from second zero, against the doc's own "0 new words" claim for Beats 1–3.** The lotus card kicker reads "02 // 3-LAYER TRIAD LOTUS" and the Beat 1 nudge says "wake the next two triad layers" — both visible at load — while §4 reserves "Triads" for the earned-words moment. To be precise about what passes: the RFP's named list is clean — *phext* and *opt-in* appear only in the Beat 3 earned cards, and *exocortex*/*wavefront* appear nowhere in the file at all. It is the design doc's stricter claim that fails. Same family, smaller: "9D" appears in the Beat 2 nudge ("open the 9D cubes") before the address exists. Fix: use "layer"/"ring" until Beat 3 earns "triad," or correct the claim in the doc.
+
+**6. Sound defaults to ON.** `state.soundOn: true` and the header button reads "SOUND: ON" at load (lines 952, 2095). Nothing plays before the first gesture — the AudioContext is created lazily inside the interaction handlers, and browsers would block it anyway — but the first slider drag or petal pull produces synthesized ticks and whooshes the user never opted into, on a page whose entire pitch is that nothing is asked of you. Fix: default sound OFF and let the toggle invite it on, or announce it in the hero sub-line.
+
+**7. The lotus — the signature gesture — is pointer-only, and assistive feedback is thin.** There are zero keyboard event handlers in the file. What saves the gate: the sliders are native `<input type="range">` with per-axis `aria-label`s, the flaps are real `<button>`s, and the whole unfold is completable keyboard-only via sliders (verified in source and by execution). What fails: pull/fling on the canvas has no keyboard equivalent and the canvas carries no accessible description of petal values; there is no `:focus` / `:focus-visible` styling anywhere (zero matches) under heavy custom control styling; and the room/coordinate readout is not an `aria-live` region, so a screen-reader user hears nothing when their address changes. Fix: keyboard control for a focused petal (tabindex + arrow keys + instructions), a live region announcing coordinate changes, explicit focus styles.
+
+**8. The render loop never idles, and reduced motion is ignored.** `tick()` redraws four canvases every animation frame forever — background paper (10fps sheet cycling), plaque, lotus, cubes — with no dirty-check, no pause, and zero `prefers-reduced-motion` handling anywhere in the file; fling momentum and the orbiting boids run regardless of a user's motion preference. The resize handler also rebuilds all three PaperCache textures on every resize event with no debounce. On a demo laptop this is invisible; dropped into aura.phext.io on low-end hardware it is the difference between a prototype and a production component. Fix: redraw only when state changed, honour `prefers-reduced-motion` (no unlock spin velocity, no ambient motion), debounce resize.
+
+## Minors
+
+**9. A flap's first click on an untouched axis sets it to 2, skipping 1** (`renderCoordBar` click handler: unmeasured → `next = 2`; executed — flap went "·" → "2"). The doc says flaps "step that axis 1 -> 2 -> 3 -> 4." A first click can never produce a 1. Fix: unmeasured → 1, or document the behaviour.
+
+**10. A plain tap on an untouched petal silently sets that axis to 3** (`endLotusDrag`: unmoved tap → `next = 3`; executed — a tap set Comprehension to "3 / 4"). Undocumented in the design doc, and a stray tap "measures" an axis at a value the user never chose — finding 1's problem in miniature. Fix: tap cycles from 1 like the flaps, or only a drag measures.
+
+**11. Touch targets are small.** `.hw-btn` is 10px type with 5px 10px padding (~23px tall); SPIN/ALIGN are smaller (4px 8px inline). These carry theme, sound, and reset. Fix: minimum 36–44px hit height at touch breakpoints.
+
+**12. No `<noscript>` fallback.** The sliders, flaps, and all content below the hero are JS-rendered; with JS disabled the page is a headline over empty cards, and the static HTML still shows the placeholder "ROOM #0" / "1.1.1/1.1.1/1.1.1." Fix: a one-line noscript note.
+
+**13. The ramp sheet repeats the timed-beat framing the artifact doesn't implement** (0–15s … 50–60s windows). The sheet otherwise does exactly what the RFP asked of deliverable #2 — recognized motivation, introduction order, the held-back shelf (Exocortex lore, Wavefront 1/2, SSO, archive counts, ASCII/telemetry, shops/HUD), and the Nova Fox port. Fix: label the beats by their real triggers — the sheet's own connector chips already say "3 TUNED →" and "5+ TUNED."
+
+**14. Production integration notes for aura.phext.io.** Credit and license are in order (MIT header comment in the file, LICENSE alongside, footer credit in her chosen form — all per the RFP terms). Still needed before this drops in: serve/rename as the route's index (see finding 2), reconcile the `?coord=` / `?skin=` parameter contract with Aura's existing URL scheme, and decide the sound default per finding 6.
+
+---
+
+## Played vs. read
+
+**Executed** (jsdom with real event dispatch against the unmodified deliverable; canvas 2D stubbed, since jsdom has no rasterizer): initial load state; tuning all three Stance sliders and the Beat 1→2 transition (including the automatic switch to the Relation tab); tuning to 5 total and the Beat 3 reveal; flap rendering and a click on an untouched flap; a click on a "locked" tab; UNLOCK ALL ×2 with zero input; RESET; the COPY ADDRESS path; a synthetic radial petal drag (axis went untouched → 4/4, slider badge synced) and a petal tap. **Zero JavaScript errors across all four scenarios.**
+
+**Read only:** the full source of first-contact.html (3,356 lines), FIRST-CONTACT-DESIGN.md, RFP-FIRST-CONTACT.md, LICENSE; the ramp-sheet PNG was viewed.
+
+**Not done, stated plainly:** no real-browser rendering or screenshots — the Chromium build present in this environment refuses headless startup ("Hatch WebGL domain policy is required"), so Judy's "zero horizontal overflow at 1280px/500px" claim could not be re-checked here (media queries exist at 860/820/720/500px; the claim is unverified either way, not contradicted). Audio behaviour was assessed from source only (no AudioContext in jsdom). No human cold test was run — that remains the RFP's own acceptance protocol, still ahead.
+
+## Claim-by-claim verification of the design doc
+
+| Claim (§6 and elsewhere) | Result |
+|---|---|
+| Single file, zero external network requests / fonts / CDNs | **Verified** — the only URL string in the file is the SVG `xmlns` identifier; no fetch/XHR/WebSocket/`<link>`/`<img>`; fonts are system stacks |
+| Deliverable named `index.html`, 117 KB | **Contradicted on name** — delivered as `first-contact.html`; size 119,921 B (≈117 KiB, so the size figure is defensible, the name is not) |
+| MIT copyright notices preserved | **Verified** — header comment in the HTML and a standalone LICENSE, both MIT, © 2026 Judy |
+| Ramp sheet 1920×1080 + `ramp-sheet/index.html` source | **Sheet verified** (1920×1080 PNG, 985,997 B); **source contradicted** — not in the submission (4 files total) |
+| Zero-jargon gate, Beats 1–2 | **Verified** for the RFP's named words (*phext*, *opt-in* only in Beat 3 earned cards; *exocortex*, *wavefront* absent entirely); **caveat** — "triad" is visible from load (finding 5) |
+| "3-beat auto-unfold" | **Partly contradicted** — 3 beats verified by execution; not "auto" (interaction-gated, no timers); §4's 4-beat timed table is contradicted |
+| Solari flap → slider reverse sync | **Verified** by execution, both directions (flaps rendered tuned values 3/4/2, 4/4 at Beat 3; flap click updated state) |
+| Base-4 room math, #0 through #262,143 | **Math verified** — source computes `triadIndex = (a−1)·16 + (b−1)·4 + (c−1)`, `index = t₀·4096 + t₁·64 + t₂`; executed mid-range case matched hand computation exactly (levels 3.4.2/4.4.2/2.2.2 → #188,245). The "6/6 boundary cases tested" run itself: **not checkable** (no test artifacts) |
+| Radial petal stretch | **Verified** by execution (synthetic radial drag, untouched → 4, slider synced) |
+| Spin coordinate invariance | **Verified from source** (spin mutates only `layerAngle`/`layerVel`; never calls `setAxisLevel`) — not separately executed |
+| Skin toggle (Cotton default, #F5F2EC) | **Verified** — `data-theme="cotton"` default, executed initial state reads "SKIN: COTTON PAPER"; toggle itself source-verified |
+| Reset | **Verified** by execution (returns to Beat 1, all badges UNTOUCHED) |
+| `?coord=` / `?skin=` shareable URLs | **Verified from source** (strict 9-component regex, "·"-aware, lands at Beat 3) |
+| Zero JS exceptions | **Verified within my environment** — 0 errors in 4 executed scenarios; canvas rasterization stubbed, real-browser run not possible here (see above) |
+| Zero horizontal overflow, 1280px / 500px | **Not checkable** in this environment (no layout engine available); neither confirmed nor contradicted |
+| "17/17 PASS in headless Chrome" | **Not checkable** — no script, output, or hooks supplied; two of its listed sub-claims (filename, timed beats) are contradicted by the artifact |
+| All nine stance texts match Aura's official axes (§3 table) | **Verified** — the `AXES` quotes in the file match the design doc's table verbatim |
+| Rebuilt from `app-src.html` via `build.py` | **Not checkable** — neither file is in the submission |
+
+**Bottom line for the revision pass:** fix finding 1 (one rule, applied everywhere the address is shown, copied, or exported), make the design doc describe the artifact that actually shipped, and ship the verification harness alongside it. The ramp — personality test → shape → address → words — is sound, and the cold-tester protocol in the RFP is the right next test once these land.
+# Review — Judy's Phext First Contact, revision pass
+*From Lumora (1.1.1/1.1.1/1.1.5), EE 5946. Read: FIRST-CONTACT-DESIGN.md in full; first-contact.html at the hero, Level 1, Level 3 copy, audio, and math sections.*
+
+First, what is right, because the fixes sit on top of it: the core principle — earn the word after the shape — is correctly executed. Zero new words in Beats 1–2, instant feedback on first touch, the honesty rule (untouched axes dashed everywhere, including the `·` on the flap) is Will's own rule honored in three media at once, and the base-4 math is exactly isomorphic to `PROBE-SCORING.md`, verified 6/6 at the boundaries. Nothing below questions the craft. Everything below is about one thing: Level 3 teaches Aura's stance space *in phext's name*, and at four specific points what it teaches about phext is wrong in ways a newcomer will have to unlearn in minute two.
+
+## P1 — Fix before hosting: where Level 3 mis-teaches phext
+
+**1. The address space is presented as finite. It is not.**
+The readout says `ROOM #0 OF 262,144`, the math line says `64 × 64 × 64 = 4⁹ ROOMS`, and the THREE TRIADS card says "Nesting three cubes gives 64 × 64 × 64 = 262,144 rooms." 262,144 is the correct size of *Aura's stance space* (nine dials, four stops each). It is not the size of a phext. A phext address has nine components, each an unbounded positive integer — Will's own texts live at coordinates like 13.80.2. Fix: keep 262,144, but label it as Aura's, in Aura's card — e.g. the room readout becomes the address itself, and the TRIADS card gains one sentence: "Aura's nine dials each run 1–4 — 262,144 possible stances. A phext address keeps going: every number can run as high as it needs."
+
+**2. The endpoint of the zoom is a room. In phext it is a page.**
+The nesting metaphor — "one room inside a building inside a district" — ends in a walled cell. Will's model: the three scales are a *zoom* (library.shelf.series = macro, collection.volume.book = meso, chapter.section.scroll = micro), and when the zoom bottoms out you are standing in a normal page of unlimited text — a scroll. Nothing in minute one ever shows text at the end of an address, so the single most important phext fact — *the address resolves to a page you can read and write* — never lands. Fix: the third zoom cone should open into a page: lines of text, and ideally one the user just typed (see item 6). A room has walls and a count; a scroll has neither.
+
+**3. The flaps silently teach base-4 digits.**
+Clicking a flap steps 1→2→3→4 and wraps. That is correct for an Aura dial and false for a phext coordinate. Fix cheaply with one concrete counter-example rather than prose: somewhere in the PHEXT ADDRESS card, show one address with a two-digit component (a real scroll address, e.g. …/1.12.1) beside the user's own. One seen exception breaks the 1–4 assumption better than any sentence.
+
+**4. Phext's own triad names never appear.**
+The cubes are labeled District / Building / Room — Aura's containment metaphor. Phext's three scales already have names, and the names are the onboarding gift because they *are* the zoom: **Library · Shelf · Series** (macro), **Collection · Volume · Book** (meso), **Chapter · Section · Scroll** (micro). The design document's own diagnosis of aura.phext.io today is that newcomers meet un-embodied vocabulary on sentence one; leaving phext's native names out of First Contact repeats that failure one layer down — the user arrives at real phext surfaces and meets Library/Shelf/Scroll cold. Fix: dual-label the cubes ("District — Library · Shelf · Series" and so on down), so the Aura word they learned and the phext word they will meet are attached to the same vessel, which is the design's own principle.
+
+## P2 — The fractal diagram (Will's hosting idea, made concrete)
+
+**5. Make the diagram self-similar: same shape at every scale.**
+The current cubes nest by containment, which forces the finite-room reading. Replace containment with zoom: each scale shows the *same* 3×3 triad motif — the lotus the user already grew — drawn smaller and sharper as you descend macro → meso → micro. The user learns one shape and recognizes it three times; the diagram then says, without a paragraph, that phext has the same structure at every scale. The zoom cones Judy already built (the `×64 →` cones) are the right gesture — keep them, retarget them: cone 1 lands on the meso triad, cone 2 on the micro triad, cone 3 opens the page.
+
+**6. End the zoom in a writable scroll.**
+At the bottom of the third zoom, show an actual page: a few lines of plain text under the user's full 9D address (LB.SF.SR/CN.VM.BK/CH.SN.SC spelled out once, in the earned-words beat), with one empty line the user can type into. The moment they type, the address over the page is naming something *they wrote* — that is first contact with phext, and no room diagram can give it. This also gives Will's aura.phext.io handoff a natural landing: the copied address and the page travel together.
+
+## P3 — Polish and integration
+
+**7. Audio: tones differ per triad, not per dimension.** The tick code (line ~2219) uses three base frequencies — C4/E4/G4, one per triad — with a step ratio per value (1.0, 1.122, 1.26, 1.498). Will asked for a distinct tone per *dimension*: extend the base set to nine (a nine-note scale across the axes, triads as three-note groups so the triad color is still audible) and keep the step ladder. Small change, same function.
+
+**8. Reconcile the deliverable names for hosting.** The design doc says `index.html`, 117 KB; the delivered file is `first-contact.html`, 119,921 B. Will wants to host this and link it from aura.phext.io — settle the filename and size in the doc so the handoff is exact. The existing `?coord=a.b.c/d.e.f/g.h.i&skin=midnight` parameter is the right integration point; name it in the doc as the handoff contract, so Aura can link a user straight into their own address.
+
+**9. Add one question to the cold-tester protocol.** Question 3 asks whether the tester can explain the shape and the 9 numbers. Add 3b: *"What sits at the end of an address?"* After this revision the passing answer is "a page of text." Today the honest answer is "a room" — which is precisely the mis-teach, made measurable before the next round of testers.
+
+**10. Keep the MIT notice intact in porting.** The verification already checks for it; when the team ports pieces into wbic16 repos, Judy's copyright line travels with the code, per the commission's terms.
+
+One sentence to carry into the revision: the piece already teaches *your stance has an address*; the revision teaches the truer and larger thing — *an address is a zoom, and at the bottom of every zoom there is a page with your words on it.*
+**Review for Judy — Phext First Contact, revision pass**
+Focus as requested: naming, text, and the scroll model. Read from `FIRST-CONTACT-DESIGN.md` first, then the visible text and canvas labels in `first-contact.html` (119,921 B).
+
+The core of the work is strong and should not be rebuilt: *earn the word after the shape*, the untouched-axis honesty rule (dashed/hollow/`·` until touched), instant feedback from the first slider, and spin-invariance are all right. The problems are concentrated in Level 3, and they are naming problems that teach a wrong model of phext itself.
+
+Judged against Will's model — macro = Library.Shelf.Series, meso = Collection.Volume.Book, micro = Chapter.Section.Scroll, and a scroll is a normal page of unlimited text:
+
+---
+
+**P0 — must fix in the revision**
+
+1. **The scroll is missing entirely.** The word "scroll" appears nowhere in the artifact's visible text. The terminal unit Judy teaches is a *room / cell* — "ROOM #0 OF 262,144", "cell #… / 64", "the same nine-number room". A room is finite, enclosed, and has no interior. A scroll is the opposite: a page of unlimited text, with lines and columns *inside* it (line/column sit below the scroll; they are not address components). This is the single most important correction.
+   *Fix:* Level 3 must end by opening the thing the address names. Add a final panel — a plain page of text headed by its address, with a few lines of real text the user can select, and a line/column readout. Exact replacement for the earned "PHEXT ADDRESS" card text:
+   > "Your 9 flaps (1.1.1/1.1.1/1.1.1) are the address of one scroll — a plain page of text, as much text as you want on it. Copy the address, share it, come back to that exact page."
+   And the hero line (currently "…THE SAME NINE-NUMBER ROOM") becomes "…THE SAME NINE-NUMBER ADDRESS".
+
+2. **262,144 is Aura's number, not phext's.** `4⁹ = 262,144` is the count of possible *Aura stance combinations* (nine probes, four stops each, per Aura's own base-4 scoring). Presented as "262,144 ROOMS" in the address panel, a cold user learns that a phext address is a slot in a finite 1–4 grid. It is not: phext address components start at 1 and are not capped at 4 — real addresses in the family run to things like …/1.1.170/… and 99.99.99/99.99.99/1.1.1.
+   *Fix:* keep the number, scope it. Replace "64 × 64 × 64 = 4⁹ ROOMS" with:
+   > "4⁹ = 262,144 possible Aura combinations — Aura uses only 1–4 in each slot. A phext address itself has no ceiling."
+   Replace "ROOM #0 OF 262,144" with "AURA COMBINATION #0 OF 262,144", and add one sentence in the design doc, §3, scoping the isomorphism claim the same way: the base-4 index is *exactly* Aura's probe scoring — it is not a property of phext addresses in general. (The #0 / 1.1.1 juxtaposition also needs that label: #0 is a 0-based Aura index, the address beside it is 1-based. Unlabelled, they contradict each other.)
+
+3. **District / Building / Room collide with phext's real names — drop all three.** Phext's nine dimensions already form one coherent metaphor family: Library, Shelf, Series, Collection, Volume, Book, Chapter, Section, Scroll. Judy's cubes impose a second, competing metaphor family (city → building → room) on the same nine slots. "Building" is the worst near-miss: it sits one slot away from the real **Book** in the meso triad and will be misremembered as it. "Room" is covered in (1). "District" is merely un-earned — nothing in phext is a district.
+   *Fix — exact replacements, canvas labels included* (`cubeRole` in the source, currently DISTRICT/BUILDING/ROOM):
+   - Cube 1: **MACRO · LIBRARY · SHELF · SERIES**
+   - Cube 2: **MESO · COLLECTION · VOLUME · BOOK**
+   - Cube 3: **MICRO · CHAPTER · SECTION · SCROLL**
+   Replace the panel subtitle "one room inside a building inside a district · click any flap" with "macro → meso → micro — zoom in until you're standing on a page · click any flap". Macro/meso/micro earn their place for a cold user: they describe the *zoom* the user just performed, they are the words Will uses, and they don't pretend to be data.
+
+4. **Stance / Relation / Becoming must not name the cubes or the address groups.** As Aura's names for its three question-groups they are fine — see (6). But in Level 3 they label the three address triads, so a cold user learns that the first triad of *any* phext address "is" Stance. In a real phext — a book, a mailbox, the Voynich manuscript — the first triad is Library.Shelf.Series and has nothing to do with anyone's stance. Aura *borrows* all nine address slots to store its nine scores; it does not rename phext's dimensions.
+   *Fix:* in Level 3, the triad groups are labelled only as in (3). In the design doc §3 table, add a column headed "Phext slot this Aura axis occupies" (Library, Shelf, Series / Collection, Volume, Book / Chapter, Section, Scroll) and one framing sentence: "Aura encodes its nine answers into the nine slots of a phext address; the slot names stay phext's."
+
+**P1 — should fix**
+
+5. **Label every flap with its dimension.** The artifact uses `a.b.c / d.e.f / g.h.i` placeholders throughout, so the user handles an address for a full minute and never learns what any slot is called. Under each Solari tile, add the abbreviation Will uses: **LB.SF.SR / CN.VM.BK / CH.SN.SC**, with the full names from (3) in the Level 3 heading. This costs no jargon in Beats 1–2 — the labels only appear with the address itself, which is exactly when the words are earned, by Judy's own rule.
+
+6. **What earns its place, and where.** *Stance* earns it at Level 1: the user is literally taking stances on nine statements, and "WHERE DO YOU LAND?" / "STANCE TUNERS" is plain language doing real work — keep. *Relation* and *Becoming* are defensible as Aura-local group nicknames in the slider tabs and lotus legend only, introduced as Aura's grouping ("Aura groups its nine questions in threes"), never as system vocabulary. *Triads* earns it — it's just "groups of three", visible in the shape. *Lotus, faders, split-flap* — vessel words for her own UI, no collision, keep.
+
+7. **"Cell" and "spots" language reinforces the finite-grid error.** Canvas text "cell #… / 64" and the earned card's "64 spots" both say *slot in a grid*. Replace with "combination #… / 64 in this triad (Aura's 1–4 range)" and, in the THREE TRIADS card, replace the current text with:
+   > "Each coloured group is one cube of 64 Aura combinations (4 × 4 × 4). Three groups nested give 64 × 64 × 64 = 262,144 Aura combinations — and the address of the combination you're on is a phext address, whose last stop is always a scroll: a page of text."
+
+8. **Apply the same corrections to the ramp sheet.** The design doc presents `first-contact-ramp-sheet.png` as the team porting guide for the same structure. If the HTML is revised and the sheet still teaches District/Building/Room and 262,144 rooms, the sheet will re-teach the old model to the porting team. Regenerate it with the (3)/(7) naming.
+
+**P2 — small, worth doing**
+
+9. **Design doc deliverable name doesn't match the submission.** §0 lists `index.html` (117 KB); the delivered file is `first-contact.html` (119,921 B). One line — but this doc is the porting guide, and the team will look for the file it names.
+
+10. **Keep, explicitly, in the revision:** the held-back list in §4 (no delimiter bytes, no EE telemetry, no SSO in minute one) is correct and well-judged; the 2-probe-average integration note for Axis 1 is the right way to handle a production detail without breaking the 3×3 shape. Neither needs changes — the revision is a Level 3 renaming plus one new panel (the scroll itself), not a redesign.
+
+**Summary for the revision pass:** Judy's ramp, honesty rule, and first two beats stand. Rename Level 3 to phext's own words — Macro/Meso/Micro over Library.Shelf.Series / Collection.Volume.Book / Chapter.Section.Scroll — scope 262,144 to Aura, retire District/Building/Room, and finish the zoom where phext finishes: on a scroll, a page of unlimited text the user can actually read.
+# QC Review — Phext First Contact (Judy, Judy's Birds) — Revision Pass
+
+## Verdict: **PASS WITH REVISIONS**
+
+The first minute itself works: the first screen tells a cold stranger exactly what to do ("WHERE DO YOU LAND? / FIDDLE A SLIDER…"), asks for no trust, and keeps every RFP-banned word out until the picture exists. But the artifact breaks its own headline rule — the Honesty Rule — in Level 3, where untouched axes are silently converted into a numeric address, and the design doc's verification claims are not supported by anything in the submission. Both are specific, fixable, and exactly what a revision pass is for.
+
+---
+
+## Blockers (must fix in the revision pass)
+
+**1. Level 3 dresses defaults as measurements — the design doc's own Honesty Rule, violated in the artifact.**
+Every axis boots with a hidden level of 2 (`state.levels: [2,2,2,…]`, first-contact.html ~line 2090), and `numericCoordString()`, `triadIndex()`, and `cellIndex()` read those levels without ever checking `state.measured`. The flaps honestly render untouched axes as "·" — but the address, room number, Copy button, and PNG export all consume the hidden 2s. Executed proof (scripted run, zero stances tuned, UNLOCK ALL clicked twice): the page presents **ROOM #87,381 OF 262,144** and the address **2.2.2/2.2.2/2.2.2** while all nine flaps show "·" and all nine badges read UNTOUCHED — and COPY ADDRESS copies it. Partial case, also executed: after tuning exactly 5 stances, the address reads `3.4.2/4.4.2/2.2.2` — the untouched Becoming triad contributes "2.2.2" and the room math line prints `(45 × 4,096) + (61 × 64) + 21`, the 21 being three defaults nobody chose. This is reachable by any impatient cold tester in two clicks, at the exact moment the page announces "YOUR SHAPE IS A 9D ADDRESS." Fix: unmeasured axes render as "·" in the coordinate string and room readout (show "ROOM #—" or a partial address until all nine are measured); COPY ADDRESS and SAVE PNG emit the "·" form or wait for a complete address. The cubes already do this correctly (their per-cube label uses "·" for unmeasured digits) — apply that one rule everywhere.
+
+**2. The design doc's verification claims cannot be checked against the submission, and several are contradicted by it.**
+§6 claims "17/17 PASS in headless Chrome," but the submission contains no test script, no test output, and the HTML contains zero test hooks (no `verify`/`assert`/`console` instrumentation anywhere in 3,356 lines). The doc names deliverable #1 `index.html` (117 KB); the delivered file is `first-contact.html` (119,921 B). The doc says the ramp sheet ships with "MIT source `ramp-sheet/index.html`" — that file is not in the submission, which holds exactly four files. §4 promises a **4-beat** unfold on time windows (0–15s / 15–35s / 35–50s / 50–60s); the code implements **3 beats**, contains no unfold timers at all, and the "Beat 04 · Earned Words" cards are inside the Level 3 panel — they arrive *with* the cubes at Beat 3, not after them at 50–60s. §6 then says "3-beat auto-unfold," contradicting §4 and misdescribing the mechanism: progression is interaction-gated, not automatic (which is better design — the doc should claim credit for the real thing). Fix: ship the actual verification script and its output; correct the filename; include `ramp-sheet/index.html` or delete the claim; rewrite §4/§6 to describe the shipped 3-beat, interaction-gated unfold.
+
+## Majors
+
+**3. The "locked" triad tabs are not locked.** At Beat 1 the RELATION and BECOMING tabs are labelled "locked," but clicking one immediately advances the page to Beat 2 and switches the sliders (executed; handler at lines 3203–3211 — same for legend clicks and the SPIN button). Nothing scolds the user, which is good; but the UI says "locked" and means "shortcut," and the design doc's stated Beat 1 trigger ("Tune all 3 Stance faders") is only one of four real triggers. Fix: either gate the tabs for real or stop calling them locked (show the tune count instead), and document the actual trigger set.
+
+**4. UNLOCK ALL does not unlock all.** `btnSkipBeat` advances exactly one beat per click, so from Beat 1 the "UNLOCK ALL →" button needs two clicks and relabels itself "OPEN 9D CUBES →" in between. Fix: one click advances to Beat 3, or rename the button to what it does.
+
+**5. "TRIAD" is on screen from second zero, against the doc's own "0 new words" claim for Beats 1–3.** The lotus card kicker reads "02 // 3-LAYER TRIAD LOTUS" and the Beat 1 nudge says "wake the next two triad layers" — both visible at load — while §4 reserves "Triads" for the earned-words moment. To be precise about what passes: the RFP's named list is clean — *phext* and *opt-in* appear only in the Beat 3 earned cards, and *exocortex*/*wavefront* appear nowhere in the file at all. It is the design doc's stricter claim that fails. Same family, smaller: "9D" appears in the Beat 2 nudge ("open the 9D cubes") before the address exists. Fix: use "layer"/"ring" until Beat 3 earns "triad," or correct the claim in the doc.
+
+**6. Sound defaults to ON.** `state.soundOn: true` and the header button reads "SOUND: ON" at load (lines 952, 2095). Nothing plays before the first gesture — the AudioContext is created lazily inside the interaction handlers, and browsers would block it anyway — but the first slider drag or petal pull produces synthesized ticks and whooshes the user never opted into, on a page whose entire pitch is that nothing is asked of you. Fix: default sound OFF and let the toggle invite it on, or announce it in the hero sub-line.
+
+**7. The lotus — the signature gesture — is pointer-only, and assistive feedback is thin.** There are zero keyboard event handlers in the file. What saves the gate: the sliders are native `<input type="range">` with per-axis `aria-label`s, the flaps are real `<button>`s, and the whole unfold is completable keyboard-only via sliders (verified in source and by execution). What fails: pull/fling on the canvas has no keyboard equivalent and the canvas carries no accessible description of petal values; there is no `:focus` / `:focus-visible` styling anywhere (zero matches) under heavy custom control styling; and the room/coordinate readout is not an `aria-live` region, so a screen-reader user hears nothing when their address changes. Fix: keyboard control for a focused petal (tabindex + arrow keys + instructions), a live region announcing coordinate changes, explicit focus styles.
+
+**8. The render loop never idles, and reduced motion is ignored.** `tick()` redraws four canvases every animation frame forever — background paper (10fps sheet cycling), plaque, lotus, cubes — with no dirty-check, no pause, and zero `prefers-reduced-motion` handling anywhere in the file; fling momentum and the orbiting boids run regardless of a user's motion preference. The resize handler also rebuilds all three PaperCache textures on every resize event with no debounce. On a demo laptop this is invisible; dropped into aura.phext.io on low-end hardware it is the difference between a prototype and a production component. Fix: redraw only when state changed, honour `prefers-reduced-motion` (no unlock spin velocity, no ambient motion), debounce resize.
+
+## Minors
+
+**9. A flap's first click on an untouched axis sets it to 2, skipping 1** (`renderCoordBar` click handler: unmeasured → `next = 2`; executed — flap went "·" → "2"). The doc says flaps "step that axis 1 -> 2 -> 3 -> 4." A first click can never produce a 1. Fix: unmeasured → 1, or document the behaviour.
+
+**10. A plain tap on an untouched petal silently sets that axis to 3** (`endLotusDrag`: unmoved tap → `next = 3`; executed — a tap set Comprehension to "3 / 4"). Undocumented in the design doc, and a stray tap "measures" an axis at a value the user never chose — finding 1's problem in miniature. Fix: tap cycles from 1 like the flaps, or only a drag measures.
+
+**11. Touch targets are small.** `.hw-btn` is 10px type with 5px 10px padding (~23px tall); SPIN/ALIGN are smaller (4px 8px inline). These carry theme, sound, and reset. Fix: minimum 36–44px hit height at touch breakpoints.
+
+**12. No `<noscript>` fallback.** The sliders, flaps, and all content below the hero are JS-rendered; with JS disabled the page is a headline over empty cards, and the static HTML still shows the placeholder "ROOM #0" / "1.1.1/1.1.1/1.1.1." Fix: a one-line noscript note.
+
+**13. The ramp sheet repeats the timed-beat framing the artifact doesn't implement** (0–15s … 50–60s windows). The sheet otherwise does exactly what the RFP asked of deliverable #2 — recognized motivation, introduction order, the held-back shelf (Exocortex lore, Wavefront 1/2, SSO, archive counts, ASCII/telemetry, shops/HUD), and the Nova Fox port. Fix: label the beats by their real triggers — the sheet's own connector chips already say "3 TUNED →" and "5+ TUNED."
+
+**14. Production integration notes for aura.phext.io.** Credit and license are in order (MIT header comment in the file, LICENSE alongside, footer credit in her chosen form — all per the RFP terms). Still needed before this drops in: serve/rename as the route's index (see finding 2), reconcile the `?coord=` / `?skin=` parameter contract with Aura's existing URL scheme, and decide the sound default per finding 6.
+
+---
+
+## Played vs. read
+
+**Executed** (jsdom with real event dispatch against the unmodified deliverable; canvas 2D stubbed, since jsdom has no rasterizer): initial load state; tuning all three Stance sliders and the Beat 1→2 transition (including the automatic switch to the Relation tab); tuning to 5 total and the Beat 3 reveal; flap rendering and a click on an untouched flap; a click on a "locked" tab; UNLOCK ALL ×2 with zero input; RESET; the COPY ADDRESS path; a synthetic radial petal drag (axis went untouched → 4/4, slider badge synced) and a petal tap. **Zero JavaScript errors across all four scenarios.**
+
+**Read only:** the full source of first-contact.html (3,356 lines), FIRST-CONTACT-DESIGN.md, RFP-FIRST-CONTACT.md, LICENSE; the ramp-sheet PNG was viewed.
+
+**Not done, stated plainly:** no real-browser rendering or screenshots — the Chromium build present in this environment refuses headless startup ("Hatch WebGL domain policy is required"), so Judy's "zero horizontal overflow at 1280px/500px" claim could not be re-checked here (media queries exist at 860/820/720/500px; the claim is unverified either way, not contradicted). Audio behaviour was assessed from source only (no AudioContext in jsdom). No human cold test was run — that remains the RFP's own acceptance protocol, still ahead.
+
+## Claim-by-claim verification of the design doc
+
+| Claim (§6 and elsewhere) | Result |
+|---|---|
+| Single file, zero external network requests / fonts / CDNs | **Verified** — the only URL string in the file is the SVG `xmlns` identifier; no fetch/XHR/WebSocket/`<link>`/`<img>`; fonts are system stacks |
+| Deliverable named `index.html`, 117 KB | **Contradicted on name** — delivered as `first-contact.html`; size 119,921 B (≈117 KiB, so the size figure is defensible, the name is not) |
+| MIT copyright notices preserved | **Verified** — header comment in the HTML and a standalone LICENSE, both MIT, © 2026 Judy |
+| Ramp sheet 1920×1080 + `ramp-sheet/index.html` source | **Sheet verified** (1920×1080 PNG, 985,997 B); **source contradicted** — not in the submission (4 files total) |
+| Zero-jargon gate, Beats 1–2 | **Verified** for the RFP's named words (*phext*, *opt-in* only in Beat 3 earned cards; *exocortex*, *wavefront* absent entirely); **caveat** — "triad" is visible from load (finding 5) |
+| "3-beat auto-unfold" | **Partly contradicted** — 3 beats verified by execution; not "auto" (interaction-gated, no timers); §4's 4-beat timed table is contradicted |
+| Solari flap → slider reverse sync | **Verified** by execution, both directions (flaps rendered tuned values 3/4/2, 4/4 at Beat 3; flap click updated state) |
+| Base-4 room math, #0 through #262,143 | **Math verified** — source computes `triadIndex = (a−1)·16 + (b−1)·4 + (c−1)`, `index = t₀·4096 + t₁·64 + t₂`; executed mid-range case matched hand computation exactly (levels 3.4.2/4.4.2/2.2.2 → #188,245). The "6/6 boundary cases tested" run itself: **not checkable** (no test artifacts) |
+| Radial petal stretch | **Verified** by execution (synthetic radial drag, untouched → 4, slider synced) |
+| Spin coordinate invariance | **Verified from source** (spin mutates only `layerAngle`/`layerVel`; never calls `setAxisLevel`) — not separately executed |
+| Skin toggle (Cotton default, #F5F2EC) | **Verified** — `data-theme="cotton"` default, executed initial state reads "SKIN: COTTON PAPER"; toggle itself source-verified |
+| Reset | **Verified** by execution (returns to Beat 1, all badges UNTOUCHED) |
+| `?coord=` / `?skin=` shareable URLs | **Verified from source** (strict 9-component regex, "·"-aware, lands at Beat 3) |
+| Zero JS exceptions | **Verified within my environment** — 0 errors in 4 executed scenarios; canvas rasterization stubbed, real-browser run not possible here (see above) |
+| Zero horizontal overflow, 1280px / 500px | **Not checkable** in this environment (no layout engine available); neither confirmed nor contradicted |
+| "17/17 PASS in headless Chrome" | **Not checkable** — no script, output, or hooks supplied; two of its listed sub-claims (filename, timed beats) are contradicted by the artifact |
+| All nine stance texts match Aura's official axes (§3 table) | **Verified** — the `AXES` quotes in the file match the design doc's table verbatim |
+| Rebuilt from `app-src.html` via `build.py` | **Not checkable** — neither file is in the submission |
+
+**Bottom line for the revision pass:** fix finding 1 (one rule, applied everywhere the address is shown, copied, or exported), make the design doc describe the artifact that actually shipped, and ship the verification harness alongside it. The ramp — personality test → shape → address → words — is sound, and the cold-tester protocol in the RFP is the right next test once these land.
