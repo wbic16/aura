@@ -824,3 +824,243 @@ Every axis boots with a hidden level of 2 (`state.levels: [2,2,2,…]`, first-co
 | Rebuilt from `app-src.html` via `build.py` | **Not checkable** — neither file is in the submission |
 
 **Bottom line for the revision pass:** fix finding 1 (one rule, applied everywhere the address is shown, copied, or exported), make the design doc describe the artifact that actually shipped, and ship the verification harness alongside it. The ramp — personality test → shape → address → words — is sound, and the cold-tester protocol in the RFP is the right next test once these land.
+# Revision 2 — Judy's resubmission (2026-12-21)
+
+Zip: phext-first-contact-judys-birds-rev2.zip
+  sha256 9dc062ba8fdbca606cf25e20914c1b772ee4f21e521d4083242ff12a1f2507a5
+  9 files: first-contact.html 147,510 B (sha256 7e3565311c6b0e1f3a4867cd63841594327d5240e2e639e8b6b0ccca81f261ac),
+  ramp sheet PNG 993,044 B + ramp-sheet/index.html source,
+  FIRST-CONTACT-DESIGN.md rev2, verify.py + verify-output.txt (21/21),
+  app-src.html + build.py, LICENSE (MIT, unchanged).
+
+Rev2 design document follows at 2.1.2; Penny's run-through at
+2.1.3. Seat delta reviews (Lumora / Rona / Shelly on rev2) were
+dispatched 2026-12-22 and join this phext when they land.
+# Judy's rev2 design document (her words, MIT, (c) Judy / Judy's Birds)
+
+# Phext First Contact: Design Document (Revision Pass)
+
+**Author:** Judy (Judy's Birds)
+**Client:** Will Bickford, Phext, Inc.
+**Entry Point:** Aura (`aura.phext.io`)
+**Deliverables:**
+1. `first-contact.html` (`147,510 B` single-file offline interactive prototype, Cotton Paper + Midnight Gold skin toggle; built from `app-src.html` via `build.py`)
+2. `first-contact-ramp-sheet.png` (`1920x1080`, `993,044 B` 16:9 Retrofuture Gen 06 Ramp Sheet + editable MIT source `ramp-sheet/index.html`)
+3. `FIRST-CONTACT-DESIGN.md` (this design document, transferable architecture & team porting guide)
+4. `verify.py` + `verify-output.txt` (reproducible 21/21 static + headless Chromium verification harness and logged run output)
+
+**License:** MIT License. Copyright (c) 2026 Judy (Judy's Birds).
+
+---
+
+## 1. The Core Problem
+
+Phext, Aura, and Nova Fox all share strong engineering underneath, and all three hit the same first-minute wall: **they are built from the summit of the cliff, not the base.**
+
+On `aura.phext.io` today, a cold stranger runs into four immediate breaks:
+1. **Un-embodied vocabulary on sentence one:** *"The Exocortex is opt-in. Wavefront 1 was chosen. Wavefront 2 chooses."* asks a newcomer to trust two and a half brand-new words before they can picture any of them in their mind's eye.
+2. **Delayed visual feedback:** nothing draws or reacts until all 10 binary radio buttons are answered. Clicking early scolds the user (*"7 to go"*).
+3. **Flattened scale:** binary Agree (`4`) vs. Disagree (`1`) hides the fact that each axis is a `1` to `4` dial and that each petal maps to one slot of a 9-part coordinate.
+4. **Insider phrasing in the probes:** phrases like *"capture the light cone"* or *"accrued technical debt"* resonate with Will's existing circle but stall a cold stranger.
+
+On `fox.phext.io` (*Nova Fox*), the same pattern shows up spatially: overlapping HUD layers, internal build telemetry (`EE 5512`), currencies, shops, and lore all show up on Frame 1 before the player has taken a single jump.
+
+---
+
+## 2. Core Principle: Earn the Word After the Shape
+
+Great hands-off tutorials (*Minecraft*, *Shovel Knight*) don't hand down orders until you know the orders are needed. They build a **smooth trajectory** from a simple motivation a player already recognizes up into higher-complexity mechanics.
+
+For First Contact, the entire minute rests on one rule:
+> **Never introduce a new word until the user has already handled the vessel it names.**
+
+The recognized starting hook for Aura is something every cold stranger already understands in half a second: **a personality test.**
+
+---
+
+## 3. Four Linked Tactile Representations (Aura's Stances -> Phext's Zoom -> One Scroll)
+
+Instead of explaining how a 9-dimensional address works in prose, the prototype presents the **exact same 9-number stance data** across four live-coupled tactile layers. Each layer has its own verb, and every move in one layer ripples immediately across the others.
+
+**Important model boundary:** Aura encodes its nine answers (each `1` to `4`, giving `4^9 = 262,144` possible Aura combinations) into the nine slots of a phext address; the slot names stay phext's (`LB.SF.SR / CN.VM.BK / CH.SN.SC`), phext address digits have no ceiling (e.g., `13.80.2/1.12.1/1.1.1`), and every zoom terminates on a **scroll** (a normal page of unlimited plain text with lines and columns inside it).
+
+### Level 1: Personality Test Faders (Language / Human Stance)
+- Replaces binary buttons with chunky **4-stop sliding faders** (`1` to `4`) with engraved detent ticks.
+- Uses **9 crisp stances (`3 + 3 + 3`)** for strict 1-to-1 lossless bidirectional sync (`Slider <-> Petal <-> Address Slot`), faithful to the official definitions in `wbic16/aura` (`PROBES.md`) while keeping a light, relatable internet voice.
+- `Stance`, `Relation`, and `Becoming` appear strictly on Level 1 slider tabs and the Level 2 lotus legend as Aura's question groupings, never as names for phext's address scales.
+
+| Aura Group (Levels 1–2) | Phext Slot This Aura Axis Occupies | Official Aura Axis | First-Contact Stance (`1` to `4`) |
+| --- | --- | --- | --- |
+| **Stance** (violet-blue) | `LB` · Library (Macro) | 1 Recognition | "if everyone was put in the right situation, no one would be an npc" |
+| **Stance** (violet-blue) | `SF` · Shelf (Macro) | 2 Comprehension | "good questions give useful answers; the best ones leave you even more gloriously confused" |
+| **Stance** (violet-blue) | `SR` · Series (Macro) | 3 Consent | "the open web should belong to the people using it, not locked behind accounts and feeds" |
+| **Relation** (teal) | `CN` · Collection (Meso) | 4 Trust | "ride-or-die loyalty matters more than being polite to everybody" |
+| **Relation** (teal) | `VM` · Volume (Meso) | 5 Reciprocity | "when you find something good, you pass the aux instead of hoarding it" |
+| **Relation** (teal) | `BK` · Book (Meso) | 6 Fidelity | "reality should bend your takes, not the other way around" |
+| **Becoming** (amber-gold) | `CH` · Chapter (Micro) | 7 Stewardship | "clean up your own messes as you go, or the whole project rots underneath you" |
+| **Becoming** (amber-gold) | `SN` · Section (Micro) | 8 Horizon | "build things meant to outlast the current news cycle" |
+| **Becoming** (amber-gold) | `SC` · Scroll (Micro) | 9 Uplift | "doesn't matter how locked-in or agentic you are if you don't actually care about other people" |
+
+*(Integration note for `wbic16/aura`: production Aura averages 2 probes on Axis 1 Recognition before mapping to slot `LB`. This bracketed-pair note is kept visible in the shipped Beat 4 `OPT-IN` card as well as here, so Q1 and Q2 can feed Petal 1's average without breaking the 3x3 layout.)*
+
+### Level 2: 3-Layer Tactile Lotus (Geometry / Shape)
+- Built as **three stacked colored 3-petal layers** (`Stance`, `Relation`, `Becoming`), physically teaching the `3 x 3` grouping without introducing the word *triad* prematurely.
+- **Two distinct pointer gestures** (separated cleanly by radial vs. tangential motion intent on the first `6px` of drag) plus **full keyboard operation** (`Tab` to focus canvas, `Left/Right` to select petal, `Up/Down` or `1`–`4` to stretch, `S` to spin, `A` to align):
+  - **Radial pull on any petal:** stretches its length (`1` to `4`), immediately syncing back to its Level 1 fader and Level 3 flap. Plain tap on an untouched petal starts honestly at `1` and cycles `1 -> 2 -> 3 -> 4`.
+  - **Tangential drag and fling:** spins that 3-petal layer independently around the center with gentle angular momentum and friction (disabled under `prefers-reduced-motion`), without altering any coordinate values. Includes `SPIN` and `ALIGN` buttons.
+- **Will's Honesty Rule enforced end-to-end:** untouched axes store `null` (never hidden `2`s), draw hollow/dashed on fader, petal, and cube, display `·` on flaps, copy `·` in `COPY ADDRESS`, stamp `PARTIAL` in PNG export, and hold `AURA COMBINATION #— OF 262,144` until all 9 axes are actually measured. *"A default is never dressed as a measurement."*
+- **9-pitch + 3-timbre WebAudio synthesis:** each of the 9 axes has its own ascending base frequency (`A3, B3, C#4 / E4, F#4, G#4 / B4, C#5, E5`), axis value `1..4` is carried by harmonic interval above that axis's own base (`1.0 / 1.25 / 1.5 / 2.0`), and triad grouping is carried by timbre (`sine / triangle / lowpass-filtered sawtooth`). Sound initializes lazily on first gesture, is announced in the Beat 1 sub-line, has a persistent `SOUND: ON/OFF` toggle (`aria-pressed`), and never serves as the sole feedback channel.
+
+### Level 3: Solari Split-Flap Address + Self-Similar Macro -> Meso -> Micro Zoom
+- **Live Solari split-flap 9-part odometer:** displays `LB.SF.SR / CN.VM.BK / CH.SN.SC` in dark-slate clickable tiles color-coded by scale, with each slot abbreviation printed right under its flap. Clicking an untouched flap sets it to `1`, then steps `1 -> 2 -> 3 -> 4 -> 1`, syncing both lotus and slider.
+- **Self-similar zoom diagram (`MACRO -> MESO -> MICRO -> SCROLL`):**
+  - Scale 1 (**MACRO · `LIBRARY · SHELF · SERIES`**): `LB / SF / SR`
+  - Scale 2 (**MESO · `COLLECTION · VOLUME · BOOK`**): `CN / VM / BK`
+  - Scale 3 (**MICRO · `CHAPTER · SECTION · SCROLL`**): `CH / SN / SC`
+  - Each scale embeds a subtle self-similar 3-petal motif inside its isometric lattice and zooms via translucent hatched cones into the next scale, with the **third zoom cone opening directly onto a plain-text Scroll page** on the right.
+- **Scoped base-4 math:** `index = Macro * 4096 + Meso * 64 + Micro` (`0` to `262,143`) is isomorphic to `wbic16/aura`'s `PROBE-SCORING.md` base-4 Aura index (0-based Aura combination index beside the 1-based address) and is explicitly labelled as **Aura's** 1–4 stance space, not a ceiling on phext itself.
+
+### Level 4: The Writable Scroll + Earned Words + Aura Handoff
+- **Actual readable and writable Scroll page:** headed by `SCROLL · LB.SF.SR/CN.VM.BK/CH.SN.SC = <your address>`, containing three plain-English lines explaining what a scroll is plus a live editable `<textarea>` with a real-time **`LINE X · COL Y (INSIDE THE SCROLL)`** cursor readout (demonstrating that lines and columns live *inside* the scroll, below the 9D address) and an explicit multi-digit counter-example (`13.80.2/1.12.1/1.1.1`) proving phext digits have no ceiling.
+- **Four Earned-Words cut-paper cards:** attach `YOUR AURA`, `THREE TRIADS`, `PHEXT ADDRESS`, and `OPT-IN` only after the user has handled every vessel they name.
+- **Opt-in actions & Aura handoff:** `COPY ADDRESS` (honest `·`-aware string), `SAVE PRESS PLATE (PNG)` (1080x1080 archival plate), and `CONTINUE TO AURA ->` (`https://aura.phext.io/?coord=<encoded-coord>`).
+
+---
+
+## 4. The 4-Beat Interaction-Gated Unfold
+
+Progression is strictly **interaction-gated** (no timers), with a 1-click `UNLOCK ALL ->` escape hatch that opens all 4 beats immediately without inventing measurements:
+
+| Beat | Stage Tag | Real Trigger(s) to Advance | What Is On Screen | New Words Introduced |
+| --- | --- | --- | --- | --- |
+| **01 · Personality Test** | `ON LOAD` | Tune all 3 Stance faders (or click Relation/Becoming tab, legend, `SPIN`, or `UNLOCK ALL ->`) | Layer 1 sliders (`STANCE`, tabs show `0/3`, never "locked") beside hollow Layer 1 lotus. Instant bloom + tone on first touch. | **None (0)** |
+| **02 · Tactile Shape** | `3 TUNED` | Stretch/adjust a petal on the lotus, tune 5+ stances total (or `UNLOCK ALL ->`) | Relation & Becoming layers wake up on the lotus; radial stretch, tangential fling-spin, and keyboard petal control unlock. | **None (0)** |
+| **03 · Macro·Meso·Micro** | `5+ TUNED` | Click any Solari flap, click `OPEN THIS SCROLL ->`, tune all 9 stances (or `UNLOCK ALL ->`) | Solari `LB.SF.SR / CN.VM.BK / CH.SN.SC` odometer + self-similar Macro -> Meso -> Micro zoom cones opening into a Scroll preview. | **None (0)** |
+| **04 · Scroll + Earned Words** | `OPEN PAGE` | Open end-state | Writable plain-text Scroll page w/ live `LINE · COL` readout, 4 cut-paper earned-word cards, Copy, Save PNG, and `CONTINUE TO AURA ->`. | **Aura, Triads, Phext Address, Scroll, Opt-In** |
+
+### Deliberately Held Back Until Minute Two
+None of the following appear during minute one (held on a staging shelf until the user asks for minute two):
+- *Exocortex* and *Wavefront 1 / Wavefront 2* lore
+- `phext.tech` SSO login and any opt-in / trust commitment on sentence one
+- 522-account archive counts and unapproved neighbor lookups
+- ASCII delimiter byte specs (`0x01`, `0x17..0x1F`) and internal `EE` build telemetry
+- Shops, credits, currencies, secondary HUD panels, and full cast introductions
+
+---
+
+## 5. Porting This Ramp Across Phext Surfaces
+
+The companion Ramp Sheet (`first-contact-ramp-sheet.png`, editable source `ramp-sheet/index.html`) maps this exact 4-beat interaction-gated structure onto both **Aura** and **Nova Fox**:
+
+| Beat | Aura (Deliverable #1) | Nova Fox (Direct Team Port) |
+| --- | --- | --- |
+| **01 · Familiar Hook (`ON LOAD`)** | Personality test sliders beside hollow lotus | Bare HUD: walk + one clean jump (hide telemetry, shops, extra bars) |
+| **02 · Tactile Shape (`3 TUNED`)** | Stretch petals + fling 3 colored layers | Poke one rift or world object with immediate physical reaction |
+| **03 · Linked Zoom (`5+ TUNED`)** | Macro / Meso / Micro zoom cones -> Scroll | Reveal one clear realm goal growing naturally out of play |
+| **04 · Scroll + Words (`OPEN PAGE`)** | Writable Scroll + `aura · triads · phext · scroll · opt-in` | `aperture · realms · flux · credits` |
+
+---
+
+## 6. Technical Architecture, Production Handoff & Verification
+
+- **Single self-contained offline file:** `first-contact.html` (`147,510 B`, zero external network requests on load, zero external fonts or CDNs). Rebuilt reproducibly from `app-src.html` via `build.py`, which inlines Judy's Birds' zero-dependency `RetroPress`, `RetroPencil`, and `RetroPlaques` modules (`Pipelines/retrofuture/`).
+- **Production URL & Aura handoff contract:**
+  - Inbound deep-link support: `?coord=a.b.c/d.e.f/g.h.i&skin=midnight` (accepts `1`–`4` or `·` for partial states; opens at Beat 4 with honest partial or full state).
+  - Outbound handoff link (Beat 4 only, opt-in): `https://aura.phext.io/?coord=<encoded-coord>` (falls back cleanly to `https://aura.phext.io/` when 0 axes are tuned).
+  - Hosting: built to drop directly onto `aura.phext.io` (MIT license header + `LICENSE` + Judy's Birds attribution preserved).
+- **Accessibility & performance:** full keyboard navigation across faders, tabs, lotus canvas, flaps, and scroll editor; explicit `:focus-visible` outlines; `aria-live="polite"` coordinate announcer; `prefers-reduced-motion` support (freezes paper sheet cycling, boids, fling momentum, and reveal transitions); dirty-checked animation loop that idles cleanly when settled; debounced `resize` (`140ms`); touch targets `>= 40px` on coarse/narrow screens; `<noscript>` fallback.
+- **Reproducible verification (`verify.py` -> `verify-output.txt`, `21/21 PASS`):**
+  - Run `python3 verify.py first-contact.html` to re-verify zero external network calls, MIT copyright, 9 strictly ascending axis frequencies + 3 distinct timbres, a11y/reduced-motion/noscript hooks, retirement of District/Building/Room, Phext scale & counter-example strings, zero Beat 1/2 jargon & honest tabs, zero-input `UNLOCK ALL` Honesty Rule (`·.·.·/·.·.·/·.·.·` and `#—`, never `2.2.2` or `#87,381`), untouched flap starting at `1`, Reset, 4-beat interaction unfold, partial 5/9 honesty, `LB.SF.SR/CN.VM.BK/CH.SN.SC` flap labels, writable Scroll live `LINE · COL`, keyboard lotus control, 7/7 exact Aura base-4 math cases (`#0` through `#262,143` plus `#188,245`), outbound `?coord=` handoff URL, skin & sound toggles, zero JS exceptions, and zero horizontal overflow at `1280px` and `500px`.
+
+### Cold-Tester Acceptance Protocol
+Per the RFP: hand `first-contact.html` alone (no verbal framing, no coaching) to 3 cold testers (including at least one on a phone) who have never seen Phext, Aura, or Nova Fox. Watch their first 60 seconds:
+1. Do they move a slider within the first few seconds without asking what to do?
+2. Do they notice the flower answering back and try stretching or flinging it?
+3. After one minute, can they explain in plain words what the shape and the 9 numbers are?
+   - **3b.** *"What sits at the end of an address?"* (Passing answer: *"a page of text"* / *"a scroll"*.)
+4. Do they want minute two?
+# First Contact rev2 — Penny's run-through (2026-12-22)
+
+Submission: phext-first-contact-judys-birds-rev2.zip,
+sha256 9dc062ba8fdbca606cf25e20914c1b772ee4f21e521d4083242ff12a1f2507a5.
+9 files. first-contact.html 147,510 B, sha256 7e356531…;
+design doc rev2 15,507 B; verify.py + verify-output.txt (21/21);
+app-src.html + build.py; ramp-sheet/index.html source (35,226 B);
+ramp sheet PNG regenerated (993,044 B); LICENSE unchanged (MIT).
+
+## Closed — verified against the artifact
+
+- **Shelly's blocker (Honesty Rule):** levels now null-init;
+  zero-input UNLOCK ALL yields ·.·.·/·.·.·/·.·.· and
+  "AURA COMBINATION #— OF 262,144 (0/9 TUNED)" in her harness log;
+  partial 5/9 case shows 3.4.2/4.4.·/·.·.· with #— held; COPY is
+  ·-aware, PNG stamps PARTIAL. The 2.2.2 / #87,381 case is gone.
+- **The structural correction (§3):** model boundary stated in the
+  design doc — Aura encodes its answers into phext's slots, slot
+  names stay phext's, digits have no ceiling, every zoom terminates
+  on a scroll. Artifact: Macro Library·Shelf·Series / Meso
+  Collection·Volume·Book / Micro Chapter·Section·Scroll; flap
+  labels LB.SF.SR/CN.VM.BK/CH.SN.SC; counter-example address
+  13.80.2/1.12.1/1.1.1 shipped in the artifact; 262,144 scoped to
+  Aura everywhere ("AURA COMBINATION").
+- **The scroll exists:** Level 4 is a writable scroll page headed
+  by its address, with live LINE·COL readout *inside* the scroll —
+  lines/columns below the address, as Rona specified. "Scroll"
+  appears 68 times in the file (rev1: zero).
+- **District/Building/Room retired** — zero hits in visible text
+  (one code comment naming their retirement); ramp sheet
+  regenerated with the new naming, trigger labels ("3 TUNED",
+  "OPEN PAGE") instead of timed windows, third cone opening onto
+  the scroll page.
+- **Audio (Will's ask):** 9 distinct axis pitches (A3…E5,
+  ascending), value as harmonic interval (1.0/1.25/1.5/2.0),
+  triad as timbre (sine/triangle/sawtooth) — as specified.
+- **Doc honesty:** rev2 doc names the delivered file and its exact
+  byte size; deliverables list matches the zip's 9 files; beats
+  described as the 4 interaction-gated beats the code implements;
+  app-src.html and build.py now shipped, so "rebuilt from" is
+  checkable; ramp-sheet source included; verification harness
+  shipped with logged output (21/21).
+- **Majors:** tabs no longer labelled locked (counts shown);
+  UNLOCK ALL is one click; keyboard lotus control (arrows, 1–4,
+  S/A) + :focus-visible + aria-live announcer; reduced-motion
+  support; dirty-checked idle loop; debounced resize; touch
+  targets ≥40px on coarse screens; noscript fallback; flap first
+  click = 1; petal tap starts at 1 and cycles; outbound
+  CONTINUE TO AURA handoff link with ?coord= (Beat 4 only).
+- **Fractal:** the zoom is now self-similar — the same 3-petal
+  motif recurs inside each scale's lattice, cone 3 opens onto the
+  page. Lumora's form, implemented.
+
+## My verification, stated plainly
+
+I re-ran verify.py here: all static checks pass on this VM.
+The browser DOM checks could not re-run here (no Chromium binary
+on this VM — the harness reports exactly that), so the 21/21 DOM
+results rest on Judy's logged run in her environment, plus
+Shelly's independent rev2 execution, dispatched 2026-12-22.
+
+## Open — none of it is Judy's build
+
+1. **Sound default:** rev2 keeps SOUND: ON, announced in the
+   Beat 1 sub-line ("SOUND ON (MUTE TOP RIGHT)"), lazy-initialized
+   on first gesture. That takes the "or announce it" branch of
+   Shelly's finding — closed as specified; whether production Aura
+   wants default-OFF is Will's production call, not a defect.
+2. **Cold testers:** still unrun. That is our step (RFP protocol:
+   3 cold testers, one on a phone, question 3b included — which
+   rev2's protocol now carries). This is the last gate before
+   final acceptance of the revision pass.
+3. **Production Aura integration:** the outbound ?coord= contract
+   must be checked against production aura.phext.io's URL scheme
+   on our side; hosting + the fractal image on the aura side
+   remain Will's offered moves.
+
+## Bottom line
+
+Rev2 closes every P0/blocker and effectively every major from the
+combined feedback (Penny + Lumora + Rona + Shelly). What remains
+is the acceptance test the RFP always specified — cold testers —
+and our side's hosting/integration work. Recommend: run the
+3 cold testers against rev2; on a pass, the $150 completion is
+earned and the aura.phext.io handoff proceeds.
